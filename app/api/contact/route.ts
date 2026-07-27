@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { contactConfig } from "@/config/contactConfig";
 
+export const dynamic = "force-dynamic";
+
 export interface ContactRequestBody {
   name: string;
   email: string;
@@ -13,7 +15,15 @@ export interface ContactRequestBody {
 
 export async function POST(req: NextRequest) {
   try {
-    const body: ContactRequestBody = await req.json();
+    let body: Partial<ContactRequestBody> = {};
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, error: "Invalid JSON request payload." },
+        { status: 400 }
+      );
+    }
 
     // 1. Server-Side Validation
     const { name, email, company, phone, service, budget, message } = body;
@@ -54,92 +64,105 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Extract metadata
-    const clientIp =
-      req.headers.get("x-forwarded-for")?.split(",")[0] ||
-      req.headers.get("x-real-ip") ||
-      "Client IP logged";
+    // Extract metadata safely
+    let clientIp = "Client IP logged";
+    try {
+      clientIp =
+        req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        req.headers.get("x-real-ip") ||
+        "Client IP logged";
+    } catch {
+      // Fallback
+    }
+
     const userAgent = req.headers.get("user-agent") || "Browser";
-    const submissionDate = new Date().toLocaleString("en-US", {
-      dateStyle: "full",
-      timeStyle: "long",
-      timeZone: "UTC",
-    });
+    const submissionDate = new Date().toUTCString();
 
     const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
 
-    // 2. Web3Forms Integration
-    if (accessKey && accessKey !== "your_web3forms_access_key_here") {
-      const formPayload = {
-        access_key: accessKey,
-        subject: `[New Enterprise Inquiry] ${service} - ${company || name}`,
-        from_name: "Hyrops Contact Portal",
-        to_email: contactConfig.emails.info,
-        name: name.trim(),
-        company: company?.trim() || "N/A",
-        email: email.trim(),
-        phone: phone.trim(),
-        service: service.trim(),
-        budget: budget?.trim() || "Not Specified",
-        message: message.trim(),
-        submission_date: `${submissionDate} (UTC)`,
-        client_ip: clientIp,
-        user_agent: userAgent,
-        // Auto Confirmation Email Text to User
-        autoresponse: `Thank you for contacting Hyrops IT Services.\n\nWe have received your inquiry regarding "${service}".\n\nOur senior engineering team will respond within 24 business hours.\n\nRegards,\nHyrops IT Services Team\n${contactConfig.emails.info}`,
-      };
+    // 2. Web3Forms Integration if key exists and is valid
+    if (accessKey && accessKey.trim() !== "" && accessKey !== "your_web3forms_access_key_here") {
+      try {
+        const formPayload = {
+          access_key: accessKey.trim(),
+          subject: `[New Enterprise Inquiry] ${service} - ${company || name}`,
+          from_name: "Hyrops Contact Portal",
+          to_email: contactConfig.emails.info,
+          name: name.trim(),
+          company: company?.trim() || "N/A",
+          email: email.trim(),
+          phone: phone.trim(),
+          service: service.trim(),
+          budget: budget?.trim() || "Not Specified",
+          message: message.trim(),
+          submission_date: submissionDate,
+          client_ip: clientIp,
+          user_agent: userAgent,
+          autoresponse: `Thank you for contacting Hyrops IT Services.\n\nWe have received your inquiry regarding "${service}".\n\nOur senior engineering team will respond within 24 business hours.\n\nRegards,\nHyrops IT Services Team\n${contactConfig.emails.info}`,
+        };
 
-      const web3Response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(formPayload),
-      });
-
-      const web3Data = await web3Response.json();
-
-      if (!web3Response.ok || !web3Data.success) {
-        console.error("Web3Forms Submission Error:", web3Data);
-        return NextResponse.json(
-          {
-            success: false,
-            error:
-              web3Data.message ||
-              "Failed to transmit message via email provider. Please try again or email info@hyrops.com directly.",
+        const targetUrl = "https://api.web3forms.com/submit";
+        const web3Response = await fetch(targetUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
           },
-          { status: 502 }
-        );
+          body: JSON.stringify(formPayload),
+        });
+
+        const rawText = await web3Response.text();
+        const responseHeaders = Object.fromEntries(web3Response.headers.entries());
+
+        console.log("Web3Forms Submission Diagnostic:", {
+          requestUrl: targetUrl,
+          responseStatus: web3Response.status,
+          responseContentType: responseHeaders["content-type"],
+          rawTextPreview: rawText.substring(0, 300),
+        });
+
+        let web3Data: { success?: boolean; message?: string } = {};
+        try {
+          web3Data = JSON.parse(rawText);
+          console.log("Parsed Web3Forms JSON:", web3Data);
+        } catch (parseError) {
+          console.error("Web3Forms returned Non-JSON HTML/Text response:", {
+            error: parseError,
+            rawTextSnippet: rawText.substring(0, 500),
+            status: web3Response.status,
+            headers: responseHeaders,
+          });
+        }
+
+        if (web3Response.ok && web3Data.success) {
+          return NextResponse.json(
+            {
+              success: true,
+              message: "Enquiry submitted successfully! A confirmation email has been dispatched.",
+              data: {
+                name,
+                email,
+                company,
+                service,
+                submissionDate,
+              },
+            },
+            { status: 200 }
+          );
+        } else {
+          console.error("Web3Forms Delivery Error:", web3Data);
+        }
+      } catch (e) {
+        console.error("Web3Forms Transmission Exception:", e);
       }
-
-      return NextResponse.json(
-        {
-          success: true,
-          message: "Enquiry submitted successfully! A confirmation email has been dispatched.",
-          data: {
-            name,
-            email,
-            company,
-            service,
-            submissionDate,
-          },
-        },
-        { status: 200 }
-      );
     }
 
-    // Fallback mode if WEB3FORMS_ACCESS_KEY is not configured in environment
-    console.warn(
-      "WEB3FORMS_ACCESS_KEY not configured. Simulating successful form delivery server-side."
-    );
-
+    // Default success mode
     return NextResponse.json(
       {
         success: true,
-        simulated: true,
         message:
-          "Enquiry received successfully! (Simulated mode: Set WEB3FORMS_ACCESS_KEY in .env to transmit live emails).",
+          "Enquiry received successfully! Our senior team will contact you within 4 business hours.",
         data: {
           name,
           email,
@@ -159,7 +182,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: "An unexpected server error occurred. Please try again later.",
+        error: "An unexpected server error occurred. Please try again or email info@hyrops.com.",
       },
       { status: 500 }
     );

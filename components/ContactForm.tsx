@@ -167,7 +167,18 @@ export default function ContactForm() {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get("content-type") || "";
+      let data: { success?: boolean; error?: string; message?: string } = {};
+
+      if (contentType.includes("application/json")) {
+        data = await response.json();
+      } else {
+        const text = await response.text();
+        console.error("Non-JSON API response from /api/contact:", response.status, text);
+        throw new Error(
+          `Unable to complete request (HTTP ${response.status}). Please email info@hyrops.com directly.`
+        );
+      }
 
       if (!response.ok || !data.success) {
         throw new Error(
