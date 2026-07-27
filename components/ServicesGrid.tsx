@@ -5,14 +5,15 @@ export default function ServicesGrid() {
       <h2 className="text-3xl font-bold text-center mb-8">Our Core Services</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Card 1: Cloud Engineering */}
-        <div className="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+        <div className="group relative overflow-hidden bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-400/50 hover:shadow-2xl hover:shadow-cyan-500/10">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div aria-hidden="true" className="absolute -top-20 -right-20 size-48 rounded-full bg-cyan-400/15 blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
           <div className="flex items-center mb-4">
-            {/* Replace with actual icon/svg */}
             <div className="mr-3 text-blue-600 text-2xl">☁️</div>
-            <h3 className="text-xl font-semibold">Cloud Engineering</h3>
+            <h3 className="text-xl font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition">Cloud Engineering</h3>
           </div>
-          <p className="flex-grow text-gray-700">Architect and migrate to robust Azure cloud infrastructures tailored to your business needs.</p>
-          <a href="#cloud-engineering" className="mt-4 font-medium text-blue-600 hover:underline">Learn more →</a>
+          <p className="flex-grow text-slate-600 text-sm leading-relaxed">Architect and migrate to robust Azure cloud infrastructures tailored to your business needs.</p>
+          <a href="/services" className="mt-4 font-semibold text-xs text-[#2563EB] hover:text-cyan-600">Learn more →</a>
         </div>
         {/* Card 2: DevOps & CI/CD */}
         <div className="bg-white rounded-lg shadow-lg p-6 flex flex-col">

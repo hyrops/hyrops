@@ -1,0 +1,8 @@
+{
+  "name": "Hyrops IT Services",
+  "description": "Cloud Consulting, Azure DevOps, Kubernetes, Platform Engineering, AI Solutions, Website Development, Application Development, and Digital Engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

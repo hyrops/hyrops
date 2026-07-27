@@ -106,7 +106,7 @@ export default function Footer() {
             </h2>
 
             <p className="mt-6 text-sm leading-7 text-slate-400">
-              Let's turn your technology roadmap into business success.
+              Let&apos;s turn your technology roadmap into business success.
             </p>
 
             <Link
