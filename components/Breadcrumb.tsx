@@ -7,16 +7,25 @@ type BreadcrumbItem = {
 
 type BreadcrumbProps = {
   items: BreadcrumbItem[];
+  tone?: "dark" | "light";
 };
 
-export default function Breadcrumb({ items }: BreadcrumbProps) {
+export default function Breadcrumb({ items, tone = "dark" }: BreadcrumbProps) {
+  const isDark = tone === "dark";
+
   return (
     <nav aria-label="Breadcrumb" className="text-sm">
-      <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 text-slate-300">
+      <ol
+        className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 ${
+          isDark ? "text-slate-300" : "text-slate-600"
+        }`}
+      >
         <li>
           <Link
             href="/"
-            className="transition hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            className={`transition-colors hover:underline underline-offset-4 ${
+              isDark ? "hover:text-white" : "hover:text-[#2563EB]"
+            }`}
           >
             Home
           </Link>
@@ -24,22 +33,25 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
 
         {items.map((item, index) => {
           const isLastItem = index === items.length - 1;
-
           return (
-            <li key={`${item.label}-${index}`} className="flex items-center gap-3">
-              <span aria-hidden="true" className="text-slate-500">
+            <li key={`${item.label}-${index}`} className="flex items-center gap-2.5">
+              <span aria-hidden="true" className={isDark ? "text-slate-500" : "text-slate-400"}>
                 /
               </span>
-
               {item.href && !isLastItem ? (
                 <Link
                   href={item.href}
-                  className="transition hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                  className={`transition-colors hover:underline underline-offset-4 ${
+                    isDark ? "hover:text-white" : "hover:text-[#2563EB]"
+                  }`}
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span aria-current="page" className="font-medium text-white">
+                <span
+                  aria-current="page"
+                  className={`font-medium ${isDark ? "text-white" : "text-[#10233F]"}`}
+                >
                   {item.label}
                 </span>
               )}

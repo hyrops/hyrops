@@ -1,0 +1,45 @@
+import type { MetadataRoute } from "next";
+import { contactConfig } from "@/config/contactConfig";
+import { serviceSubpages } from "@/lib/servicesData";
+import { solutionSubpages } from "@/lib/solutionsData";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = contactConfig.websiteUrl;
+  const now = new Date();
+
+  const staticRoutes = [
+    "",
+    "/services",
+    "/solutions",
+    "/pricing",
+    "/portfolio",
+    "/industries",
+    "/about",
+    "/careers",
+    "/blog",
+    "/contact",
+    "/privacy-policy",
+    "/terms",
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: now,
+    changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
+    priority: route === "" ? 1 : route === "/pricing" || route === "/services" ? 0.9 : 0.8,
+  }));
+
+  const serviceRoutes = serviceSubpages.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  const solutionRoutes = solutionSubpages.map((solution) => ({
+    url: `${baseUrl}/solutions/${solution.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...solutionRoutes];
+}

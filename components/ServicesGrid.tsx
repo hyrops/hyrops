@@ -1,4 +1,6 @@
 // components/ServicesGrid.tsx
+import Link from "next/link";
+
 export default function ServicesGrid() {
   return (
     <section id="services-grid" className="py-16 px-6">
@@ -13,7 +15,7 @@ export default function ServicesGrid() {
             <h3 className="text-xl font-semibold text-[#0F172A] group-hover:text-[#2563EB] transition">Cloud Engineering</h3>
           </div>
           <p className="flex-grow text-slate-600 text-sm leading-relaxed">Architect and migrate to robust Azure cloud infrastructures tailored to your business needs.</p>
-          <a href="/services" className="mt-4 font-semibold text-xs text-[#2563EB] hover:text-cyan-600">Learn more →</a>
+          <Link href="/services" className="mt-4 font-semibold text-xs text-[#2563EB] hover:text-cyan-600">Learn more →</Link>
         </div>
         {/* Card 2: DevOps & CI/CD */}
         <div className="bg-white rounded-lg shadow-lg p-6 flex flex-col">

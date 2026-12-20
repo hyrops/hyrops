@@ -11,14 +11,14 @@ export interface OfficeLocation {
   address: string;
   postalCode: string;
   country: string;
-  type: "Corporate Headquarters";
+  type: "Office Location";
   officeName: string;
   mapCoordinates: { lat: number; lng: number };
 }
 
 export interface BusinessHours {
   consultations: string;
-  sreSupport: string;
+  support: string;
   timezones: string;
 }
 
@@ -28,9 +28,35 @@ export interface SocialLink {
   handle: string;
 }
 
+// Central configurable business contact details.
+// Existing verified repository values are preserved.
+// Optional numbers are supplied via environment variables without inventing placeholder numbers.
+const configuredWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/[^\d]/g, "");
+const configuredPhone = (process.env.NEXT_PUBLIC_PHONE_NUMBER ?? "").trim();
+function normalizeSiteUrl(rawUrl?: string): string {
+  const trimmed = (rawUrl ?? "").trim().replace(/\/+$/, "");
+  if (!trimmed) {
+    return "https://www.hyrops.com";
+  }
+  const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    return new URL(withProtocol).toString().replace(/\/+$/, "");
+  } catch {
+    return "https://www.hyrops.com";
+  }
+}
+
+const configuredSiteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+
 export const contactConfig = {
-  companyName: "Hyrops IT Services",
-  websiteUrl: "https://hyrops.com",
+  brandName: "HYROPS",
+  companyName: "HYROPS",
+  legalDisplayName: "HYROPS",
+  tagline: "Your Complete Digital Growth Partner.",
+  websiteUrl: configuredSiteUrl,
+  primaryMarket: "Kerala, India",
+  secondaryMarket: "All India & International Clients",
+
   emails: {
     info: "info@hyrops.com",
     support: "support@hyrops.com",
@@ -38,10 +64,11 @@ export const contactConfig = {
     careers: "careers@hyrops.com",
   } as ContactEmailConfig,
 
+  // Configured via NEXT_PUBLIC_PHONE_NUMBER and NEXT_PUBLIC_WHATSAPP_NUMBER.
+  // Empty string indicates the number should be configured before live launch.
   phoneNumbers: {
-    primary: "+91 471 270 0000",
-    directSales: "+91 471 270 0199",
-    sreEmergency: "+1 (800) 555-9111",
+    primary: configuredPhone,
+    whatsapp: configuredWhatsapp,
   },
 
   offices: [
@@ -51,67 +78,69 @@ export const contactConfig = {
       address: "Janvi Building, Technopark Road, Kazhakkoottam",
       postalCode: "695582",
       country: "India",
-      type: "Corporate Headquarters",
-      officeName: "Hyrops IT Services",
+      type: "Office Location",
+      officeName: "HYROPS",
       mapCoordinates: { lat: 8.5581, lng: 76.8812 },
     },
   ] as OfficeLocation[],
 
   businessHours: {
-    consultations: "Monday – Friday, 9:00 AM – 6:00 PM (IST / UTC+5:30)",
-    sreSupport: "24 Hours / 7 Days / 365 Days Continuous Global Operations",
-    timezones: "Coverage across India, Middle East, Europe, and Americas timezones",
+    consultations: "Monday – Friday, 9:00 AM – 6:00 PM (IST)",
+    support: "Support schedules are defined per project agreement",
+    timezones: "Serving Kerala, India, and international remote clients",
   } as BusinessHours,
 
   servicesList: [
-    "Azure Cloud Architecture & Migration",
-    "Azure DevOps & Platform Engineering",
-    "Kubernetes & Microservices Orchestration",
-    "DevSecOps & Compliance Hardening",
-    "24x7 SRE Managed Cloud Operations",
-    "Next.js 15 & AI Full-Stack Web App Development",
-    "General Technical Consultation",
+    "Business Website",
+    "E-commerce Website",
+    "Mobile Application",
+    "Custom Software",
+    "CRM / ERP",
+    "Digital Marketing",
+    "SEO",
+    "Google Ads",
+    "Cloud Services",
+    "DevOps",
+    "Other",
   ],
 
   budgetRanges: [
-    "Under $10,000",
-    "$10,000 – $25,000",
-    "$25,000 – $50,000",
-    "$50,000 – $100,000",
-    "$100,000+",
-    "Flexible / Undetermined",
+    "₹6,999 – ₹10,000 (Starter / Business Website)",
+    "₹10,000 – ₹25,000 (Mobile App / E-commerce)",
+    "₹25,000 – ₹75,000",
+    "₹75,000 – ₹2,50,000",
+    "₹2,50,000+ (Custom Software / Cloud)",
+    "Monthly Retainer (Marketing / Support)",
+    "To Be Discussed",
   ],
 
   socialLinks: [
     {
       platform: "LinkedIn",
-      url: "https://linkedin.com/company/hyrops",
-      handle: "hyrops-it-services",
+      url: "https://www.linkedin.com/company/hyrops",
+      handle: "hyrops",
     },
     {
       platform: "GitHub",
       url: "https://github.com/hyrops",
       handle: "hyrops",
     },
-    {
-      platform: "Twitter / X",
-      url: "https://x.com/hyrops_it",
-      handle: "@hyrops_it",
-    },
-    {
-      platform: "YouTube",
-      url: "https://youtube.com/@hyrops",
-      handle: "@hyrops",
-    },
   ] as SocialLink[],
 
-  quickResponsePromise: {
-    slaTime: "< 4 Business Hours",
-    description: "Every inquiry is assigned directly to a senior Cloud Architect—not a junior SDR.",
-  },
-
-  emergencyNotice: {
-    title: "Existing 24x7 SRE Enterprise Client?",
-    message: "For active P1 infrastructure incidents, please log into your Jira Service Desk portal or escalate directly to support@hyrops.com for sub-15 minute triage.",
+  responseNote: {
+    heading: "Direct Project Review",
+    description:
+      "Every enquiry is reviewed by our team to outline recommended scope, timeline, and transparent quotation options.",
   },
 };
+
+export function buildWhatsAppUrl(message?: string): string | null {
+  if (!contactConfig.phoneNumbers.whatsapp) {
+    return null;
+  }
+  const encoded = encodeURIComponent(
+    message ||
+      "Hello HYROPS, I would like to discuss a digital solution for my business."
+  );
+  return `https://wa.me/${contactConfig.phoneNumbers.whatsapp}?text=${encoded}`;
+}
