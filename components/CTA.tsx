@@ -1,9 +1,9 @@
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { buildWhatsAppUrl } from "@/config/contactConfig";
+import { buildWhatsAppUrl, getWhatsAppPresetMessage } from "@/config/contactConfig";
 
-type CTAProps = {
-  eyebrow?: string;
+interface CTAProps {
   title: string;
   description: string;
   primaryLabel?: string;
@@ -11,101 +11,75 @@ type CTAProps = {
   secondaryLabel?: string;
   secondaryHref?: string;
   showWhatsApp?: boolean;
-  whatsAppMessage?: string;
-  variant?: "dark" | "light";
-};
+  whatsAppService?: string;
+}
 
 export default function CTA({
-  eyebrow = "Ready to get started",
   title,
   description,
   primaryLabel = "Start Your Project",
   primaryHref = "/contact",
   secondaryLabel,
   secondaryHref,
-  showWhatsApp = false,
-  whatsAppMessage,
-  variant = "dark",
+  showWhatsApp = true,
+  whatsAppService,
 }: CTAProps) {
-  const isDark = variant === "dark";
-  const whatsappUrl = showWhatsApp ? buildWhatsAppUrl(whatsAppMessage) : null;
+  const whatsappUrl = showWhatsApp
+    ? buildWhatsAppUrl(getWhatsAppPresetMessage(whatsAppService))
+    : null;
 
   return (
-    <section
-      className={`rounded-2xl px-6 py-12 sm:px-10 sm:py-14 lg:px-12 ${
-        isDark
-          ? "bg-[#10233F] text-white"
-          : "border border-slate-200 bg-white text-[#10233F]"
-      }`}
-    >
-      <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div className="max-w-2xl">
-          <p
-            className={`text-xs font-semibold tracking-wide ${
-              isDark ? "text-[#10B981]" : "text-[#2563EB]"
-            }`}
-          >
-            {eyebrow}
-          </p>
-          <h2 className="mt-2.5 text-2xl font-bold tracking-tight sm:text-3xl text-balance">
+    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#101426] px-6 py-14 sm:px-12 sm:py-16 lg:px-16 text-center shadow-2xl shadow-[#101426]/15">
+        <div
+          className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, #635BFF 0%, transparent 70%)" }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full opacity-25 blur-3xl"
+          style={{ background: "radial-gradient(circle, #00C2A8 0%, transparent 70%)" }}
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto max-w-2xl">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl text-balance">
             {title}
           </h2>
-          <p
-            className={`mt-3 text-base leading-relaxed ${
-              isDark ? "text-slate-300" : "text-slate-600"
-            }`}
-          >
+          <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
             {description}
           </p>
-        </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row shrink-0">
-          <Link
-            href={primaryHref}
-            className={`inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 ${
-              isDark
-                ? "bg-[#2563EB] text-white hover:bg-blue-500 focus-visible:ring-offset-[#10233F]"
-                : "bg-[#10233F] text-white hover:bg-[#2563EB] focus-visible:ring-offset-white"
-            }`}
-          >
-            <span>{primaryLabel}</span>
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              href={primaryHref}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#635BFF] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#635BFF]/25 transition-all hover:bg-[#4F46E5] hover:-translate-y-0.5"
+            >
+              <span>{primaryLabel}</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
 
-          {showWhatsApp && whatsappUrl ? (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#10B981] px-5 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]"
-            >
-              <MessageCircle className="size-4" aria-hidden="true" />
-              <span>Contact HYROPS on WhatsApp</span>
-            </a>
-          ) : showWhatsApp ? (
-            <Link
-              href="/contact"
-              className={`inline-flex items-center justify-center gap-2 rounded-lg border px-5 py-3 text-sm font-semibold whitespace-nowrap transition-colors ${
-                isDark
-                  ? "border-white/25 text-white hover:bg-white/10"
-                  : "border-slate-300 text-[#10233F] hover:border-[#2563EB] hover:text-[#2563EB]"
-              }`}
-            >
-              <MessageCircle className="size-4" aria-hidden="true" />
-              <span>Contact HYROPS on WhatsApp</span>
-            </Link>
-          ) : secondaryLabel && secondaryHref ? (
-            <Link
-              href={secondaryHref}
-              className={`inline-flex items-center justify-center rounded-lg border px-5 py-3 text-sm font-semibold whitespace-nowrap transition-colors ${
-                isDark
-                  ? "border-white/25 text-white hover:bg-white/10"
-                  : "border-slate-300 text-[#10233F] hover:border-[#2563EB] hover:text-[#2563EB]"
-              }`}
-            >
-              {secondaryLabel}
-            </Link>
-          ) : null}
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#00C2A8] px-6 py-3.5 text-sm font-bold text-[#101426] transition-all hover:bg-[#00b098] hover:-translate-y-0.5"
+              >
+                <MessageCircle className="size-4" aria-hidden="true" />
+                <span>Chat on WhatsApp</span>
+              </a>
+            )}
+
+            {secondaryLabel && secondaryHref && (
+              <Link
+                href={secondaryHref}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                <span>{secondaryLabel}</span>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>

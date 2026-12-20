@@ -28,11 +28,9 @@ export interface SocialLink {
   handle: string;
 }
 
-// Central configurable business contact details.
-// Existing verified repository values are preserved.
-// Optional numbers are supplied via environment variables without inventing placeholder numbers.
 const configuredWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/[^\d]/g, "");
 const configuredPhone = (process.env.NEXT_PUBLIC_PHONE_NUMBER ?? "").trim();
+
 function normalizeSiteUrl(rawUrl?: string): string {
   const trimmed = (rawUrl ?? "").trim().replace(/\/+$/, "");
   if (!trimmed) {
@@ -52,7 +50,7 @@ export const contactConfig = {
   brandName: "HYROPS",
   companyName: "HYROPS",
   legalDisplayName: "HYROPS",
-  tagline: "Your Complete Digital Growth Partner.",
+  tagline: "Your Business. Your Website. Your Digital Growth.",
   websiteUrl: configuredSiteUrl,
   primaryMarket: "Kerala, India",
   secondaryMarket: "All India & International Clients",
@@ -64,8 +62,6 @@ export const contactConfig = {
     careers: "careers@hyrops.com",
   } as ContactEmailConfig,
 
-  // Configured via NEXT_PUBLIC_PHONE_NUMBER and NEXT_PUBLIC_WHATSAPP_NUMBER.
-  // Empty string indicates the number should be configured before live launch.
   phoneNumbers: {
     primary: configuredPhone,
     whatsapp: configuredWhatsapp,
@@ -94,23 +90,22 @@ export const contactConfig = {
     "Business Website",
     "E-commerce Website",
     "Mobile Application",
+    "Custom Shopping Platform",
+    "WhatsApp Automation",
+    "Telegram Bot",
     "Custom Software",
-    "CRM / ERP",
-    "Digital Marketing",
-    "SEO",
-    "Google Ads",
-    "Cloud Services",
-    "DevOps",
+    "Digital Marketing / SEO",
+    "Cloud & DevOps",
     "Other",
   ],
 
   budgetRanges: [
-    "₹6,999 – ₹10,000 (Starter / Business Website)",
-    "₹10,000 – ₹25,000 (Mobile App / E-commerce)",
-    "₹25,000 – ₹75,000",
+    "₹4,999 – ₹7,999 (Starter / Business Website / Automation)",
+    "₹8,000 – ₹14,999",
+    "₹15,000 – ₹24,999 (E-commerce / Basic Mobile App)",
+    "₹25,000 – ₹75,000 (Custom Store / Shopping App)",
     "₹75,000 – ₹2,50,000",
     "₹2,50,000+ (Custom Software / Cloud)",
-    "Monthly Retainer (Marketing / Support)",
     "To Be Discussed",
   ],
 
@@ -134,13 +129,28 @@ export const contactConfig = {
   },
 };
 
+export function getWhatsAppPresetMessage(service?: string): string {
+  switch (service) {
+    case "E-commerce Website":
+    case "Custom Shopping Platform":
+      return "Hi HYROPS, I'm interested in building an e-commerce website for my business.";
+    case "Mobile Application":
+      return "Hi HYROPS, I want to develop a mobile shopping application.";
+    case "WhatsApp Automation":
+      return "Hi HYROPS, I need WhatsApp business automation.";
+    case "Telegram Bot":
+      return "Hi HYROPS, I would like to build a Telegram bot for my business.";
+    case "Business Website":
+      return "Hi HYROPS, I'm interested in a business website for my company.";
+    default:
+      return "Hi HYROPS, I would like to discuss a website, app, or automation project for my business.";
+  }
+}
+
 export function buildWhatsAppUrl(message?: string): string | null {
   if (!contactConfig.phoneNumbers.whatsapp) {
     return null;
   }
-  const encoded = encodeURIComponent(
-    message ||
-      "Hello HYROPS, I would like to discuss a digital solution for my business."
-  );
+  const encoded = encodeURIComponent(message || getWhatsAppPresetMessage());
   return `https://wa.me/${contactConfig.phoneNumbers.whatsapp}?text=${encoded}`;
 }

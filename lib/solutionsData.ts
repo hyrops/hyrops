@@ -4,17 +4,29 @@ export interface BusinessCategoryCard {
   description: string;
   recommendedServices: string[];
   href: string;
+  image?: string;
+  tone: "indigo" | "teal" | "amber" | "slate" | "rose";
   iconName:
     | "ShoppingCart"
     | "Store"
     | "UtensilsCrossed"
     | "Croissant"
     | "Shirt"
-    | "Pill"
+    | "Sparkles"
     | "Stethoscope"
     | "ShoppingBag"
     | "GraduationCap"
-    | "Briefcase";
+    | "Package";
+}
+
+export interface EcommerceIndustryCard {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  highlight: string;
+  href: string;
 }
 
 export interface SolutionSubpageData {
@@ -47,15 +59,27 @@ export interface PortfolioProject {
     | "E-commerce Websites"
     | "Mobile Applications"
     | "Custom Software"
-    | "Digital Marketing"
-    | "Cloud & DevOps";
+    | "Automation";
   description: string;
   technologies: string[];
-  image?: string;
+  image: string;
   imageAlt: string;
   demoLabel: string;
-  highlights: string[];
+  features: string[];
+  previewAccent: string;
   liveDemoUrl?: string;
+}
+
+export interface DemoStoreProduct {
+  id: string;
+  name: string;
+  category: "Groceries" | "Food & Spices" | "Apparel" | "Skincare" | "Bakery";
+  price: number;
+  unit: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  stockNote: string;
 }
 
 export interface FAQItem {
@@ -76,470 +100,242 @@ export interface BlogArticle {
   relatedServiceHref: string;
 }
 
+export const valuePropositions = [
+  { number: "01", title: "Professional Digital Presence", description: "Replace scattered social links with a fast, trustworthy website built for mobile shoppers." },
+  { number: "02", title: "Sell Products Online", description: "Organized catalogues, shopping carts, and smooth checkout flows tailored to your inventory." },
+  { number: "03", title: "Accept Digital Payments", description: "Connect trusted payment gateways so customers can pay securely via UPI, cards, or net banking." },
+  { number: "04", title: "Automate Customer Communication", description: "Send order confirmations and handle frequent enquiries faster via WhatsApp and Telegram." },
+];
+
+export const demoStoreProducts: DemoStoreProduct[] = [
+  {
+    id: "wayanad-cardamom",
+    name: "Wayanad Green Cardamom",
+    category: "Food & Spices",
+    price: 340,
+    unit: "150 g Jar",
+    description: "Single-origin aromatic green cardamom pods packed fresh in amber glass jars for direct online sales.",
+    image: "/images/product-kerala-spices.jpg",
+    imageAlt: "Amber jars of Kerala green cardamom, black pepper, organic honey, and cold-pressed coconut oil",
+    stockNote: "Ready to ship",
+  },
+  {
+    id: "fresh-grocery-basket",
+    name: "Daily Fresh Produce Basket",
+    category: "Groceries",
+    price: 499,
+    unit: "Family Pack",
+    description: "Curated mix of ripe tomatoes, leafy greens, avocados, oranges, and fresh farm milk.",
+    image: "/images/product-fresh-grocery.jpg",
+    imageAlt: "Fresh vegetables, fruits, and glass milk bottle in a modern grocery basket",
+    stockNote: "Same-day local slot",
+  },
+  {
+    id: "handloom-linen-tunic",
+    name: "Handloom Cotton Tunic",
+    category: "Apparel",
+    price: 1290,
+    unit: "Sizes S – XL",
+    description: "Breathable woven cotton tunic with minimal indigo stripes designed for boutique online stores.",
+    image: "/images/product-fashion-kurta.jpg",
+    imageAlt: "Folded indigo and cream handloom cotton textiles and linen tunic",
+    stockNote: "Available in 4 sizes",
+  },
+  {
+    id: "botanical-serum-set",
+    name: "Botanical Skincare Duo",
+    category: "Skincare",
+    price: 890,
+    unit: "30 ml + 50 ml",
+    description: "Lightweight plant-based hydrating serum paired with a frosted glass botanical cream jar.",
+    image: "/images/product-natural-cosmetics.jpg",
+    imageAlt: "Frosted amber and teal botanical skincare dropper bottles and cream jar",
+    stockNote: "Limited batch",
+  },
+  {
+    id: "artisan-berry-cake",
+    name: "Fresh Berry Cream Cake",
+    category: "Bakery",
+    price: 950,
+    unit: "1 kg Cake",
+    description: "Soft vanilla sponge layered with fresh whipped cream and seasonal berries for advance orders.",
+    image: "/images/product-bakery-cakes.jpg",
+    imageAlt: "Flaky croissants, sourdough bread, and fresh berry cream cake on marble counter",
+    stockNote: "Pre-order 4 hrs ahead",
+  },
+];
+
+export const ecommerceIndustries: EcommerceIndustryCard[] = [
+  { id: "grocery-stores", title: "Grocery Stores", description: "Let customers browse your products, place orders and make payments online.", image: "/images/product-fresh-grocery.jpg", imageAlt: "Fresh grocery produce basket", highlight: "Catalogue · Quick Cart", href: "/solutions/grocery-stores" },
+  { id: "supermarkets", title: "Supermarkets", description: "Organize hundreds of daily essentials by aisle with delivery slots and order tracking.", image: "/images/demo-supermarket.jpg", imageAlt: "Supermarket e-commerce storefront preview", highlight: "Categories · Order Mgmt", href: "/solutions/supermarkets" },
+  { id: "clothing-brands", title: "Clothing Brands", description: "Create your own online fashion store with product collections, shopping cart and checkout.", image: "/images/product-fashion-kurta.jpg", imageAlt: "Handloom cotton apparel and textiles", highlight: "Size Variants · Checkout", href: "/solutions/retail-business" },
+  { id: "food-manufacturers", title: "Food Manufacturers", description: "Sell your products directly to customers across India.", image: "/images/product-kerala-spices.jpg", imageAlt: "Kerala spice and food product jars", highlight: "D2C Packs · Nationwide", href: "/services/ecommerce-development" },
+  { id: "cosmetics-brands", title: "Cosmetics Brands", description: "Present skincare and beauty collections with crisp galleries, ingredients, and checkout.", image: "/images/product-natural-cosmetics.jpg", imageAlt: "Minimalist botanical skincare bottles", highlight: "Brand Store · Payments", href: "/services/ecommerce-development" },
+  { id: "restaurants", title: "Restaurants", description: "Display visual menus, combo offers, location maps, and direct ordering options.", image: "/images/demo-restaurant.jpg", imageAlt: "Restaurant online menu website preview", highlight: "Menu · Direct Orders", href: "/solutions/restaurants" },
+  { id: "home-businesses", title: "Home Businesses", description: "Move beyond scattered DMs with a clean product link, bakery pre-orders, and WhatsApp alerts.", image: "/images/product-bakery-cakes.jpg", imageAlt: "Artisan bakery croissants and cake", highlight: "Pre-Orders · WhatsApp", href: "/services/website-development" },
+  { id: "retail-stores", title: "Retail Stores", description: "Connect your physical shop with online buyers, inventory updates, and digital payments.", image: "/images/demo-ecommerce.jpg", imageAlt: "Modern retail online shopping platform", highlight: "Storefront · Inventory", href: "/solutions/retail-business" },
+];
+
 export const businessCategories: BusinessCategoryCard[] = [
-  {
-    id: "supermarkets",
-    title: "Supermarkets",
-    description:
-      "Take your supermarket online with a professional website, product catalogue, WhatsApp ordering and customer-friendly digital experience.",
-    recommendedServices: ["Website", "Catalogue", "WhatsApp Ordering", "Local SEO"],
-    href: "/solutions/supermarkets",
-    iconName: "ShoppingCart",
-  },
-  {
-    id: "grocery-stores",
-    title: "Grocery Shops",
-    description:
-      "Help neighborhood families browse daily essentials, check offers, and send quick grocery lists directly over WhatsApp.",
-    recommendedServices: ["Starter Website", "WhatsApp Integration", "Google Maps"],
-    href: "/solutions/grocery-stores",
-    iconName: "Store",
-  },
-  {
-    id: "restaurants",
-    title: "Restaurants",
-    description:
-      "Showcase your menu, dining ambience, location directions, and online enquiry or table booking flow cleanly on mobile.",
-    recommendedServices: ["Menu Website", "Local SEO", "Instagram Marketing"],
-    href: "/solutions/restaurants",
-    iconName: "UtensilsCrossed",
-  },
-  {
-    id: "bakeries",
-    title: "Bakeries",
-    description:
-      "Display cakes, snacks, and seasonal specials with crisp photography and instant WhatsApp order requests for custom cakes.",
-    recommendedServices: ["Product Catalogue", "WhatsApp Enquiries", "Social Media"],
-    href: "/solutions/retail-business",
-    iconName: "Croissant",
-  },
-  {
-    id: "textile-shops",
-    title: "Textile Shops",
-    description:
-      "Bring seasonal collections and festive apparel online with organized galleries, e-commerce options, and targeted social ads.",
-    recommendedServices: ["E-commerce", "Instagram Ads", "Product Catalogue"],
-    href: "/solutions/retail-business",
-    iconName: "Shirt",
-  },
-  {
-    id: "medical-shops",
-    title: "Medical Shops",
-    description:
-      "Build local trust with accurate store hours, location maps, service information, and simple prescription enquiry contact options.",
-    recommendedServices: ["Business Website", "Google Business Profile", "Maps"],
-    href: "/solutions/clinics",
-    iconName: "Pill",
-  },
-  {
-    id: "clinics",
-    title: "Clinics",
-    description:
-      "Make it effortless for patients to view doctors, clinic timings, departments, and contact details from their smartphones.",
-    recommendedServices: ["Clinic Website", "Appointment Form", "Local SEO"],
-    href: "/solutions/clinics",
-    iconName: "Stethoscope",
-  },
-  {
-    id: "retail-stores",
-    title: "Retail Stores",
-    description:
-      "Connect your physical shop with online buyers using product showcases, billing software, inventory tracking, and promotions.",
-    recommendedServices: ["E-commerce", "Inventory System", "Google Ads"],
-    href: "/solutions/retail-business",
-    iconName: "ShoppingBag",
-  },
-  {
-    id: "educational-institutions",
-    title: "Educational Institutions",
-    description:
-      "Present courses, admissions details, campus highlights, and enquiry forms clearly for students and parents.",
-    recommendedServices: ["Institution Website", "Management Software", "SEO"],
-    href: "/services/website-development",
-    iconName: "GraduationCap",
-  },
-  {
-    id: "service-businesses",
-    title: "Service Businesses",
-    description:
-      "Generate consistent enquiries with a trustworthy website, clear service descriptions, CRM tracking, and local search visibility.",
-    recommendedServices: ["Business Website", "CRM System", "Digital Marketing"],
-    href: "/solutions/crm",
-    iconName: "Briefcase",
-  },
+  { id: "supermarkets", title: "Supermarkets", description: "Aisle-based product catalogue, offers section, WhatsApp ordering, and optional online checkout.", recommendedServices: ["E-commerce", "Mobile App", "WhatsApp Alerts"], href: "/solutions/supermarkets", tone: "indigo", iconName: "ShoppingCart" },
+  { id: "grocery-shops", title: "Grocery Shops", description: "Simple mobile shopping experience for neighborhood families to browse essentials and order quickly.", recommendedServices: ["Starter Website", "WhatsApp Ordering"], href: "/solutions/grocery-stores", tone: "teal", iconName: "Store" },
+  { id: "restaurants", title: "Restaurants", description: "Fast digital menu, table enquiries, store directions, and direct takeaway order flows.", recommendedServices: ["Menu Website", "WhatsApp Automation"], href: "/solutions/restaurants", tone: "amber", iconName: "UtensilsCrossed" },
+  { id: "textile-shops", title: "Textile Shops", description: "Seasonal apparel collections with crisp photography, size options, and online checkout.", recommendedServices: ["E-commerce", "Product Catalogue"], href: "/solutions/retail-business", tone: "indigo", iconName: "Shirt" },
+  { id: "food-manufacturers", title: "Food Manufacturers", description: "Direct-to-consumer store for spices, oils, snacks, and packaged food brands across India.", recommendedServices: ["D2C Store", "Payment Gateway"], href: "/services/ecommerce-development", tone: "teal", iconName: "Package" },
+  { id: "bakeries", title: "Bakeries", description: "Showcase cakes and daily bakes with custom pre-order enquiry forms and instant WhatsApp alerts.", recommendedServices: ["Catalogue Site", "WhatsApp Alerts"], href: "/solutions/retail-business", tone: "rose", iconName: "Croissant" },
+  { id: "cosmetics-brands", title: "Cosmetics Brands", description: "Editorial beauty storefronts built for clean product storytelling and mobile conversion.", recommendedServices: ["E-commerce", "Custom Storefront"], href: "/services/ecommerce-development", tone: "rose", iconName: "Sparkles" },
+  { id: "retail-stores", title: "Retail Stores", description: "Link your physical store to online buyers with catalogue management and order tracking.", recommendedServices: ["Online Store", "Inventory System"], href: "/solutions/retail-business", tone: "slate", iconName: "ShoppingBag" },
+  { id: "clinics", title: "Clinics", description: "Clear doctor profiles, timings, departments, maps, and simple patient appointment requests.", recommendedServices: ["Business Website", "WhatsApp Enquiries"], href: "/solutions/clinics", tone: "teal", iconName: "Stethoscope" },
+  { id: "educational-institutions", title: "Educational Institutions", description: "Structured course listings, admissions notices, campus info, and parent enquiry forms.", recommendedServices: ["Business Website", "Custom Portal"], href: "/services/website-development", tone: "slate", iconName: "GraduationCap" },
 ];
 
 export const solutionSubpages: SolutionSubpageData[] = [
   {
     slug: "supermarkets",
     title: "Supermarket Digital Solutions",
-    seoTitle: "Website Development for Supermarkets | HYROPS Kerala",
-    seoDescription:
-      "Take your supermarket online with a mobile-friendly website, product catalogue, WhatsApp ordering, Google Maps, and local SEO by HYROPS.",
-    eyebrow: "Business Solution",
+    seoTitle: "Website & E-commerce for Supermarkets | HYROPS Kerala",
+    seoDescription: "Take your supermarket online with an organized product catalogue, shopping cart, WhatsApp order alerts, and mobile-first UX built by HYROPS.",
+    eyebrow: "Industry Solution",
     headline: "Bring Your Supermarket Online for Local Shoppers",
-    summary:
-      "Give customers a fast, organized way to explore categories, check store timings and offers, and place quick WhatsApp or online orders directly from their phone.",
+    summary: "Give customers a fast, organized way to browse aisles, check weekend offers, and place WhatsApp or online orders straight from their smartphone.",
     image: "/images/demo-supermarket.jpg",
     imageAlt: "Supermarket website catalogue preview on laptop and mobile phone",
-    challenges: [
-      "Customers call repeatedly just to check product availability or delivery timing.",
-      "Competitors appear first on Google Maps and local mobile searches.",
-      "Weekly offers and festive combos are hard to share neatly beyond printed flyers.",
-    ],
-    recommendedPackage: {
-      name: "Business Website (₹7,999) or Custom E-commerce",
-      note: "Start with a catalogue + WhatsApp ordering website, or request a custom quote for full online checkout and inventory integration.",
-      ctaLabel: "Discuss Supermarket Solution",
-      serviceQuery: "Business Website",
-    },
+    challenges: ["Customers call repeatedly just to check product availability or delivery timing.", "Weekly offers and combo packs are hard to share neatly beyond printed flyers.", "Local shoppers increasingly expect quick mobile ordering."],
+    recommendedPackage: { name: "Business Website (₹7,999) or E-commerce (₹14,999+)", note: "Start with a catalogue and WhatsApp ordering site, or launch full checkout and order management.", ctaLabel: "Discuss Supermarket Solution", serviceQuery: "E-commerce Website" },
     features: [
-      { title: "Category Product Catalogue", description: "Group fresh produce, groceries, dairy, beverages, and household essentials clearly." },
-      { title: "WhatsApp Ordering Flow", description: "Let shoppers send product lists or quick orders straight to your store counter." },
-      { title: "Offer Highlights Section", description: "Display weekend deals, combo packs, and seasonal announcements cleanly." },
-      { title: "Location & Local SEO", description: "Google Maps directions, store hours, and local search basics for your area." },
+      { title: "Category Product Catalogue", description: "Group produce, groceries, dairy, beverages, and essentials cleanly." },
+      { title: "WhatsApp Ordering & Alerts", description: "Route customer orders and confirmations rapidly via WhatsApp." },
+      { title: "Offer Highlights", description: "Showcase weekend combos and seasonal deals clearly." },
+      { title: "Maps & Store Info", description: "Store hours, delivery coverage, and Google Maps directions." },
     ],
-    servicesIncluded: [
-      "Website Development",
-      "E-commerce Upgrade Option",
-      "Inventory Management Option",
-      "Local SEO & Google Business Profile",
-    ],
-    faqs: [
-      {
-        question: "Can we start simple without a full payment gateway?",
-        answer: "Yes. Many supermarkets launch with a clean product catalogue and WhatsApp ordering first, then upgrade to online checkout when ready.",
-      },
-    ],
+    servicesIncluded: ["Website / E-commerce Development", "WhatsApp Automation Option", "Optional Mobile Shopping App", "Inventory Integration Quote"],
+    faqs: [{ question: "Can we start without an online payment gateway?", answer: "Yes. Many supermarkets begin with product browsing and WhatsApp/Cash-on-Delivery orders, then add online payments later." }],
   },
   {
     slug: "grocery-stores",
     title: "Grocery Store Solutions",
     seoTitle: "Grocery Store Website & WhatsApp Ordering | HYROPS",
-    seoDescription:
-      "Affordable digital presence for neighborhood grocery stores in Kerala with Starter Website packages, product highlights, and WhatsApp order enquiries.",
-    eyebrow: "Business Solution",
-    headline: "Make Ordering Simple for Your Neighborhood Customers",
-    summary:
-      "Even a compact local grocery shop can look professional online. Help regular customers view essentials, find your store on maps, and message grocery lists quickly.",
-    image: "/images/demo-supermarket.jpg",
-    imageAlt: "Grocery store online catalogue on laptop and smartphone",
-    challenges: [
-      "Limited time to manage complicated e-commerce software.",
-      "Customers prefer messaging simple lists on WhatsApp instead of long forms.",
-      "New residents nearby cannot find your shop easily online.",
-    ],
-    recommendedPackage: {
-      name: "Starter Website (₹6,999)",
-      note: "Includes up to 5 pages, WhatsApp integration, Google Maps, SSL, and 1-year domain & hosting (renewals apply after year 1).",
-      ctaLabel: "Get Grocery Store Website",
-      serviceQuery: "Business Website",
-    },
+    seoDescription: "Affordable online storefront for neighborhood grocery stores in Kerala with Starter Website packages from ₹6,999 and WhatsApp order enquiries.",
+    eyebrow: "Industry Solution",
+    headline: "Simple Online Ordering for Neighborhood Grocery Shops",
+    summary: "Help regular shoppers view daily essentials, find your store on Google Maps, and send quick grocery lists directly over WhatsApp without complex software.",
+    image: "/images/product-fresh-grocery.jpg",
+    imageAlt: "Fresh grocery produce basket for online store demo",
+    challenges: ["Limited time to operate heavy e-commerce dashboards.", "Customers prefer messaging simple lists on WhatsApp.", "New residents nearby struggle to locate your shop online."],
+    recommendedPackage: { name: "Starter Website (₹6,999)", note: "Includes up to 5 pages, WhatsApp integration, Google Maps, SSL, and first-year domain & hosting (renewals apply after year 1).", ctaLabel: "Get Grocery Store Website", serviceQuery: "Business Website" },
     features: [
-      { title: "One-Tap WhatsApp Enquiries", description: "Shoppers send grocery lists directly to your store WhatsApp number." },
-      { title: "Mobile-First Product View", description: "Designed for fast reading on budget and mid-range smartphones." },
-      { title: "Directions & Store Timings", description: "Built-in Google Maps and clear delivery area details." },
-      { title: "Upgradeable Later", description: "Expand to a larger catalogue, billing software, or mobile app when business grows." },
+      { title: "One-Tap WhatsApp Enquiries", description: "Send grocery lists directly to your store counter." },
+      { title: "Fast Mobile Reading", description: "Lightweight layout tailored for budget and mid-range phones." },
+      { title: "Directions & Timings", description: "Embedded Google Maps and delivery zone clarity." },
+      { title: "Upgradeable Later", description: "Move to full e-commerce or a mobile app as demand grows." },
     ],
-    servicesIncluded: [
-      "Starter Website",
-      "WhatsApp Integration",
-      "Google Maps & Basic Local SEO",
-      "Optional Mobile App",
-    ],
-    faqs: [
-      {
-        question: "How easy is it for customers to use on mobile?",
-        answer: "Every layout is tested on narrow smartphone screens so customers can tap WhatsApp or directions immediately.",
-      },
-    ],
+    servicesIncluded: ["Starter Website", "WhatsApp Integration", "Google Maps & Basic SEO"],
+    faqs: [{ question: "Are domain and hosting included for the first year?", answer: "Yes, first-year domain (subject to availability) and hosting are included in the ₹6,999 Starter Website. Renewals apply annually after year 1." }],
   },
   {
     slug: "restaurants",
-    title: "Restaurant & Cafe Solutions",
-    seoTitle: "Restaurant Website & Digital Marketing Solutions | HYROPS",
-    seoDescription:
-      "Modern restaurant and cafe websites with digital menus, WhatsApp enquiries, Google Maps directions, and local Instagram & Facebook marketing.",
-    eyebrow: "Business Solution",
-    headline: "Turn Local Searches Into Dining Tables and Direct Orders",
-    summary:
-      "Present your menu cleanly, highlight signature dishes, share table booking or takeaway enquiries, and promote seasonal specials across Instagram and Google.",
+    title: "Restaurant Digital Solutions",
+    seoTitle: "Restaurant Website & Direct Ordering Solutions | HYROPS",
+    seoDescription: "Showcase your menu, ambience, location directions, and WhatsApp order/table enquiries with a fast mobile-first restaurant website.",
+    eyebrow: "Industry Solution",
+    headline: "Turn Hungry Mobile Visitors Into Direct Orders",
+    summary: "Give diners a clean digital menu, appetizing food photography, accurate directions, and one-tap enquiry or takeaway ordering without high marketplace commissions.",
     image: "/images/demo-restaurant.jpg",
-    imageAlt: "Modern restaurant website and reservation interface preview",
-    challenges: [
-      "Heavy PDF menus are slow and awkward to pinch-zoom on smartphones.",
-      "Dependence on third-party apps reduces direct customer relationships.",
-      "Diners checking Google Maps need up-to-date hours, menu highlights, and contact links.",
-    ],
-    recommendedPackage: {
-      name: "Business Website (₹7,999) + Optional Marketing",
-      note: "Menu website with WhatsApp & Maps included; social media marketing and Google Ads are quoted separately.",
-      ctaLabel: "Plan Restaurant Website",
-      serviceQuery: "Business Website",
-    },
+    imageAlt: "Restaurant online menu preview",
+    challenges: ["PDF menus are slow and hard to zoom on smartphones.", "High dependency on third-party delivery aggregators cuts margins.", "Missing timings or location details lose walk-in diners."],
+    recommendedPackage: { name: "Business Website (₹7,999)", note: "Ideal for digital menus, photography, Google Maps, and WhatsApp enquiries. Full checkout quoted separately.", ctaLabel: "Build Restaurant Website", serviceQuery: "Business Website" },
     features: [
-      { title: "Mobile-Friendly Menu Pages", description: "Readable dish categories, dietary indicators, and clear pricing without awkward PDFs." },
-      { title: "Direct Takeaway & Event Enquiries", description: "Route catering requests, party bookings, and direct orders via WhatsApp or form." },
-      { title: "Google Maps & Directions", description: "Make parking details, branch timings, and directions easy to find." },
-      { title: "Social Media Promotion", description: "Optional Instagram and Facebook campaign support for local diners." },
+      { title: "Mobile Digital Menu", description: "Readable categories, prices, and chef specials." },
+      { title: "WhatsApp Takeaway Enquiries", description: "Accept direct orders and catering requests quickly." },
+      { title: "Table Reservation Form", description: "Simple validated enquiry form with instant notifications." },
+      { title: "Maps & Hours", description: "Clear parking, directions, and opening hours." },
     ],
-    servicesIncluded: [
-      "Responsive Menu Website",
-      "WhatsApp & Reservation Enquiry Form",
-      "Google Business Profile Optimization",
-      "Instagram & Facebook Marketing Option",
-    ],
-    faqs: [
-      {
-        question: "Can we display catering or bulk order enquiry options?",
-        answer: "Yes. We can add dedicated enquiry forms for party bookings, corporate lunches, or festive catering.",
-      },
-    ],
+    servicesIncluded: ["Business Website", "WhatsApp Automation Option", "Google Maps & Basic Local SEO"],
+    faqs: [{ question: "Can customers order directly without paying marketplace fees?", answer: "Yes, direct WhatsApp enquiries or a custom online ordering checkout can be scoped for your restaurant." }],
   },
   {
     slug: "retail-business",
-    title: "Retail, Bakery & Textile Solutions",
-    seoTitle: "Website & E-commerce Solutions for Retail Shops | HYROPS",
-    seoDescription:
-      "Digital storefronts, product catalogues, billing software, inventory tracking, and social media marketing for retail stores, bakeries, and textile shops.",
-    eyebrow: "Business Solution",
-    headline: "Showcase Your Products Beyond Walk-In Foot Traffic",
-    summary:
-      "Help textile boutiques, bakeries, and specialty retail shops reach nearby and out-of-town customers with clean online catalogues, optional e-commerce, and organized inventory.",
-    image: "/images/demo-ecommerce.jpg",
-    imageAlt: "Retail clothing e-commerce website mockup on tablet and smartphone",
-    challenges: [
-      "Seasonal launches and festive offers only reach people who walk past the shop.",
-      "Manual stock notes make it difficult to track sizes, colors, or fast-moving items.",
-      "Responding to identical price and availability messages takes staff time.",
-    ],
-    recommendedPackage: {
-      name: "Business Website (₹7,999) or Custom E-commerce",
-      note: "Choose a showcase catalogue website or request a custom quote for online checkout, inventory, and billing.",
-      ctaLabel: "Explore Retail Setup",
-      serviceQuery: "E-commerce Website",
-    },
+    title: "Retail, Textiles & Bakery Solutions",
+    seoTitle: "E-commerce & Websites for Retail, Textiles & Bakeries | HYROPS",
+    seoDescription: "Bring clothing stores, textile shops, bakeries, and local retail brands online with HYROPS websites, online stores, and WhatsApp automation.",
+    eyebrow: "Industry Solution",
+    headline: "Showcase Collections and Sell Beyond Your Street",
+    summary: "From Kerala handloom boutiques and fashion labels to artisan bakeries and gift shops, launch a store that highlights photography and streamlines customer orders.",
+    image: "/images/product-fashion-kurta.jpg",
+    imageAlt: "Handloom textiles and linen apparel collection",
+    challenges: ["Customers miss new stock buried in old social media posts.", "Manual DM replies about prices and sizes waste hours daily.", "Custom cake and gift orders lack structured pickup details."],
+    recommendedPackage: { name: "E-commerce Website (from ₹14,999)", note: "Launch full product listings, cart, checkout, and payment integration, or start with a ₹7,999 Business Website catalogue.", ctaLabel: "Launch Retail Store", serviceQuery: "E-commerce Website" },
     features: [
-      { title: "Organized Collections", description: "Sort apparel, baked goods, or retail lines clearly by category and occasion." },
-      { title: "Custom E-commerce Option", description: "Add shopping cart, online payments, and order tracking when ready." },
-      { title: "Inventory & Billing Add-ons", description: "Connect operations with custom stock tracking and invoice software." },
-      { title: "Promotional Campaigns", description: "Optional Meta and Google Ads management to highlight festive collections." },
+      { title: "Editorial Product Galleries", description: "Crisp photos for apparel, sarees, cakes, and seasonal drops." },
+      { title: "Size & Variant Selections", description: "Present sizes, colors, and pack weights clearly." },
+      { title: "Order Notifications", description: "Instant alerts via email, WhatsApp, or Telegram when orders arrive." },
+      { title: "UPI & Card Checkout", description: "Connect verified payment gateways for seamless sales." },
     ],
-    servicesIncluded: [
-      "Catalogue or E-commerce Website",
-      "WhatsApp Product Enquiries",
-      "Inventory & Billing Software Options",
-      "Social Media Advertising Option",
-    ],
-    faqs: [
-      {
-        question: "Can bakeries take custom cake order requests online?",
-        answer: "Yes. Customers can select flavours or designs and send event date and weight requirements via form or WhatsApp.",
-      },
-    ],
+    servicesIncluded: ["E-commerce Website", "WhatsApp Automation", "Payment Gateway Integration"],
+    faqs: [{ question: "Can bakeries take scheduled cake pre-orders?", answer: "Yes. We can configure date/weight notes in either a simple enquiry form or a custom checkout flow." }],
   },
   {
     slug: "clinics",
-    title: "Clinic & Medical Shop Solutions",
-    seoTitle: "Clinic & Healthcare Website Development Kerala | HYROPS",
-    seoDescription:
-      "Trustworthy, accessible websites, appointment enquiry forms, local SEO, and optional management software for clinics and medical shops.",
-    eyebrow: "Business Solution",
-    headline: "Help Patients Find Accurate Information Quickly",
-    summary:
-      "Give patients a calm, reliable online experience with doctor profiles, clinic timings, department listings, Google Maps directions, and easy appointment enquiries.",
-    challenges: [
-      "Patients struggle to verify clinic hours, available doctors, or phone numbers online.",
-      "Appointment enquiries happen informally across scattered calls and messages.",
-      "Local search listings are incomplete or inconsistent.",
-    ],
-    recommendedPackage: {
-      name: "Business Website (₹7,999) or Custom Clinic Software",
-      note: "Appointment enquiry website included in Business scope; full hospital/clinic management portals are quoted separately.",
-      ctaLabel: "Discuss Clinic Solution",
-      serviceQuery: "Business Website",
-    },
+    title: "Clinics & Medical Solutions",
+    seoTitle: "Website Development for Clinics & Healthcare | HYROPS Kerala",
+    seoDescription: "Clear, trustworthy websites for clinics, dental practices, and medical shops in Kerala with doctor schedules, maps, and appointment enquiry forms.",
+    eyebrow: "Industry Solution",
+    headline: "Make Patient Information and Appointments Effortless",
+    summary: "Help patients find doctor timings, services, location directions, and WhatsApp enquiry numbers calmly and clearly from any mobile phone.",
+    image: "/images/demo-dashboard.jpg",
+    imageAlt: "Clean digital clinic overview interface",
+    challenges: ["Patients call repeatedly for consultation hours and directions.", "Outdated listings confuse new visitors.", "No central mobile link for appointment requests."],
+    recommendedPackage: { name: "Starter Website (₹6,999) or Business Website (₹7,999)", note: "Custom patient portals or booking backends are scoped separately.", ctaLabel: "Discuss Clinic Website", serviceQuery: "Business Website" },
     features: [
-      { title: "Doctor & Department Directory", description: "Present qualifications, specialties, and consultation timings clearly." },
-      { title: "Appointment Enquiry Forms", description: "Capture patient name, preferred day, and contact number securely." },
-      { title: "Google Maps & Directions", description: "Clear clinic location, landmark notes, and direct contact links." },
-      { title: "Hospital / Clinic Software Option", description: "Custom web dashboards for patient records, billing, and schedules when required." },
+      { title: "Doctor & Department Profiles", description: "Clear specialties, qualifications, and consultation hours." },
+      { title: "Appointment Request Form", description: "Simple validated form with instant email or Telegram/WhatsApp alert." },
+      { title: "Google Maps Directions", description: "One-tap navigation to your clinic." },
+      { title: "Mobile-First Clarity", description: "Large readable text and accessible contrast." },
     ],
-    servicesIncluded: [
-      "Clinic or Pharmacy Website",
-      "Appointment Enquiry Workflow",
-      "Local SEO & Google Business Profile",
-      "Optional Clinic Management Software",
-    ],
-    faqs: [
-      {
-        question: "Can we include multiple clinic branches on one website?",
-        answer: "Yes. Additional branch pages can be added with separate timings, maps, and contact options.",
-      },
-    ],
+    servicesIncluded: ["Business Website", "WhatsApp Integration", "Basic Local SEO"],
+    faqs: [{ question: "Are medical records stored in the ₹6,999 website?", answer: "No. Starter and Business websites handle public info and enquiry requests only; secure patient management systems require custom development." }],
   },
   {
     slug: "crm",
-    title: "Custom CRM Solutions",
-    seoTitle: "Custom CRM Software Development Kerala | HYROPS",
-    seoDescription:
-      "Tailored CRM development to track leads, follow-ups, customer records, quotations, and sales pipelines without bloated unused features.",
-    eyebrow: "Business Solution",
-    headline: "Keep Every Lead, Follow-Up, and Customer Note Organized",
-    summary:
-      "Replace scattered spreadsheets and missed messages with a straightforward CRM built specifically around how your sales and service team works.",
+    title: "CRM & Lead Management",
+    seoTitle: "Custom CRM Development for Small Businesses | HYROPS",
+    seoDescription: "Organize customer enquiries, follow-ups, quotations, and team pipelines with custom lightweight CRM systems built by HYROPS.",
+    eyebrow: "Operations Solution",
+    headline: "Never Lose Track of a Customer Enquiry Again",
+    summary: "Replace messy spreadsheets and forgotten chat threads with a clean CRM tailored around how your sales or service team actually follows up.",
     image: "/images/demo-dashboard.jpg",
-    imageAlt: "Custom CRM dashboard interface on a studio monitor",
-    challenges: [
-      "Leads arriving from website forms, phone calls, and WhatsApp get forgotten.",
-      "No clear view of pending quotations or overdue customer follow-ups.",
-      "Off-the-shelf CRM subscriptions become expensive and overly complex for small teams.",
-    ],
-    recommendedPackage: {
-      name: "Requirement-Based Custom Quotation",
-      note: "Designed around your user count, pipeline stages, roles, and reporting needs.",
-      ctaLabel: "Request CRM Proposal",
-      serviceQuery: "CRM / ERP",
-    },
+    imageAlt: "Custom CRM dashboard layout preview",
+    challenges: ["Leads arrive across phone, WhatsApp, and website forms with no single list.", "Follow-ups slip through the cracks during busy weeks.", "Owners lack visibility into pending quotes and conversions."],
+    recommendedPackage: { name: "Custom Quotation", note: "Scoped by modules, user roles, and WhatsApp/email integrations.", ctaLabel: "Request CRM Quote", serviceQuery: "Custom Software" },
     features: [
-      { title: "Lead & Pipeline Management", description: "Move enquiries clearly from new lead through proposal, negotiation, and won/lost." },
-      { title: "Follow-Up Reminders", description: "Track scheduled calls, site visits, and quote follow-ups per team member." },
-      { title: "Customer History Timeline", description: "View previous notes, quotations, and service records in one screen." },
-      { title: "Role-Based Access & Reports", description: "Control visibility for staff vs. managers with simple exportable summaries." },
+      { title: "Central Lead Inbox", description: "Capture website, WhatsApp, and manual enquiries together." },
+      { title: "Follow-Up Reminders", description: "Track next actions and pending quotations clearly." },
+      { title: "Role Permissions", description: "Simple views for owners and staff members." },
+      { title: "Pipeline Summaries", description: "See enquiry status at a glance." },
     ],
-    servicesIncluded: [
-      "Workflow Discovery",
-      "Custom Web CRM Interface",
-      "Website Form Integration",
-      "Cloud Hosting Setup & Support Options",
-    ],
-    faqs: [
-      {
-        question: "Can website contact enquiries flow directly into our CRM?",
-        answer: "Yes. Custom CRM builds can receive leads automatically from your website forms.",
-      },
-    ],
+    servicesIncluded: ["Custom Software Development", "WhatsApp / Telegram Integration"],
+    faqs: [{ question: "Can it send instant alerts when a new lead arrives?", answer: "Yes, we can connect email, WhatsApp, or Telegram alerts when new enquiries enter the CRM." }],
   },
   {
     slug: "inventory-management",
-    title: "Inventory Management Solutions",
-    seoTitle: "Custom Inventory Management Software | HYROPS",
-    seoDescription:
-      "Custom inventory management and billing software to monitor stock levels, suppliers, purchase entries, and low-stock alerts across stores and warehouses.",
-    eyebrow: "Business Solution",
-    headline: "Know What Is in Stock Before You Run Out",
-    summary:
-      "Track products, supplier purchases, sales deductions, and low-stock alerts through a clean browser-based system designed for supermarkets, retail shops, and distributors.",
+    title: "Inventory Management Systems",
+    seoTitle: "Custom Inventory & Stock Management Software | HYROPS",
+    seoDescription: "Track products, stock levels, suppliers, and order fulfillment accurately with tailored inventory management software from HYROPS.",
+    eyebrow: "Operations Solution",
+    headline: "Know Exactly What Is in Stock Across Every Shelf",
+    summary: "Keep your online store and physical counter aligned with lightweight stock tracking, low-stock notifications, and clear daily sales views.",
     image: "/images/demo-dashboard.jpg",
-    imageAlt: "Inventory analytics and stock tracking dashboard screen",
-    challenges: [
-      "Stockouts on popular items lead to missed sales.",
-      "Manual registers take hours to reconcile at month-end.",
-      "Multi-branch businesses lack a shared real-time view of inventory.",
-    ],
-    recommendedPackage: {
-      name: "Requirement-Based Custom Quotation",
-      note: "Scoped by number of items, branches, billing integration, and barcode requirements.",
-      ctaLabel: "Discuss Inventory System",
-      serviceQuery: "Custom Software",
-    },
+    imageAlt: "Inventory and stock dashboard preview",
+    challenges: ["Items sell out online while staff still think stock is available.", "Manual end-of-day stock counts take hours.", "Reorder decisions happen too late."],
+    recommendedPackage: { name: "Custom Quotation", note: "Scoped around SKU count, branches, and billing/storefront sync.", ctaLabel: "Discuss Inventory System", serviceQuery: "Custom Software" },
     features: [
-      { title: "Stock In / Stock Out Ledger", description: "Record purchases, sales, returns, and adjustments cleanly with timestamps." },
-      { title: "Low-Stock Alerts", description: "Highlight items approaching reorder level so purchasing happens on time." },
-      { title: "Supplier & Billing Support", description: "Link vendor details, purchase records, and basic invoice generation." },
-      { title: "Summary Reports", description: "Export clear daily and monthly stock summaries for accounting review." },
+      { title: "Live Stock Tracking", description: "Track incoming stock, sales deductions, and adjustments." },
+      { title: "Low-Stock Alerts", description: "Notify owners via email or Telegram when essentials run low." },
+      { title: "Supplier Records", description: "Keep purchase orders and vendor details organized." },
+      { title: "Storefront Sync Option", description: "Connect directly with custom e-commerce websites." },
     ],
-    servicesIncluded: [
-      "Custom Inventory Web App",
-      "User Roles & Branch Support",
-      "Optional Billing Module",
-      "Training & Deployment Support",
-    ],
-    faqs: [
-      {
-        question: "Can the inventory system be accessed from multiple computers or branches?",
-        answer: "Yes. Because it is built as a cloud-ready web application, authorized staff can sign in securely from supported devices.",
-      },
-    ],
-  },
-];
-
-export function getSolutionBySlug(slug: string): SolutionSubpageData | undefined {
-  return solutionSubpages.find((sol) => sol.slug === slug);
-}
-
-export const portfolioProjects: PortfolioProject[] = [
-  {
-    id: "supermarket-demo",
-    title: "Supermarket Website Demo",
-    category: "Business Websites",
-    description:
-      "Demonstration storefront showing product categories, weekly offers, store directions, and WhatsApp grocery list ordering for local supermarkets.",
-    technologies: ["Next.js", "Tailwind CSS", "WhatsApp Link", "Google Maps"],
-    image: "/images/demo-supermarket.jpg",
-    imageAlt: "Supermarket Website Demo shown on laptop and mobile",
-    demoLabel: "Demo Project",
-    highlights: ["Category browsing", "Mobile-first layout", "WhatsApp ordering CTA"],
-  },
-  {
-    id: "restaurant-demo",
-    title: "Restaurant Website Demo",
-    category: "Business Websites",
-    description:
-      "Demonstration hospitality website featuring structured menus, table reservation enquiries, gallery highlights, and mobile directions.",
-    technologies: ["Next.js", "TypeScript", "Responsive Menu", "Enquiry Form"],
-    image: "/images/demo-restaurant.jpg",
-    imageAlt: "Restaurant Website Demo displayed on laptop and phone",
-    demoLabel: "Demo Project",
-    highlights: ["Readable digital menu", "Reservation enquiry", "Local SEO structure"],
-  },
-  {
-    id: "grocery-demo",
-    title: "Grocery Store Website Demo",
-    category: "Business Websites",
-    description:
-      "Demonstration starter website tailored for neighborhood grocery shops with essential item listings, timings, and direct messaging.",
-    technologies: ["Responsive Web", "WhatsApp Integration", "Basic SEO", "SSL"],
-    image: "/images/demo-supermarket.jpg",
-    imageAlt: "Grocery Store Website Demo preview",
-    demoLabel: "Demo Project",
-    highlights: ["Starter package blueprint", "Simple mobile navigation", "Quick contact flow"],
-  },
-  {
-    id: "clothing-ecommerce-demo",
-    title: "Clothing Store E-commerce Demo",
-    category: "E-commerce Websites",
-    description:
-      "Demonstration apparel storefront displaying collection grids, size/variant UI patterns, mobile shopping cart layout, and clean checkout flow.",
-    technologies: ["Next.js", "Tailwind CSS", "Cart Flow", "Product Filters"],
-    image: "/images/demo-ecommerce.jpg",
-    imageAlt: "Clothing Store E-commerce Demo on tablet and phone",
-    demoLabel: "Demo Project",
-    highlights: ["Collection filtering", "Mobile storefront UX", "Checkout-ready design"],
-  },
-  {
-    id: "mobile-app-demo",
-    title: "Business Mobile App Demo",
-    category: "Mobile Applications",
-    description:
-      "Demonstration concept illustrating the ₹15,000 starter business app flow: business profile, product catalogue, contact details, and WhatsApp enquiries.",
-    technologies: ["Mobile UI", "Catalogue Screens", "WhatsApp Flow", "Responsive UX"],
-    image: "/images/hero-ecosystem.jpg",
-    imageAlt: "Business Mobile App Demo shown across modern devices",
-    demoLabel: "Demo Project",
-    highlights: ["Clean tab navigation", "Catalogue browsing", "Direct customer enquiry"],
-  },
-  {
-    id: "admin-dashboard-demo",
-    title: "Admin Dashboard Demo",
-    category: "Custom Software",
-    description:
-      "Demonstration operations dashboard illustrating sales summaries, stock alerts, lead status tracking, and structured data tables for custom software.",
-    technologies: ["React", "TypeScript", "Charts", "Role-Based UI"],
-    image: "/images/demo-dashboard.jpg",
-    imageAlt: "Admin Dashboard Demo on a desktop monitor",
-    demoLabel: "Demo Project",
-    highlights: ["Metrics & trend charts", "Filterable records", "Clean navy interface"],
+    servicesIncluded: ["Custom Software", "Telegram / Email Alerts", "E-commerce Sync Option"],
+    faqs: [{ question: "Can inventory connect to my HYROPS online store?", answer: "Yes, custom e-commerce platforms can share stock counts cleanly with your inventory module." }],
   },
 ];
 
@@ -549,208 +345,54 @@ export const portfolioCategories = [
   "E-commerce Websites",
   "Mobile Applications",
   "Custom Software",
-  "Digital Marketing",
-  "Cloud & DevOps",
+  "Automation",
 ] as const;
 
+export const portfolioProjects: PortfolioProject[] = [
+  { id: "supermarket-ecommerce-demo", title: "Supermarket E-commerce Demo", category: "E-commerce Websites", description: "Full online supermarket concept featuring aisle categories, weekly offers, shopping cart, checkout flow, and order fulfillment dashboard.", technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Payment Gateway Ready"], image: "/images/demo-supermarket.jpg", imageAlt: "Supermarket e-commerce demonstration layout on desktop and mobile", demoLabel: "DEMO PROJECT", features: ["Category browsing", "Cart & checkout", "Admin order queue"], previewAccent: "#635BFF" },
+  { id: "grocery-shopping-demo", title: "Grocery Shopping Website Demo", category: "E-commerce Websites", description: "Fast mobile-first neighborhood grocery storefront with quick add-to-basket controls, delivery slots, and WhatsApp order handoff.", technologies: ["React", "Responsive UI", "WhatsApp Integration"], image: "/images/product-fresh-grocery.jpg", imageAlt: "Fresh grocery shopping demonstration storefront", demoLabel: "DEMO PROJECT", features: ["Daily essentials grid", "Slot selector", "WhatsApp order summary"], previewAccent: "#00C2A8" },
+  { id: "kerala-food-store-demo", title: "Kerala Food Products Store Demo", category: "E-commerce Websites", description: "Direct-to-consumer store concept for spices, organic honey, and cold-pressed coconut oil targeting buyers across India.", technologies: ["Next.js", "D2C Checkout", "UPI Ready"], image: "/images/product-kerala-spices.jpg", imageAlt: "Kerala food and spices online store demonstration", demoLabel: "DEMO PROJECT", features: ["Pack weight variants", "Nationwide shipping flow", "Clean product stories"], previewAccent: "#635BFF" },
+  { id: "fashion-store-demo", title: "Fashion Store Demo", category: "E-commerce Websites", description: "Editorial handloom and apparel storefront with size selection, lookbook photography, shopping cart, and seamless mobile checkout.", technologies: ["Next.js", "Tailwind CSS", "Cart & Checkout"], image: "/images/product-fashion-kurta.jpg", imageAlt: "Handloom fashion and clothing e-commerce demonstration", demoLabel: "DEMO PROJECT", features: ["Collection filters", "Size selector", "High-contrast product cards"], previewAccent: "#101426" },
+  { id: "restaurant-website-demo", title: "Restaurant Website Demo", category: "Business Websites", description: "Warm, fast-loading digital menu concept with signature dishes, opening hours, Google Maps integration, and direct WhatsApp enquiries.", technologies: ["Next.js", "Local SEO", "Google Maps"], image: "/images/demo-restaurant.jpg", imageAlt: "Restaurant business website demonstration", demoLabel: "DEMO PROJECT", features: ["Readable mobile menu", "Table enquiry form", "One-tap directions"], previewAccent: "#00C2A8" },
+  { id: "mobile-shopping-app-demo", title: "Mobile Shopping Application Demo", category: "Mobile Applications", description: "Botanical cosmetics mobile app UI concept showing product discovery, shade/size selection, cart count, and order confirmation screen.", technologies: ["Cross-Platform", "Mobile UX", "API Ready"], image: "/images/product-natural-cosmetics.jpg", imageAlt: "Mobile shopping app skincare demonstration", demoLabel: "DEMO PROJECT", features: ["Thumb-friendly nav", "Quick add to cart", "Order status screens"], previewAccent: "#635BFF" },
+  { id: "whatsapp-order-automation-demo", title: "WhatsApp Order Automation Demo", category: "Automation", description: "Bakery pre-order & WhatsApp alert workflow concept demonstrating automated greetings, order confirmation messages, and staff notifications.", technologies: ["WhatsApp API Ready", "Webhooks", "Telegram Alerts"], image: "/images/product-bakery-cakes.jpg", imageAlt: "Artisan bakery WhatsApp order automation demonstration", demoLabel: "DEMO PROJECT", features: ["Auto order reply", "Pickup time capture", "Admin Telegram/WhatsApp ping"], previewAccent: "#00C2A8" },
+];
+
 export const workflowSteps = [
-  {
-    step: "01",
-    title: "Consultation",
-    description: "Understand the customer's business and requirements.",
-  },
-  {
-    step: "02",
-    title: "Planning & Proposal",
-    description: "Prepare scope, features, delivery timeline and pricing.",
-  },
-  {
-    step: "03",
-    title: "Development & Review",
-    description: "Build the solution and share progress.",
-  },
-  {
-    step: "04",
-    title: "Launch & Support",
-    description: "Deploy the solution and provide agreed support.",
-  },
+  { step: "01", title: "Discovery", description: "Understand your business, products, target customers, and goals clearly." },
+  { step: "02", title: "Design", description: "Prepare clean website, storefront, or mobile application layouts for review." },
+  { step: "03", title: "Development", description: "Build, integrate payments or automation, and test thoroughly across devices." },
+  { step: "04", title: "Launch", description: "Deploy your website or application live with SSL, domain, and handover." },
+  { step: "05", title: "Support", description: "Provide the agreed maintenance, updates, and technical support services." },
 ];
 
 export const whyChooseHyropsItems = [
-  {
-    title: "Affordable Digital Solutions",
-    description: "Clear starter pricing for small businesses alongside scoped quotations for growing teams.",
-  },
-  {
-    title: "Multiple Services Under One Company",
-    description: "Work with one partner across websites, mobile apps, software, marketing, and cloud infrastructure.",
-  },
-  {
-    title: "Modern Technology Stack",
-    description: "Built with proven web frameworks, mobile technologies, and dependable cloud platforms.",
-  },
-  {
-    title: "Business-Focused Development",
-    description: "Every page and workflow is structured around enquiries, usability, and operational clarity.",
-  },
-  {
-    title: "Transparent Project Scope",
-    description: "Inclusions, exclusions, ad budgets, and renewal terms are explained clearly upfront.",
-  },
-  {
-    title: "Responsive Website Design",
-    description: "Optimized for Android smartphones, iPhones, tablets, laptops, and wide desktop screens.",
-  },
-  {
-    title: "Technical Support Options",
-    description: "Flexible post-launch maintenance and DevOps support agreements tailored to your needs.",
-  },
-  {
-    title: "Scalable Software Solutions",
-    description: "Start with a focused launch today and expand modules or infrastructure as your business grows.",
-  },
+  { title: "Affordable Digital Solutions", description: "Clear INR starter options for local shops alongside scalable custom builds." },
+  { title: "Modern Website Design", description: "Crisp, contemporary layouts that immediately make your brand feel trustworthy." },
+  { title: "Mobile-First Development", description: "Engineered for shoppers browsing on Android and iPhone screens every day." },
+  { title: "E-commerce Expertise", description: "Catalogues, carts, checkouts, and order management tailored to real retail workflows." },
+  { title: "Secure Payment Integration", description: "Connect verified payment gateways for UPI, cards, and net banking smoothly." },
+  { title: "Custom Business Solutions", description: "Extend your storefront with inventory, billing, CRM, or tailored software modules." },
+  { title: "WhatsApp & Telegram Automation", description: "Respond faster with automated greetings, enquiry routing, and instant order alerts." },
+  { title: "Transparent Pricing & Scope", description: "Upfront inclusions, renewal notes, and third-party fee clarity before work begins." },
 ];
 
 export const homeFaqItems: FAQItem[] = [
-  {
-    question: "How much does a business website cost?",
-    answer:
-      "HYROPS offers a Starter Website package at ₹6,999 and a Business Website package at ₹7,999. E-commerce stores, custom backends, payment gateways, and extra pages are quoted separately based on your requirements.",
-  },
-  {
-    question: "Does the ₹6,999 package include hosting?",
-    answer:
-      "Yes. Both the ₹6,999 Starter Website and ₹7,999 Business Website include one year of web hosting and SSL configuration. Renewal charges apply after the first year.",
-  },
-  {
-    question: "Is the domain included for one year?",
-    answer:
-      "Yes, one-year standard domain registration is included, subject to domain name availability at the time of registration.",
-  },
-  {
-    question: "What are the renewal charges?",
-    answer:
-      "Renewal charges apply annually after the first year to cover domain registration, hosting, and SSL renewal. Exact renewal pricing depends on your domain extension and hosting plan and is shared transparently in your proposal.",
-  },
-  {
-    question: "Can I update my website later?",
-    answer:
-      "Yes. You can request content updates, additional pages, or future upgrades such as e-commerce checkout or custom admin panels under a separate quotation or maintenance option.",
-  },
-  {
-    question: "Do you develop Android applications?",
-    answer:
-      "Yes. We develop Android applications ranging from limited-scope Basic Business Apps (starting at ₹15,000) to custom ordering and backend-connected apps.",
-  },
-  {
-    question: "Do you develop iOS applications?",
-    answer:
-      "Yes. We develop iOS and cross-platform mobile applications. Note that Android and iOS apps are not both included in the ₹15,000 basic starter package; multi-platform builds are quoted separately.",
-  },
-  {
-    question: "Can I receive online orders through my website?",
-    answer:
-      "Yes. Starter and Business websites include WhatsApp integration so customers can send quick order enquiries. Full e-commerce carts with online payment gateways and order tracking are available as separately quoted projects.",
-  },
-  {
-    question: "Do you provide digital marketing?",
-    answer:
-      "Yes. HYROPS offers SEO, Local SEO, Google Business Profile optimization, social media management, Instagram and Facebook marketing, content marketing, graphic design, and lead generation services.",
-  },
-  {
-    question: "Do you manage Google Ads?",
-    answer:
-      "Yes. We set up, manage, and report on Google Ads campaigns. Agency management fees are always kept separate from the advertising budget you pay directly to Google.",
-  },
-  {
-    question: "Can you build custom CRM software?",
-    answer:
-      "Yes. We design requirement-based CRM, ERP, billing, inventory, school, hospital, and HR management systems tailored to your business workflow.",
-  },
-  {
-    question: "Do you provide monthly cloud support?",
-    answer:
-      "Yes. We offer ongoing Cloud and DevOps support options for Azure, AWS, CI/CD pipelines, Kubernetes, and infrastructure automation with scope and hours defined in your agreement.",
-  },
-  {
-    question: "How can I request a quotation?",
-    answer:
-      "Submit your project details through our Contact page enquiry form or message HYROPS on WhatsApp (once configured). We will review your scope and share a clear proposal.",
-  },
+  { question: "How much does a basic business website cost at HYROPS?", answer: "The Starter Website is ₹6,999 and the enhanced Business Website is ₹7,999. Both include up to 5 responsive pages, WhatsApp integration, Google Maps, SSL, and first-year domain registration (subject to availability) and hosting. Renewal charges apply annually after year one." },
+  { question: "What is included in an e-commerce website starting at ₹14,999?", answer: "Standard e-commerce builds include a mobile-responsive storefront, product catalogue and details, shopping cart, checkout, payment gateway integration setup, and basic order management. Final pricing depends on product count, shipping rules, and custom integrations." },
+  { question: "Are payment gateway fees or WhatsApp API fees included in the package price?", answer: "No. Third-party charges such as payment gateway transaction fees, SMS costs, Meta/WhatsApp Business API conversation fees, app store developer fees, and post-year-1 hosting/domain renewals are billed separately by their respective providers." },
+  { question: "What does the ₹15,000 Basic Business Mobile App include?", answer: "It covers a limited-scope single-platform starter app with business profile, product catalogue, contact details, and WhatsApp enquiry integration. Both Android & iOS together, logins, online payments, live tracking, and backend servers require separate quotations." },
+  { question: "Are the portfolio projects real client websites or demos?", answer: "Every project currently displayed in our portfolio is clearly labelled as a DEMO PROJECT—concept showcases illustrating our layout quality, shopping flows, and automation capabilities." },
+  { question: "How do WhatsApp Automation and Telegram Bots start at ₹4,999?", answer: "₹4,999 covers standard setup such as automated greetings, basic enquiry menus, and order or form notification webhooks. Custom CRM/ERP integrations and advanced bots are quoted based on scope." },
+  { question: "Do you still offer Digital Marketing, SEO, Cloud, and DevOps?", answer: "Yes. While our primary focus is websites, e-commerce, mobile apps, and business automation, we continue to offer SEO, social media/Google Ads management, and Azure/AWS/DevOps engineering as secondary services." },
+  { question: "Which locations does HYROPS serve?", answer: "We are based in Thiruvananthapuram, Kerala, and serve businesses across Kollam, Kochi, all Kerala, India, and international remote clients." },
 ];
 
 export const blogArticles: BlogArticle[] = [
-  {
-    id: "small-business-website-guide-kerala",
-    category: "Web & Mobile",
-    title: "What Small Businesses in Kerala Should Check Before Building a Website",
-    summary:
-      "A practical checklist covering mobile speed, WhatsApp enquiries, Google Maps setup, domain ownership, and understanding annual renewal costs clearly.",
-    date: "August 2026",
-    readTime: "6 min read",
-    author: "HYROPS Web Team",
-    tags: ["Kerala", "Business Website", "Local Business", "Checklist"],
-    featured: true,
-    relatedServiceHref: "/services/website-development",
-  },
-  {
-    id: "supermarket-whatsapp-ordering-guide",
-    category: "Business Solutions",
-    title: "How Supermarkets Can Start Taking Online Orders Without Complex Software",
-    summary:
-      "Compare starting with a structured catalogue and WhatsApp ordering flow versus launching a full e-commerce checkout platform.",
-    date: "July 2026",
-    readTime: "5 min read",
-    author: "HYROPS Solutions Team",
-    tags: ["Supermarkets", "Grocery", "WhatsApp Ordering", "Catalogue"],
-    relatedServiceHref: "/solutions/supermarkets",
-  },
-  {
-    id: "local-seo-google-business-profile",
-    category: "Digital Marketing",
-    title: "Local SEO Fundamentals for Shops, Clinics, and Restaurants",
-    summary:
-      "Learn how accurate Google Business Profile details, clear location pages, and genuine customer questions help nearby shoppers discover your business.",
-    date: "June 2026",
-    readTime: "7 min read",
-    author: "HYROPS Marketing Team",
-    tags: ["Local SEO", "Google Business", "Kerala", "Marketing"],
-    relatedServiceHref: "/services/seo-services",
-  },
-  {
-    id: "custom-crm-vs-spreadsheets",
-    category: "Custom Software",
-    title: "When to Move From Spreadsheets to a Custom CRM or Inventory System",
-    summary:
-      "Practical signs that manual tracking is slowing down follow-ups or stock accuracy, and how to scope a focused first version.",
-    date: "May 2026",
-    readTime: "6 min read",
-    author: "HYROPS Engineering Team",
-    tags: ["CRM", "Inventory", "Custom Software", "Operations"],
-    relatedServiceHref: "/solutions/crm",
-  },
-  {
-    id: "azure-devops-cicd-basics",
-    category: "Cloud & DevOps",
-    title: "Building Repeatable CI/CD Pipelines With Azure DevOps and Terraform",
-    summary:
-      "An architectural overview of separating environments, validating pull requests, and provisioning cloud resources consistently with Infrastructure as Code.",
-    date: "April 2026",
-    readTime: "8 min read",
-    author: "HYROPS Cloud Team",
-    tags: ["Azure DevOps", "Terraform", "CI/CD", "Cloud"],
-    relatedServiceHref: "/services/cloud-devops",
-  },
-  {
-    id: "practical-google-ads-budgeting",
-    category: "Digital Marketing",
-    title: "Understanding Agency Management Fees vs. Ad Spend in Google Ads",
-    summary:
-      "How transparent budgeting works for paid search and social campaigns so small businesses stay in complete control of advertising costs.",
-    date: "March 2026",
-    readTime: "5 min read",
-    author: "HYROPS Marketing Team",
-    tags: ["Google Ads", "Budgeting", "Lead Generation", "Transparency"],
-    relatedServiceHref: "/services/digital-marketing",
-  },
+  { id: "guide-small-business-ecommerce-kerala", category: "E-commerce", title: "How Small Businesses in Kerala Can Start Selling Online", summary: "A practical checklist covering product photos, pricing clarity, Cash on Delivery vs UPI payment gateways, and simple order fulfillment.", date: "December 2026", readTime: "5 min read", author: "HYROPS Team", tags: ["E-commerce", "Kerala"], featured: true, relatedServiceHref: "/services/ecommerce-development" },
+  { id: "whatsapp-automation-for-shops", category: "Automation", title: "Using WhatsApp Automation for Order Confirmations and Enquiries", summary: "How supermarkets, bakeries, and online stores structure quick replies, order updates, and enquiry routing while keeping API costs transparent.", date: "December 2026", readTime: "4 min read", author: "HYROPS Team", tags: ["WhatsApp", "Automation"], relatedServiceHref: "/services/whatsapp-automation" },
+  { id: "website-vs-social-media-page", category: "Websites", title: "Why Your Business Needs a Website Beyond Instagram and Facebook", summary: "Social media builds discovery, but a structured website gives shoppers organized pricing, Google Maps trust, and reliable enquiry capture.", date: "November 2026", readTime: "4 min read", author: "HYROPS Team", tags: ["Websites", "Small Business"], relatedServiceHref: "/services/website-development" },
+  { id: "starter-vs-ecommerce-choosing", category: "Pricing Guide", title: "Catalogue Website (₹6,999–₹7,999) vs Full Online Store (₹14,999+)", summary: "How to decide whether to launch with WhatsApp ordering first or go straight into cart, checkout, and online payments.", date: "November 2026", readTime: "3 min read", author: "HYROPS Team", tags: ["Pricing", "Planning"], relatedServiceHref: "/pricing" },
+  { id: "telegram-bots-for-order-alerts", category: "Automation", title: "Instant Staff Order Alerts Using Lightweight Telegram Bots", summary: "Why growing online sellers use Telegram bots to receive instant checkout notifications without checking dashboards every five minutes.", date: "October 2026", readTime: "3 min read", author: "HYROPS Team", tags: ["Telegram", "Workflow"], relatedServiceHref: "/services/telegram-bot-development" },
+  { id: "mobile-app-readiness-checklist", category: "Mobile Apps", title: "When Does a Retail Store Need Its Own Mobile Shopping App?", summary: "Practical advice on repeat buyers, catalogue starter apps vs full dual-platform apps, and store developer account costs.", date: "October 2026", readTime: "5 min read", author: "HYROPS Team", tags: ["Mobile Apps", "Retail"], relatedServiceHref: "/services/mobile-app-development" },
 ];

@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/services/${service.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: 0.85,
+    priority: service.division === "Primary" ? 0.9 : 0.75,
   }));
 
   const solutionRoutes = solutionSubpages.map((solution) => ({

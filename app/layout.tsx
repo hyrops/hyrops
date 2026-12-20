@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Manrope, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { contactConfig } from "@/config/contactConfig";
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -22,24 +28,24 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(contactConfig.websiteUrl),
   title: {
-    default: "HYROPS – Web, Software, Digital Marketing & Cloud Solutions",
+    default: "HYROPS – Websites, E-Commerce, Mobile Apps & Automation",
     template: "%s | HYROPS",
   },
   description:
-    "Your Complete Digital Growth Partner. HYROPS builds affordable business websites starting at ₹6,999, mobile apps, custom software, digital marketing, and Cloud & DevOps solutions in Kerala, India, and worldwide.",
+    "Your Business. Your Website. Your Digital Growth. HYROPS builds business websites from ₹6,999, e-commerce stores from ₹14,999, mobile apps from ₹15,000, and WhatsApp & Telegram automation in Kerala and India.",
   keywords: [
     "HYROPS",
-    "Website Development Company in Kerala",
+    "Website Development Company Kerala",
+    "Website Design Kerala",
     "Affordable Website Development Kerala",
-    "Website Development for Supermarkets",
-    "Website Development for Small Businesses",
-    "Mobile App Development Kerala",
     "E-commerce Website Development Kerala",
-    "Digital Marketing Company Kerala",
-    "SEO Services Kerala",
-    "Custom Software Development Kerala",
-    "Azure DevOps Services India",
-    "Cloud Consulting Services India",
+    "Website Development Kollam",
+    "Website Development Trivandrum",
+    "Mobile App Development Kerala",
+    "Shopping Website Development India",
+    "Online Store Development Kerala",
+    "WhatsApp Automation India",
+    "Telegram Bot Development India",
   ],
   authors: [{ name: "HYROPS", url: contactConfig.websiteUrl }],
   creator: "HYROPS",
@@ -63,17 +69,17 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "HYROPS – Your Complete Digital Growth Partner",
+    title: "HYROPS – Turn Your Business Into a Digital Experience",
     description:
-      "Web & Mobile Development, Custom Software, Digital Marketing & SEO, and Cloud & DevOps Services from Kerala, India for local businesses and global teams.",
+      "Professional websites, e-commerce platforms, custom mobile applications, and WhatsApp & Telegram automation for businesses across Kerala, India, and worldwide.",
     url: contactConfig.websiteUrl,
     siteName: "HYROPS",
     images: [
       {
-        url: "/images/hero-ecosystem.jpg",
+        url: "/images/product-kerala-spices.jpg",
         width: 1200,
-        height: 675,
-        alt: "HYROPS digital solutions across web, mobile, analytics, and cloud platforms",
+        height: 900,
+        alt: "HYROPS digital commerce solutions for modern businesses",
       },
     ],
     locale: "en_IN",
@@ -81,15 +87,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HYROPS – Your Complete Digital Growth Partner",
+    title: "HYROPS – Turn Your Business Into a Digital Experience",
     description:
-      "Affordable business websites starting at ₹6,999, mobile apps, custom software, digital marketing, and Cloud & DevOps solutions.",
-    images: ["/images/hero-ecosystem.jpg"],
+      "Websites from ₹6,999, e-commerce from ₹14,999, mobile apps from ₹15,000, and WhatsApp & Telegram automation from ₹4,999.",
+    images: ["/images/product-kerala-spices.jpg"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#10233F",
+  themeColor: "#101426",
   colorScheme: "light",
 };
 
@@ -100,8 +106,16 @@ const organizationSchema = {
   url: contactConfig.websiteUrl,
   logo: `${contactConfig.websiteUrl}/logo.png`,
   description:
-    "HYROPS provides Web & Mobile Development, Custom Software Development, Digital Marketing Services, and Cloud & DevOps Engineering for small businesses, startups, and enterprises.",
-  areaServed: ["Kerala", "India", "Worldwide"],
+    "HYROPS builds business websites, e-commerce platforms, custom mobile applications, and WhatsApp & Telegram business automation for startups, retailers, and product brands in Kerala, India, and worldwide.",
+  areaServed: ["Kerala", "Kollam", "Thiruvananthapuram", "India", "Worldwide"],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Janvi Building, Technopark Road, Kazhakkoottam",
+    addressLocality: "Thiruvananthapuram",
+    addressRegion: "Kerala",
+    postalCode: "695582",
+    addressCountry: "IN",
+  },
   contactPoint: {
     "@type": "ContactPoint",
     email: contactConfig.emails.info,
@@ -119,10 +133,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${manrope.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#172033] antialiased overflow-x-hidden">
+      <body className="min-h-screen flex flex-col bg-[#F8F9FC] text-[#111827] antialiased overflow-x-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

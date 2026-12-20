@@ -1,32 +1,33 @@
-import type { Metadata } from "next";
+import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
-  Globe,
-  Cpu,
-  TrendingUp,
-  Cloud,
   ArrowRight,
-  Check,
-  Smartphone,
-  ShoppingCart,
+  Bot,
+  Cloud,
+  Globe,
   Layers,
   Megaphone,
+  MessageSquare,
   Search,
+  ShoppingCart,
+  Smartphone,
   Sparkles,
+  Workflow,
 } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import CTA from "@/components/CTA";
-import { coreDivisions, serviceSubpages } from "@/lib/servicesData";
+import { contactConfig } from "@/config/contactConfig";
+import { serviceSubpages } from "@/lib/servicesData";
 
 export const metadata: Metadata = {
-  title: "Services – Web, Mobile, Software, Marketing & Cloud",
+  title: "Services | Websites, E-commerce, Mobile Apps & Automation | HYROPS",
   description:
-    "Explore HYROPS services: Website Development, Mobile App Development, E-commerce, Custom Software, Digital Marketing, SEO, AI Automation, and Cloud & DevOps.",
-  alternates: { canonical: "/services" },
+    "Explore HYROPS primary services—Website Development, E-commerce Stores, Mobile Apps, WhatsApp Automation, Telegram Bots, Custom Software—plus secondary Marketing, SEO, Cloud & DevOps.",
+  alternates: { canonical: `${contactConfig.websiteUrl}/services` },
 };
 
-const divisionIcons = { Globe, Cpu, TrendingUp, Cloud };
-const serviceIcons = {
+const iconMap = {
   Globe,
   Smartphone,
   ShoppingCart,
@@ -35,123 +36,78 @@ const serviceIcons = {
   Search,
   Sparkles,
   Cloud,
+  MessageSquare,
+  Bot,
+  Workflow,
 };
 
 export default function ServicesPage() {
+  const primaryServices = serviceSubpages.filter((s) => s.division === "Primary");
+  const secondaryServices = serviceSubpages.filter((s) => s.division === "Secondary");
+
   return (
-    <>
-      <section className="bg-[#10233F] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-7xl">
+    <div className="bg-[#F8F9FC]">
+      <section className="border-b border-[#E5E7EB] bg-white pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Services" }]} />
-          <div className="mt-8 max-w-3xl">
-            <p className="text-sm font-semibold text-[#10B981]">HYROPS Services</p>
-            <h1 className="mt-3 text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-tight tracking-tight text-balance">
-              Digital Solutions for Small Businesses, Startups &amp; Enterprises
+          <div className="max-w-3xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
+              HYROPS Services · Kerala &amp; India
+            </p>
+            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-[#111827] sm:text-5xl text-balance">
+              Digital products built to help your business sell and operate online.
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              Choose an individual service or combine web development, custom software, digital marketing, and cloud engineering under one partner.
+            <p className="mt-4 text-lg text-[#64748B]">
+              Our primary focus covers websites, e-commerce platforms, mobile applications, and
+              WhatsApp/Telegram automation—supported by marketing, SEO, cloud, and DevOps when you
+              need them.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Four Core Divisions */}
-      <section className="bg-white py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-2xl font-bold text-[#10233F] sm:text-3xl">
-            Four Core Business Divisions
+      {/* Primary Services */}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-extrabold text-[#111827] sm:text-3xl">
+            Core Divisions &amp; Primary Services
           </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {coreDivisions.map((division) => {
-              const Icon = divisionIcons[division.iconName];
-              return (
-                <div
-                  key={division.id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-7"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex size-11 items-center justify-center rounded-lg bg-[#10233F] text-white">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </div>
-                      <span className="font-mono text-sm font-semibold text-slate-400">
-                        {division.number}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 text-xl font-bold text-[#10233F]">
-                      {division.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-600">{division.description}</p>
-                    <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 text-sm text-[#172033]">
-                      {division.services.map((svc) => (
-                        <li key={svc} className="flex items-center gap-2">
-                          <Check className="size-4 text-[#10B981] shrink-0" aria-hidden="true" />
-                          <span>{svc}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-200">
-                    <Link
-                      href={division.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#10233F]"
-                    >
-                      <span>{division.ctaLabel}</span>
-                      <ArrowRight className="size-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+          <p className="mt-2 text-sm text-[#64748B]">
+            Direct, transparent starting prices in INR for standard packages.
+          </p>
 
-      {/* All 8 Service Subpages */}
-      <section className="bg-[#F8FAFC] py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold text-[#10233F] sm:text-3xl">
-              Explore Detailed Service Pages
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Select a service below to review deliverables, scope, process, and enquiry options.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {serviceSubpages.map((service) => {
-              const Icon = serviceIcons[service.iconName];
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {primaryServices.map((service) => {
+              const Icon = iconMap[service.iconName];
               return (
                 <Link
                   key={service.slug}
                   href={`/services/${service.slug}`}
-                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#2563EB]"
+                  className="group flex flex-col rounded-2xl border border-[#E5E7EB] bg-white p-6 transition-all hover:border-[#635BFF]/40 hover:shadow-lg"
                 >
-                  <div>
-                    <div className="flex size-10 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="inline-flex size-11 items-center justify-center rounded-xl bg-[#635BFF]/10 text-[#635BFF] group-hover:bg-[#635BFF] group-hover:text-white transition-colors">
                       <Icon className="size-5" aria-hidden="true" />
-                    </div>
-                    <p className="mt-4 text-xs font-medium text-slate-500">
-                      {service.division}
-                    </p>
-                    <h3 className="mt-1 text-lg font-bold text-[#10233F] group-hover:text-[#2563EB]">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600 line-clamp-3">
-                      {service.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
-                    <span className="text-[#10233F] tabular-nums">
-                      {service.startingPrice ? `From ${service.startingPrice}` : "Custom quote"}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[#2563EB]">
-                      Details
-                      <ArrowRight className="size-3.5" aria-hidden="true" />
-                    </span>
+                    {service.startingPrice && (
+                      <span className="font-mono text-sm font-bold text-[#111827] tabular-nums">
+                        From {service.startingPrice}
+                      </span>
+                    )}
                   </div>
+                  <p className="mt-4 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#009B86]">
+                    {service.categoryLabel}
+                  </p>
+                  <h3 className="mt-1 font-display text-xl font-bold text-[#111827] group-hover:text-[#635BFF] transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B] flex-1">
+                    {service.summary}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF]">
+                    <span>Explore Service</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </span>
                 </Link>
               );
             })}
@@ -159,19 +115,55 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <CTA
-            eyebrow="Transparent Scope"
-            title="Not sure which service fits your business best?"
-            description="Share your goals with HYROPS and we will recommend a clear, practical starting scope."
-            primaryLabel="Get a Free Consultation"
-            primaryHref="/contact"
-            secondaryLabel="View Pricing"
-            secondaryHref="/pricing"
-          />
+      {/* Secondary Services */}
+      <section className="border-t border-[#E5E7EB] bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-bold text-[#111827]">
+            Secondary Capabilities
+          </h2>
+          <p className="mt-2 text-sm text-[#64748B]">
+            Complementary digital marketing, SEO, cloud architecture, and DevOps engineering.
+          </p>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {secondaryServices.map((service) => {
+              const Icon = iconMap[service.iconName];
+              return (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className="group flex flex-col rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC]/70 p-5 transition-colors hover:border-[#635BFF]/40 hover:bg-white"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex size-9 items-center justify-center rounded-lg bg-white border border-[#E5E7EB] text-[#64748B] group-hover:text-[#635BFF]">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-display text-base font-bold text-[#111827]">
+                      {service.title}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-[#64748B] flex-1">
+                    {service.summary}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#635BFF]">
+                    <span>Learn More</span>
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
-    </>
+
+      <CTA
+        title="Not sure which package fits your business?"
+        description="Send us a brief note about your products or goals and we will recommend the cleanest starting option."
+        primaryLabel="Get a Free Recommendation"
+        primaryHref="/contact"
+        secondaryLabel="View Pricing"
+        secondaryHref="/pricing"
+      />
+    </div>
   );
 }

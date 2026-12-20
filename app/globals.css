@@ -1,20 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --hyrops-navy: #10233F;
-  --hyrops-blue: #2563EB;
-  --hyrops-emerald: #10B981;
-  --hyrops-bg: #F8FAFC;
-  --hyrops-text: #172033;
+  --hyrops-bg: #F8F9FC;
   --hyrops-white: #FFFFFF;
+  --hyrops-text: #111827;
+  --hyrops-muted: #64748B;
+  --hyrops-primary: #635BFF;
+  --hyrops-primary-hover: #4F46E5;
+  --hyrops-secondary: #00C2A8;
+  --hyrops-secondary-dark: #009B86;
+  --hyrops-dark: #101426;
+  --hyrops-dark-surface: #171C36;
+  --hyrops-border: #E5E7EB;
 }
 
 @theme inline {
   --color-background: var(--hyrops-bg);
   --color-foreground: var(--hyrops-text);
-  --color-navy: var(--hyrops-navy);
-  --color-brand-blue: var(--hyrops-blue);
-  --color-brand-emerald: var(--hyrops-emerald);
+  --color-muted: var(--hyrops-muted);
+  --color-brand: var(--hyrops-primary);
+  --color-brand-hover: var(--hyrops-primary-hover);
+  --color-teal: var(--hyrops-secondary);
+  --color-dark: var(--hyrops-dark);
+  --color-dark-surface: var(--hyrops-dark-surface);
+  --color-border: var(--hyrops-border);
+  --font-display: var(--font-manrope), "Manrope", var(--font-plus-jakarta-sans), system-ui, sans-serif;
   --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
@@ -30,21 +40,40 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+h1, h2, h3, .font-display {
+  font-family: var(--font-manrope), "Manrope", var(--font-plus-jakarta-sans), system-ui, sans-serif;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
+@keyframes meshDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
   }
-  100% {
-    transform: translateX(-50%);
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
   }
 }
 
-.animate-marquee {
-  animation: marquee 30s linear infinite;
+@keyframes meshDriftAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, 2%, 0) scale(1.04);
+  }
+}
+
+.hero-mesh-a {
+  animation: meshDrift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-mesh-b {
+  animation: meshDriftAlt 20s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -52,7 +81,8 @@ body {
     scroll-behavior: auto;
   }
 
-  .animate-marquee {
+  .hero-mesh-a,
+  .hero-mesh-b {
     animation: none;
   }
 

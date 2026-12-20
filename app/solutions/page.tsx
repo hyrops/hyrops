@@ -1,138 +1,143 @@
-import type { Metadata } from "next";
+import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
+  ArrowRight,
+  Croissant,
+  GraduationCap,
+  Package,
+  Shirt,
+  ShoppingBag,
   ShoppingCart,
+  Sparkles,
+  Stethoscope,
   Store,
   UtensilsCrossed,
-  Croissant,
-  Shirt,
-  Pill,
-  Stethoscope,
-  ShoppingBag,
-  GraduationCap,
-  Briefcase,
-  ArrowRight,
 } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import CTA from "@/components/CTA";
+import { contactConfig } from "@/config/contactConfig";
 import { businessCategories, solutionSubpages } from "@/lib/solutionsData";
 
 export const metadata: Metadata = {
-  title: "Business Solutions – Supermarkets, Retail, Clinics & CRM",
+  title: "Industry Solutions | Supermarkets, Grocery, Retail, Clinics & Restaurants | HYROPS",
   description:
-    "Tailored digital solutions by HYROPS for supermarkets, grocery stores, restaurants, bakeries, textile shops, medical shops, clinics, retail stores, CRM, and inventory management.",
-  alternates: { canonical: "/solutions" },
+    "Explore practical website, e-commerce, mobile app, and automation solutions tailored for supermarkets, grocery shops, restaurants, textile stores, bakeries, clinics, and distributors.",
+  alternates: { canonical: `${contactConfig.websiteUrl}/solutions` },
 };
 
-const categoryIcons = {
+const iconMap = {
   ShoppingCart,
   Store,
   UtensilsCrossed,
   Croissant,
   Shirt,
-  Pill,
+  Sparkles,
   Stethoscope,
   ShoppingBag,
   GraduationCap,
-  Briefcase,
+  Package,
 };
 
 export default function SolutionsPage() {
   return (
-    <>
-      <section className="bg-[#10233F] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-7xl">
+    <div className="bg-[#F8F9FC]">
+      <section className="border-b border-[#E5E7EB] bg-white pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Solutions" }]} />
-          <div className="mt-8 max-w-3xl">
-            <p className="text-sm font-semibold text-[#10B981]">
-              Digital Solutions by Business Type
+          <div className="max-w-3xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
+              Industry &amp; Operations Solutions
             </p>
-            <h1 className="mt-3 text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-tight tracking-tight text-balance">
-              Technology Solutions Designed for Your Business.
+            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-[#111827] sm:text-5xl text-balance">
+              Practical digital systems designed around how your business actually sells.
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-              Practical websites, online ordering catalogues, custom software, and marketing setups tailored to local businesses in Kerala and growing organizations everywhere.
+            <p className="mt-4 text-lg text-[#64748B]">
+              Whether you run a neighborhood grocery store, a clothing brand, a clinic, or a
+              distribution business, choose a focused digital setup matched to your customers.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 10 Business Categories */}
-      <section className="bg-[#F8FAFC] py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-extrabold text-[#111827]">
+            Business Categories We Serve
+          </h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {businessCategories.map((cat) => {
-              const Icon = categoryIcons[cat.iconName];
+              const Icon = iconMap[cat.iconName];
               return (
-                <article
+                <Link
                   key={cat.id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#2563EB]"
+                  href={cat.href}
+                  className="group flex flex-col rounded-2xl border border-[#E5E7EB] bg-white p-5 transition-all hover:border-[#635BFF]/40 hover:shadow-md"
                 >
-                  <div>
-                    <div className="flex size-11 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </div>
-                    <h2 className="mt-4 text-xl font-bold text-[#10233F]">
-                      {cat.title}
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {cat.description}
-                    </p>
-                    <p className="mt-4 text-xs font-medium text-slate-500">
-                      Recommended: {cat.recommendedServices.join(" · ")}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 border-t border-slate-100 pt-4">
-                    <Link
-                      href={cat.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#10233F]"
-                    >
-                      <span>View Solution</span>
-                      <ArrowRight className="size-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#F8F9FC] text-[#635BFF] group-hover:bg-[#635BFF] group-hover:text-white transition-colors">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-display text-base font-bold text-[#111827]">
+                    {cat.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] flex-1">
+                    {cat.description}
+                  </p>
+                  <p className="mt-3 pt-3 border-t border-[#E5E7EB] font-mono text-[10px] text-[#009B86]">
+                    {cat.recommendedServices.join(" · ")}
+                  </p>
+                </Link>
               );
             })}
           </div>
-        </div>
-      </section>
 
-      {/* Direct Solution Guides */}
-      <section className="bg-white py-16 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-2xl font-bold text-[#10233F] sm:text-3xl">
-            Dedicated Solution Pages
+          <h2 className="mt-16 font-display text-2xl font-extrabold text-[#111827]">
+            Dedicated Solution Blueprints
           </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {solutionSubpages.map((sol) => (
               <Link
                 key={sol.slug}
                 href={`/solutions/${sol.slug}`}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-5 py-4 text-sm font-semibold text-[#10233F] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white transition-all hover:border-[#635BFF]/40 hover:shadow-lg"
               >
-                <span>{sol.title}</span>
-                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                {sol.image && (
+                  <div className="aspect-[16/10] overflow-hidden bg-[#F8F9FC]">
+                    <img
+                      src={sol.image}
+                      alt={sol.imageAlt || sol.title}
+                      referrerPolicy="no-referrer"
+                      className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#635BFF]">
+                    {sol.eyebrow}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-lg font-bold text-[#111827] group-hover:text-[#635BFF] transition-colors">
+                    {sol.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#64748B] flex-1">
+                    {sol.summary}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF]">
+                    <span>View Solution</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#F8FAFC] py-16 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <CTA
-            eyebrow="Custom Fit"
-            title="Don't see your exact business type listed?"
-            description="Every business workflow is unique. Tell us what you do and we will recommend a simple, cost-effective digital plan."
-            primaryLabel="Start Your Project"
-            primaryHref="/contact"
-            secondaryLabel="See Pricing"
-            secondaryHref="/pricing"
-          />
-        </div>
-      </section>
-    </>
+      <CTA
+        title="Have a specific industry workflow?"
+        description="Tell us how customers currently order from you and we will outline the simplest digital setup."
+        primaryLabel="Discuss Your Workflow"
+        primaryHref="/contact"
+      />
+    </div>
   );
 }

@@ -3,13 +3,17 @@
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import {
-  CheckCircle2,
-  ArrowRight,
-  Loader2,
   AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
   MessageCircle,
 } from "lucide-react";
-import { contactConfig, buildWhatsAppUrl } from "@/config/contactConfig";
+import {
+  buildWhatsAppUrl,
+  contactConfig,
+  getWhatsAppPresetMessage,
+} from "@/config/contactConfig";
 
 export interface FormDataState {
   name: string;
@@ -43,8 +47,8 @@ interface ContactFormProps {
 export default function ContactForm({
   defaultService = "",
   compact = false,
-  heading = "Send Your Project Enquiry",
-  subheading = "Share your requirement and HYROPS will review your scope and respond with clear options.",
+  heading = "Start Your Project Enquiry",
+  subheading = "Share your requirement and HYROPS will review your scope and respond with transparent pricing options.",
   submitLabel = "Submit Enquiry",
 }: ContactFormProps) {
   const [formData, setFormData] = useState<FormDataState>({
@@ -142,8 +146,9 @@ export default function ContactForm({
     }));
   };
 
+  const basePreset = getWhatsAppPresetMessage(formData.service);
   const contextualWhatsAppMessage = [
-    `Hello HYROPS, I would like to enquire about: ${formData.service || "Digital Solutions"}.`,
+    basePreset,
     formData.name ? `Name: ${formData.name}` : "",
     formData.company ? `Business: ${formData.company}` : "",
     formData.location ? `Location: ${formData.location}` : "",
@@ -159,7 +164,6 @@ export default function ContactForm({
     e.preventDefault();
     if (isSubmitting) return;
 
-    // Basic honeypot spam protection
     if (formData.honeypot.trim().length > 0) {
       return;
     }
@@ -253,49 +257,49 @@ export default function ContactForm({
   };
 
   const inputBase = (hasError: boolean) =>
-    `w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#172033] outline-none transition placeholder:text-slate-400 focus-visible:ring-2 ${
+    `w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#111827] outline-none transition placeholder:text-slate-400 focus-visible:ring-2 ${
       hasError
         ? "border-rose-400 focus-visible:border-rose-500 focus-visible:ring-rose-100"
-        : "border-slate-300 focus-visible:border-[#2563EB] focus-visible:ring-blue-100"
+        : "border-[#E5E7EB] focus-visible:border-[#635BFF] focus-visible:ring-[#635BFF]/15"
     }`;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+    <div className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-8 shadow-sm">
       {isSubmitted ? (
         <div className="py-8 text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-50 text-[#10B981]">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#00C2A8]/15 text-[#009B86]">
             <CheckCircle2 className="size-8" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-2xl font-bold text-[#10233F]">
+          <h3 className="mt-4 font-display text-2xl font-bold text-[#111827]">
             Thank you, {formData.name}.
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
-            Your enquiry regarding <strong className="text-[#10233F]">{formData.service}</strong>{" "}
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#64748B]">
+            Your enquiry regarding <strong className="text-[#111827]">{formData.service}</strong>{" "}
             {submittedVia === "emailjs" ? "has been sent to our team." : "has been prepared."}{" "}
             We will review your requirements and reach out at{" "}
-            <strong className="text-[#10233F]">{formData.email}</strong>.
+            <strong className="text-[#111827]">{formData.email}</strong>.
           </p>
 
-          <dl className="mx-auto mt-6 max-w-md divide-y divide-slate-100 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 text-left text-sm">
+          <dl className="mx-auto mt-6 max-w-md divide-y divide-[#E5E7EB] rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC] p-4 text-left text-sm">
             {formData.company && (
               <div className="flex justify-between py-2 gap-4">
-                <dt className="text-slate-500">Business</dt>
-                <dd className="font-medium text-[#10233F] text-right">{formData.company}</dd>
+                <dt className="text-[#64748B]">Business</dt>
+                <dd className="font-medium text-[#111827] text-right">{formData.company}</dd>
               </div>
             )}
             <div className="flex justify-between py-2 gap-4">
-              <dt className="text-slate-500">Phone</dt>
-              <dd className="font-medium text-[#10233F] tabular-nums">{formData.phone}</dd>
+              <dt className="text-[#64748B]">Phone</dt>
+              <dd className="font-mono font-medium text-[#111827] tabular-nums">{formData.phone}</dd>
             </div>
             {formData.location && (
               <div className="flex justify-between py-2 gap-4">
-                <dt className="text-slate-500">Location</dt>
-                <dd className="font-medium text-[#10233F] text-right">{formData.location}</dd>
+                <dt className="text-[#64748B]">Location</dt>
+                <dd className="font-medium text-[#111827] text-right">{formData.location}</dd>
               </div>
             )}
             <div className="flex justify-between py-2 gap-4">
-              <dt className="text-slate-500">Budget</dt>
-              <dd className="font-medium text-[#10233F] text-right">
+              <dt className="text-[#64748B]">Budget</dt>
+              <dd className="font-medium text-[#111827] text-right">
                 {formData.budget || "To be discussed"}
               </dd>
             </div>
@@ -305,7 +309,7 @@ export default function ContactForm({
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-lg bg-[#10233F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB]"
+              className="rounded-xl bg-[#101426] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#635BFF]"
             >
               Send Another Enquiry
             </button>
@@ -314,7 +318,7 @@ export default function ContactForm({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#059669]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#00C2A8] px-5 py-2.5 text-sm font-bold text-[#101426] transition-colors hover:bg-[#00b098]"
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 <span>Follow Up on WhatsApp</span>
@@ -324,12 +328,11 @@ export default function ContactForm({
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate>
-          <div className="mb-6 border-b border-slate-100 pb-4">
-            <h3 className="text-xl font-bold text-[#10233F]">{heading}</h3>
-            <p className="mt-1 text-sm text-slate-600">{subheading}</p>
+          <div className="mb-6 border-b border-[#E5E7EB] pb-4">
+            <h3 className="font-display text-xl font-bold text-[#111827]">{heading}</h3>
+            <p className="mt-1 text-sm text-[#64748B]">{subheading}</p>
           </div>
 
-          {/* Honeypot field hidden from real users */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="website_hp">Leave this field empty</label>
             <input
@@ -346,7 +349,7 @@ export default function ContactForm({
           {apiError && (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+              className="mb-5 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
             >
               <AlertCircle className="size-5 shrink-0 text-rose-600 mt-0.5" aria-hidden="true" />
               <div className="space-y-1">
@@ -358,7 +361,7 @@ export default function ContactForm({
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="contact-name" className="block text-sm font-medium text-[#172033]">
+              <label htmlFor="contact-name" className="block text-sm font-medium text-[#111827]">
                 Name <span className="text-rose-600">*</span>
               </label>
               <input
@@ -381,8 +384,8 @@ export default function ContactForm({
             </div>
 
             <div>
-              <label htmlFor="contact-company" className="block text-sm font-medium text-[#172033]">
-                Business Name <span className="text-slate-400 font-normal">(Optional)</span>
+              <label htmlFor="contact-company" className="block text-sm font-medium text-[#111827]">
+                Business Name <span className="text-[#64748B] font-normal">(Optional)</span>
               </label>
               <input
                 id="contact-company"
@@ -392,13 +395,13 @@ export default function ContactForm({
                 value={formData.company}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                placeholder="Shop, startup, or company name"
+                placeholder="Shop, brand, or company name"
                 className={`mt-1.5 ${inputBase(false)}`}
               />
             </div>
 
             <div>
-              <label htmlFor="contact-phone" className="block text-sm font-medium text-[#172033]">
+              <label htmlFor="contact-phone" className="block text-sm font-medium text-[#111827]">
                 Phone Number <span className="text-rose-600">*</span>
               </label>
               <input
@@ -411,7 +414,7 @@ export default function ContactForm({
                 onBlur={handleBlur}
                 aria-invalid={Boolean(errors.phone)}
                 placeholder="+91 XXXXX XXXXX"
-                className={`mt-1.5 tabular-nums ${inputBase(Boolean(errors.phone))}`}
+                className={`mt-1.5 font-mono tabular-nums ${inputBase(Boolean(errors.phone))}`}
               />
               {errors.phone && (
                 <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
@@ -421,7 +424,7 @@ export default function ContactForm({
             </div>
 
             <div>
-              <label htmlFor="contact-email" className="block text-sm font-medium text-[#172033]">
+              <label htmlFor="contact-email" className="block text-sm font-medium text-[#111827]">
                 Email <span className="text-rose-600">*</span>
               </label>
               <input
@@ -445,7 +448,7 @@ export default function ContactForm({
 
             {!compact && (
               <div>
-                <label htmlFor="contact-location" className="block text-sm font-medium text-[#172033]">
+                <label htmlFor="contact-location" className="block text-sm font-medium text-[#111827]">
                   Location <span className="text-rose-600">*</span>
                 </label>
                 <input
@@ -456,7 +459,7 @@ export default function ContactForm({
                   onChange={handleChange}
                   onBlur={handleBlur}
                   aria-invalid={Boolean(errors.location)}
-                  placeholder="City / District (e.g., Kochi, Kerala)"
+                  placeholder="City / District (e.g., Kollam, Kerala)"
                   className={`mt-1.5 ${inputBase(Boolean(errors.location))}`}
                 />
                 {errors.location && (
@@ -468,7 +471,7 @@ export default function ContactForm({
             )}
 
             <div className={compact ? "sm:col-span-2" : ""}>
-              <label htmlFor="contact-service" className="block text-sm font-medium text-[#172033]">
+              <label htmlFor="contact-service" className="block text-sm font-medium text-[#111827]">
                 Service Interested In <span className="text-rose-600">*</span>
               </label>
               <select
@@ -496,8 +499,8 @@ export default function ContactForm({
 
             {!compact && (
               <div className="sm:col-span-2">
-                <label htmlFor="contact-budget" className="block text-sm font-medium text-[#172033]">
-                  Budget Range <span className="text-slate-400 font-normal">(Optional)</span>
+                <label htmlFor="contact-budget" className="block text-sm font-medium text-[#111827]">
+                  Budget Range <span className="text-[#64748B] font-normal">(Optional)</span>
                 </label>
                 <select
                   id="contact-budget"
@@ -518,7 +521,7 @@ export default function ContactForm({
           </div>
 
           <div className="mt-5">
-            <label htmlFor="contact-message" className="block text-sm font-medium text-[#172033]">
+            <label htmlFor="contact-message" className="block text-sm font-medium text-[#111827]">
               Project Description <span className="text-rose-600">*</span>
             </label>
             <textarea
@@ -529,7 +532,7 @@ export default function ContactForm({
               onChange={handleChange}
               onBlur={handleBlur}
               aria-invalid={Boolean(errors.message)}
-              placeholder="Tell us about your business, pages or features needed, or marketing/cloud goals..."
+              placeholder="Tell us about your products, website/store goals, mobile app idea, or automation needs..."
               className={`mt-1.5 resize-y ${inputBase(Boolean(errors.message))}`}
             />
             {errors.message && (
@@ -543,7 +546,7 @@ export default function ContactForm({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#10233F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#635BFF] px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-[#635BFF]/20 transition-colors hover:bg-[#4F46E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>
@@ -563,7 +566,7 @@ export default function ContactForm({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#10B981] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#059669]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#00C2A8] px-5 py-3.5 text-sm font-bold text-[#101426] transition-colors hover:bg-[#00b098]"
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 <span>Send via WhatsApp</span>
@@ -571,7 +574,7 @@ export default function ContactForm({
             )}
           </div>
 
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-[#64748B]">
             By submitting, you agree to be contacted by HYROPS regarding your enquiry.
           </p>
         </form>
