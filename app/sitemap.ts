@@ -11,9 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     "",
-    "/business-solutions",
+    "/website-development",
+    "/app-development",
+    "/crm-software",
+    "/digital-marketing",
     "/event-websites",
-    "/technology-solutions",
+    "/business-solutions",
     "/services",
     "/solutions",
     "/locations",
@@ -33,7 +36,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:
       route === ""
         ? 1
-        : ["/business-solutions", "/event-websites", "/technology-solutions", "/pricing"].includes(route)
+        : [
+            "/website-development",
+            "/app-development",
+            "/crm-software",
+            "/digital-marketing",
+            "/event-websites",
+            "/pricing",
+          ].includes(route)
         ? 0.9
         : 0.8,
   }));

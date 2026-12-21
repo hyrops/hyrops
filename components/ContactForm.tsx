@@ -14,6 +14,7 @@ import {
   contactConfig,
   getWhatsAppPresetMessage,
 } from "@/config/contactConfig";
+import { trackEvent } from "@/lib/analytics";
 
 export interface FormDataState {
   name: string;
@@ -222,6 +223,7 @@ export default function ContactForm({
         );
       }
 
+      trackEvent("lead_form_submitted", { service: formData.service });
       setIsSubmitted(true);
     } catch (err: unknown) {
       setApiError(
@@ -285,6 +287,7 @@ export default function ContactForm({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { service: formData.service || "contact_success" })}
               className="inline-flex items-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#189446]"
             >
               <WhatsAppIcon className="size-4 shrink-0" />
@@ -470,7 +473,7 @@ export default function ContactForm({
               value={formData.message}
               onChange={handleChange}
               onBlur={handleBlur}
-              placeholder="Tell us about your website, store, celebration date, mobile app, or cloud/DevOps requirement..."
+              placeholder="Tell us about your website, online store, mobile app, CRM software, digital marketing, or celebration date..."
               className={`mt-1.5 resize-y ${inputBase(Boolean(errors.message))}`}
             />
             {errors.message && <p className="mt-1 text-xs font-medium text-rose-600">{errors.message}</p>}
@@ -499,6 +502,7 @@ export default function ContactForm({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { service: formData.service || "contact_form" })}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#189446]"
             >
               <WhatsAppIcon className="size-4 shrink-0" />

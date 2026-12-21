@@ -9,7 +9,7 @@ import { contactConfig, WHATSAPP_MESSAGES } from "@/config/contactConfig";
 export const metadata: Metadata = {
   title: "Contact HYROPS | Business, Event Website & Technology Enquiries",
   description:
-    "Contact HYROPS in Thiruvananthapuram, Kerala for business websites (₹6,999+), event websites (₹999+), e-commerce stores (₹14,999+), mobile apps, AI, or cloud & DevOps.",
+    "Contact HYROPS in Thiruvananthapuram, Kerala for business websites (₹6,999+), e-commerce stores (₹14,999+), mobile apps (₹15,000+), CRM software, digital marketing (₹3,999/mo+), and event websites (₹999+).",
   alternates: { canonical: `${contactConfig.websiteUrl}/contact` },
 };
 

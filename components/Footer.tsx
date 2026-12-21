@@ -32,8 +32,8 @@ export default function Footer() {
               {contactConfig.tagline}
             </p>
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
-              One unified digital solutions partner for growing businesses, unforgettable personal
-              celebrations, and modern software and cloud engineering.
+              Creative digital solutions partner delivering business websites, e-commerce stores,
+              mobile applications, CRM software, digital marketing, and unforgettable event websites.
             </p>
             <div className="space-y-2.5 pt-2 text-xs text-slate-300">
               <a
@@ -70,21 +70,21 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Primary Divisions */}
+          {/* 5 Divisions */}
           <div className="lg:col-span-2">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
               Divisions
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-              <li><Link href="/business-solutions" className="hover:text-white transition-colors">Business Solutions</Link></li>
+              <li><Link href="/website-development" className="hover:text-white transition-colors">Website Development</Link></li>
+              <li><Link href="/app-development" className="hover:text-white transition-colors">App Development</Link></li>
+              <li><Link href="/crm-software" className="hover:text-white transition-colors">CRM &amp; Software</Link></li>
+              <li><Link href="/digital-marketing" className="hover:text-white transition-colors">Digital Marketing</Link></li>
               <li><Link href="/event-websites" className="hover:text-white transition-colors">Event Websites</Link></li>
-              <li><Link href="/technology-solutions" className="hover:text-white transition-colors">Technology Solutions</Link></li>
-              <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing &amp; Packages</Link></li>
-              <li><Link href="/services" className="hover:text-white transition-colors">All Services</Link></li>
             </ul>
           </div>
 
-          {/* Business & Events */}
+          {/* Web & Events */}
           <div className="lg:col-span-2">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
               Web &amp; Events
@@ -94,21 +94,21 @@ export default function Footer() {
               <li><Link href="/services/ecommerce-development" className="hover:text-white transition-colors">E-commerce Stores</Link></li>
               <li><Link href="/event-websites#templates" className="hover:text-white transition-colors">Wedding Websites</Link></li>
               <li><Link href="/services/whatsapp-automation" className="hover:text-white transition-colors">WhatsApp Automation</Link></li>
-              <li><Link href="/services/digital-marketing" className="hover:text-white transition-colors">SEO &amp; Marketing</Link></li>
+              <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing &amp; Packages</Link></li>
             </ul>
           </div>
 
-          {/* Technology */}
+          {/* Software & Growth */}
           <div className="lg:col-span-2">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
-              Technology
+              Software &amp; Growth
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               <li><Link href="/services/mobile-app-development" className="hover:text-white transition-colors">Mobile Apps</Link></li>
-              <li><Link href="/services/custom-software-development" className="hover:text-white transition-colors">Custom Software</Link></li>
               <li><Link href="/services/crm-development" className="hover:text-white transition-colors">CRM Systems</Link></li>
-              <li><Link href="/services/cloud-solutions" className="hover:text-white transition-colors">Cloud Architecture</Link></li>
-              <li><Link href="/services/devops-services" className="hover:text-white transition-colors">DevOps &amp; CI/CD</Link></li>
+              <li><Link href="/services/school-management-system" className="hover:text-white transition-colors">School Management</Link></li>
+              <li><Link href="/services/erp-development" className="hover:text-white transition-colors">Inventory &amp; Billing</Link></li>
+              <li><Link href="/services/seo-services" className="hover:text-white transition-colors">SEO Services</Link></li>
             </ul>
           </div>
 

@@ -415,7 +415,7 @@ export default function BusinessSolutionsPage() {
           <div className="mt-6 rounded-2xl border border-[#E6E3F2] bg-white p-5 flex items-start gap-3">
             <CheckCircle2 className="size-5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-xs leading-relaxed text-[#5C5F7A]">
-              <strong className="text-[#0F1021]">Third-party &amp; renewal disclosures:</strong> Payment gateway transaction fees, SMS/WhatsApp Business API charges, Google Play ($25) &amp; Apple Developer ($99/yr) fees, ad spend, cloud usage bills, and post-Year-1 domain &amp; hosting renewals are billed separately by their respective providers.
+              <strong className="text-[#0F1021]">Third-party &amp; renewal disclosures:</strong> Payment gateway transaction fees, SMS/WhatsApp Business API charges, Google Play ($25) &amp; Apple Developer ($99/yr) fees, ad spend, and post-Year-1 domain &amp; hosting renewals are billed separately by their respective providers.
             </p>
           </div>
         </div>

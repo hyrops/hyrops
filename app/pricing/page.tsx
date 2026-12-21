@@ -10,6 +10,7 @@ import {
   getPackageWhatsAppMessage,
 } from "@/config/contactConfig";
 import {
+  marketingPackages,
   mobileAndAutomationPackages,
   packageComparisonRows,
   websitePackages,
@@ -17,9 +18,9 @@ import {
 import { eventPackages } from "@/lib/eventTemplatesData";
 
 export const metadata: Metadata = {
-  title: "Pricing & Packages | Business Websites ₹6,999+, Events ₹999+ | HYROPS",
+  title: "Pricing & Packages | Websites ₹6,999+, Apps ₹15,000+, Marketing ₹3,999/mo+, Events ₹999+ | HYROPS",
   description:
-    "Transparent INR pricing across HYROPS Business Websites (₹6,999, ₹7,999), E-commerce (₹14,999+), Event Websites (₹999, ₹1,999, ₹2,999), Mobile Apps (₹15,000+), and Automation (₹4,999+).",
+    "Transparent INR pricing across HYROPS Business Websites (₹6,999, ₹7,999), E-commerce (₹14,999+), Mobile Apps (₹15,000+), Digital Marketing (₹3,999/mo+), Automation (₹4,999+), and Event Websites (₹999+).",
   alternates: { canonical: `${contactConfig.websiteUrl}/pricing` },
 };
 
@@ -36,13 +37,14 @@ export default function PricingPage() {
             Clear packages in INR for every goal.
           </h1>
           <p className="mt-4 max-w-2xl text-base text-[#5C5F7A] sm:text-lg">
-            Compare Business Websites, E-commerce Stores, Event Invitation Websites, Mobile Apps,
-            and Automation packages—with hosting terms and third-party costs clearly disclosed.
+            Compare Website Development, E-commerce, Digital Marketing, Event Invitation Websites,
+            Mobile Apps, and Automation packages—with hosting terms and third-party costs clearly disclosed.
           </p>
         </div>
       </section>
 
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* Websites & E-commerce */}
         <div className="mx-auto max-w-7xl">
           <h2 className="font-display text-2xl font-extrabold text-[#0F1021] sm:text-3xl mb-6">
             Business Websites &amp; E-commerce
@@ -104,6 +106,46 @@ export default function PricingPage() {
           </div>
         </div>
 
+        {/* Digital Marketing Plans */}
+        <div className="mx-auto max-w-7xl">
+          <h2 className="font-display text-2xl font-extrabold text-[#0F1021] sm:text-3xl mb-6">
+            Digital Marketing Monthly Plans
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {marketingPackages.map((pkg) => (
+              <div
+                key={pkg.id}
+                className={`flex flex-col rounded-3xl border p-6 bg-white ${
+                  pkg.recommended ? "border-[#632BDB] ring-1 ring-[#632BDB]/20 shadow-lg" : "border-[#E6E3F2]"
+                }`}
+              >
+                <h3 className="font-display text-lg font-bold text-[#0F1021]">{pkg.name}</h3>
+                <div className="mt-3">
+                  {pkg.pricePrefix && <span className="block font-mono text-[10px] text-[#5C5F7A]">{pkg.pricePrefix}</span>}
+                  <span className="font-mono text-3xl font-bold text-[#0F1021] tabular-nums">{pkg.price}</span>
+                  <p className="mt-1 text-xs text-[#5C5F7A]">{pkg.priceLabel}</p>
+                </div>
+                <ul className="mt-4 space-y-2 border-t border-[#E6E3F2] pt-4 text-xs text-[#0F1021]/90 flex-1">
+                  {pkg.includes.map((inc) => (
+                    <li key={inc} className="flex items-start gap-2">
+                      <Check className="size-3.5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{inc}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 space-y-2">
+                  <Link href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`} className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#09091B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#632BDB]">
+                    <span>{pkg.ctaLabel}</span>
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                  <WhatsAppButton message={getPackageWhatsAppMessage(pkg)} label="WhatsApp" variant="compact" className="w-full py-2" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Event Websites */}
         <div className="mx-auto max-w-7xl">
           <h2 className="font-display text-2xl font-extrabold text-[#0F1021] sm:text-3xl mb-6">
             Event Websites &amp; Digital Invitations
@@ -136,6 +178,7 @@ export default function PricingPage() {
           </div>
         </div>
 
+        {/* Apps & Automation */}
         <div className="mx-auto max-w-7xl">
           <h2 className="font-display text-2xl font-extrabold text-[#0F1021] sm:text-3xl mb-6">
             Mobile Apps &amp; Automation
@@ -159,14 +202,14 @@ export default function PricingPage() {
           </div>
 
           <p className="mt-8 rounded-2xl border border-[#E6E3F2] bg-white p-5 text-xs leading-relaxed text-[#5C5F7A]">
-            *Starter (₹6,999) and Business (₹7,999) websites include first-year domain registration (subject to availability) and hosting; annual renewal charges apply after year 1. Payment gateway transaction fees, Meta/WhatsApp Business API fees, SMS costs, Google Play ($25) &amp; Apple Developer ($99/yr) fees, ad spend, and Azure/AWS cloud provider usage bills are excluded and billed directly by their respective providers.
+            *Starter (₹6,999) and Business (₹7,999) websites include first-year domain registration (subject to availability) and hosting; annual renewal charges apply after year 1. Payment gateway transaction fees, Meta/WhatsApp Business API fees, SMS costs, Google Play ($25) &amp; Apple Developer ($99/yr) fees, and digital marketing ad spend are excluded and billed directly by their respective providers.
           </p>
         </div>
       </section>
 
       <CTA
         title="Need a custom quotation?"
-        description="Share your scope for custom software, AI, cloud/DevOps, or multi-event packages."
+        description="Share your scope for CRM systems, school management, inventory/billing software, mobile apps, or multi-event packages."
       />
     </div>
   );

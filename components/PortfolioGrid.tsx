@@ -13,13 +13,15 @@ import {
 interface PortfolioGridProps {
   limit?: number;
   showFilters?: boolean;
+  initialCategory?: string;
 }
 
 export default function PortfolioGrid({
   limit,
   showFilters = true,
+  initialCategory = "All",
 }: PortfolioGridProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
 
   const filtered =
@@ -33,12 +35,16 @@ export default function PortfolioGrid({
     switch (category) {
       case "E-commerce":
         return "/contact?service=E-commerce+Website";
-      case "Events":
+      case "Event Websites":
         return "/event-websites#templates";
-      case "Applications":
+      case "Mobile Applications":
         return "/contact?service=Mobile+Application";
-      case "Technology":
-        return "/contact?service=Cloud+%26+DevOps";
+      case "CRM":
+        return "/contact?service=CRM+System";
+      case "Business Software":
+        return "/contact?service=Custom+Business+Software";
+      case "Digital Marketing":
+        return "/contact?service=Digital+Marketing+%2F+SEO";
       default:
         return "/contact?service=Business+Website";
     }
@@ -121,6 +127,7 @@ export default function PortfolioGrid({
                     alt={project.imageAlt}
                     loading="lazy"
                     decoding="async"
+                    referrerPolicy="no-referrer"
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -155,7 +162,9 @@ export default function PortfolioGrid({
                     href={getServiceLink(project.category)}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#632BDB] hover:text-[#09091B] transition-colors"
                   >
-                    <span>{project.category === "Events" ? "Preview Templates" : "Build Similar"}</span>
+                    <span>
+                      {project.category === "Event Websites" ? "Preview Templates" : "Build Similar"}
+                    </span>
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
                   <span className="text-[11px] text-[#5C5F7A]">Concept showcase</span>

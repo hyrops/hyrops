@@ -26,9 +26,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const defaultTitle = "HYROPS | Business Websites, Event Websites & Technology Solutions";
+const defaultTitle =
+  "HYROPS | Websites, Mobile Apps, CRM Software, Digital Marketing & Event Websites";
 const defaultDescription =
-  "Digital solutions for businesses, individuals, and enterprises in Kerala, India. Business websites from ₹6,999, custom event invitation websites from ₹999, plus e-commerce, mobile apps, AI, cloud, and DevOps.";
+  "Your Vision. Our Creativity. Digital Excellence. Business websites from ₹6,999, e-commerce from ₹14,999, mobile apps from ₹15,000, CRM & business software, digital marketing from ₹3,999/mo, and event websites from ₹999 in Kerala, India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(contactConfig.websiteUrl),
@@ -42,18 +43,22 @@ export const metadata: Metadata = {
     "Website Development Company Kerala",
     "Website Development Kollam",
     "Website Development Trivandrum",
+    "E-commerce Website Development Kerala",
     "Mobile App Development Kerala",
+    "Android App Development India",
+    "CRM Software Development Kerala",
+    "School Management System Kerala",
+    "Inventory and Billing Software Kerala",
+    "Business Automation Kerala",
     "Digital Marketing Company Kerala",
-    "CRM Development Kerala",
-    "Software Development Company Kerala",
+    "SEO Services Kerala",
+    "Google Ads Management Kerala",
+    "Social Media Marketing Kerala",
     "Event Website Kerala",
     "Wedding Invitation Website India",
     "Engagement Website Kerala",
     "Baby Shower Invitation Website",
-    "E-commerce Website Development Kerala",
     "WhatsApp Automation India",
-    "Cloud DevOps Services India",
-    "AI Application Development Kerala",
   ],
   authors: [{ name: "HYROPS", url: contactConfig.websiteUrl }],
   creator: "HYROPS",
@@ -86,10 +91,10 @@ export const metadata: Metadata = {
     siteName: "HYROPS",
     images: [
       {
-        url: "/images/event-wedding-hero.jpg",
+        url: "/images/demo-supermarket.jpg",
         width: 1200,
         height: 900,
-        alt: "HYROPS Business Websites, Event Websites, and Technology Solutions",
+        alt: "HYROPS Websites, Mobile Apps, CRM Software, Digital Marketing, and Event Websites",
       },
     ],
     locale: "en_IN",
@@ -99,7 +104,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
-    images: ["/images/event-wedding-hero.jpg"],
+    images: ["/images/demo-supermarket.jpg"],
   },
 };
 

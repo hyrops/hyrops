@@ -34,18 +34,20 @@ export const WHATSAPP_DISPLAY_NUMBER = "+91 9656329642";
 export const WHATSAPP_MESSAGES = {
   general: "Hi HYROPS, I am interested in your digital solutions.",
   website:
-    "Hi HYROPS, I am interested in developing a professional business website. Please share your packages and pricing.",
+    "Hi HYROPS, I am interested in Website Development (Business or E-commerce Website). Please share your packages and pricing.",
   ecommerce:
     "Hi HYROPS, I need an e-commerce website to sell my products online with payment gateway integration.",
   mobileApp:
-    "Hi HYROPS, I am interested in developing a custom mobile application for my business.",
+    "Hi HYROPS, I am interested in App Development (Android, iOS, or cross-platform mobile application). Please share details.",
+  crmSoftware:
+    "Hi HYROPS, I would like to discuss CRM & Business Software (CRM, School Management, Inventory, Billing, or Custom Software).",
+  digitalMarketing:
+    "Hi HYROPS, I am interested in Digital Marketing services (SEO, Social Media, Google Ads, or Meta Ads starting at ₹3,999/month).",
   whatsappAutomation: "Hi HYROPS, I need WhatsApp automation for my business.",
   telegramBot:
     "Hi HYROPS, I am interested in developing a Telegram bot for my business.",
   event:
-    "Hi HYROPS, I would like to create a custom event invitation website (Wedding, Engagement, Baby Shower, Birthday, or Celebration). Please share package details.",
-  technology:
-    "Hi HYROPS, I would like to discuss a Technology Solution (AI, Custom Software, Mobile App, Cloud, or DevOps). Please share next steps.",
+    "Hi HYROPS, I would like to create a custom Event Website (Wedding, Engagement, Baby Shower, Birthday, Anniversary, Baptism, Housewarming, or Naming Ceremony). Please share package details.",
   pricing:
     "Hi HYROPS, I would like to know more about your pricing and packages.",
 } as const;
@@ -71,7 +73,7 @@ export const contactConfig = {
   brandName: "HYROPS",
   companyName: "HYROPS",
   legalDisplayName: "HYROPS",
-  tagline: "Building Digital Experiences. Empowering Businesses. Celebrating Moments.",
+  tagline: "Your Vision. Our Creativity. Digital Excellence.",
   websiteUrl: configuredSiteUrl,
   primaryMarket: "Kerala, India",
   secondaryMarket: "All India & International Clients",
@@ -111,31 +113,36 @@ export const contactConfig = {
   servicesList: [
     "Business Website",
     "E-commerce Website",
+    "Portfolio / Landing Page",
+    "Mobile Application",
+    "CRM System",
+    "School Management System",
+    "Inventory / Billing Software",
+    "Workflow Automation",
+    "Custom Business Software",
+    "Digital Marketing / SEO",
+    "Google Ads / Meta Ads",
+    "Social Media Marketing",
+    "WhatsApp Automation",
+    "Telegram Bot",
     "Wedding Invitation Website",
     "Engagement Website",
     "Baby Shower Website",
     "Birthday / Anniversary Website",
     "Custom Event Website",
-    "Mobile Application",
-    "AI Application Development",
-    "Custom Shopping Platform",
-    "WhatsApp Automation",
-    "Telegram Bot",
-    "Custom Software",
-    "Digital Marketing / SEO",
-    "Cloud & DevOps",
     "Other",
   ],
 
   budgetRanges: [
     "₹999 – ₹1,999 (Basic / Premium Event Website)",
     "₹2,000 – ₹2,999 (Luxury Event Website)",
+    "₹3,999+/month (Digital Marketing Plan)",
     "₹4,999 – ₹7,999 (Starter / Business Website / Automation)",
     "₹8,000 – ₹14,999",
     "₹15,000 – ₹24,999 (E-commerce / Basic Mobile App)",
     "₹25,000 – ₹75,000 (Custom Store / Shopping App)",
-    "₹75,000 – ₹2,50,000",
-    "₹2,50,000+ (Custom Software / AI / Cloud)",
+    "₹75,000 – ₹2,50,000 (CRM / Business Software)",
+    "₹2,50,000+ (Custom Software Platform)",
     "To Be Discussed",
   ],
 
@@ -157,6 +164,7 @@ export function getWhatsAppPresetMessage(service?: string): string {
   switch (service) {
     case "Business Website":
     case "Website Development":
+    case "Portfolio / Landing Page":
       return WHATSAPP_MESSAGES.website;
     case "E-commerce Website":
     case "Custom Shopping Platform":
@@ -168,20 +176,29 @@ export function getWhatsAppPresetMessage(service?: string): string {
     case "Birthday / Anniversary Website":
     case "Custom Event Website":
     case "Event Website":
+    case "Event Websites":
       return WHATSAPP_MESSAGES.event;
     case "Mobile Application":
     case "Mobile App Development":
+    case "App Development":
       return WHATSAPP_MESSAGES.mobileApp;
+    case "CRM System":
+    case "School Management System":
+    case "Inventory / Billing Software":
+    case "Workflow Automation":
+    case "Custom Business Software":
+    case "CRM & Software":
+      return WHATSAPP_MESSAGES.crmSoftware;
+    case "Digital Marketing / SEO":
+    case "Google Ads / Meta Ads":
+    case "Social Media Marketing":
+    case "Digital Marketing":
+      return WHATSAPP_MESSAGES.digitalMarketing;
     case "WhatsApp Automation":
       return WHATSAPP_MESSAGES.whatsappAutomation;
     case "Telegram Bot":
     case "Telegram Bot Development":
       return WHATSAPP_MESSAGES.telegramBot;
-    case "AI Application Development":
-    case "Custom Software":
-    case "Cloud & DevOps":
-    case "Technology Solutions":
-      return WHATSAPP_MESSAGES.technology;
     case "Pricing":
     case "Pricing Enquiry":
       return WHATSAPP_MESSAGES.pricing;
@@ -194,7 +211,7 @@ export function getPackageWhatsAppMessage(pkg: {
   name: string;
   price: string;
   pricePrefix?: string;
-  category: "website" | "ecommerce" | "mobile" | "automation";
+  category: "website" | "ecommerce" | "mobile" | "automation" | "marketing";
   id?: string;
 }): string {
   const priceText = pkg.pricePrefix
@@ -209,6 +226,9 @@ export function getPackageWhatsAppMessage(pkg: {
   }
   if (pkg.category === "mobile") {
     return `Hi HYROPS, I am interested in developing a custom mobile application for my business (${pkg.name} – ${priceText}).`;
+  }
+  if (pkg.category === "marketing") {
+    return `Hi HYROPS, I am interested in the ${pkg.name} Digital Marketing plan (${priceText}). Please share details.`;
   }
   if (pkg.id === "telegram-bot") {
     return `Hi HYROPS, I am interested in developing a Telegram bot for my business (${priceText}).`;

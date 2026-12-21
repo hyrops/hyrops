@@ -41,11 +41,13 @@ export interface PortfolioProject {
   id: string;
   title: string;
   category:
-    | "Business"
+    | "Websites"
     | "E-commerce"
-    | "Events"
-    | "Applications"
-    | "Technology";
+    | "Mobile Applications"
+    | "CRM"
+    | "Business Software"
+    | "Digital Marketing"
+    | "Event Websites";
   description: string;
   technologies: string[];
   image: string;
@@ -219,34 +221,37 @@ export const businessCategories: BusinessCategoryCard[] = [
   { id: "restaurants", title: "Restaurants", description: "Fast digital menu, table enquiries, store directions, and takeaway orders.", recommendedServices: ["Menu Website", "Automation"], href: "/solutions/restaurants" },
   { id: "textile-shops", title: "Textile & Retail", description: "Seasonal collections with crisp photography, size options, and checkout.", recommendedServices: ["E-commerce", "Catalogue"], href: "/solutions/retail-business" },
   { id: "events", title: "Personal Celebrations", description: "Wedding, engagement, baby shower, and milestone digital invitations.", recommendedServices: ["Basic ₹999", "Luxury ₹2,999"], href: "/event-websites" },
-  { id: "technology", title: "Startups & Tech Teams", description: "Custom apps, AI integrations, Azure/AWS, Kubernetes, and DevOps.", recommendedServices: ["Cloud", "DevOps", "AI"], href: "/technology-solutions" },
+  { id: "software", title: "Schools & Growing Teams", description: "Custom CRM, school management, inventory, billing, and workflow automation.", recommendedServices: ["CRM", "Billing", "Mobile Apps"], href: "/crm-software" },
 ];
 
 export const portfolioCategories = [
   "All",
-  "Business",
+  "Websites",
   "E-commerce",
-  "Events",
-  "Applications",
-  "Technology",
+  "Mobile Applications",
+  "CRM",
+  "Business Software",
+  "Digital Marketing",
+  "Event Websites",
 ] as const;
 
 export const portfolioProjects: PortfolioProject[] = [
   { id: "supermarket-ecommerce-demo", title: "Supermarket E-commerce Demo", category: "E-commerce", description: "Full online supermarket concept featuring aisle categories, weekly offers, shopping cart, checkout flow, and order fulfillment dashboard.", technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Payment Gateway Ready"], image: "/images/demo-supermarket.jpg", imageAlt: "Supermarket e-commerce demonstration layout", demoLabel: "DEMO PROJECT", features: ["Category browsing", "Cart & checkout", "Admin order queue"], previewAccent: "#632BDB" },
-  { id: "wedding-invitation-website-demo", title: "Kasavu & Orchid Wedding Site Demo", category: "Events", description: "Mobile-first wedding invitation experience with editorial photography, ceremony schedule, countdown timer, Google Maps pin, and WhatsApp sharing.", technologies: ["Next.js", "Mobile-First UI", "Google Maps", "RSVP Ready"], image: "/images/event-wedding-hero.jpg", imageAlt: "South Indian wedding invitation website demonstration", demoLabel: "DEMO PROJECT", features: ["Event countdown", "Venue map directions", "Photo gallery"], previewAccent: "#632BDB" },
-  { id: "engagement-invitation-demo", title: "Velvet Linen Engagement Demo", category: "Events", description: "Minimal soft lavender digital save-the-date card created for engagements and intimate family celebrations with one-tap sharing.", technologies: ["Responsive Web", "WhatsApp Preview", "Custom Palette"], image: "/images/event-engagement.jpg", imageAlt: "Engagement invitation website concept on lavender linen", demoLabel: "DEMO PROJECT", features: ["Save-the-date link", "Directions button", "Guest RSVP flow"], previewAccent: "#7C52B5" },
+  { id: "wedding-invitation-website-demo", title: "Kasavu & Orchid Wedding Site Demo", category: "Event Websites", description: "Mobile-first wedding invitation experience with editorial photography, ceremony schedule, countdown timer, Google Maps pin, and WhatsApp sharing.", technologies: ["Next.js", "Mobile-First UI", "Google Maps", "RSVP Ready"], image: "/images/event-wedding-hero.jpg", imageAlt: "South Indian wedding invitation website demonstration", demoLabel: "DEMO PROJECT", features: ["Event countdown", "Venue map directions", "Photo gallery"], previewAccent: "#632BDB" },
+  { id: "engagement-invitation-demo", title: "Velvet Linen Engagement Demo", category: "Event Websites", description: "Minimal soft lavender digital save-the-date card created for engagements and intimate family celebrations with one-tap sharing.", technologies: ["Responsive Web", "WhatsApp Preview", "Custom Palette"], image: "/images/event-engagement.jpg", imageAlt: "Engagement invitation website concept on lavender linen", demoLabel: "DEMO PROJECT", features: ["Save-the-date link", "Directions button", "Guest RSVP flow"], previewAccent: "#7C52B5" },
   { id: "kerala-food-store-demo", title: "Kerala Food Products Store Demo", category: "E-commerce", description: "Direct-to-consumer store concept for spices, organic honey, and cold-pressed coconut oil targeting buyers across India.", technologies: ["Next.js", "D2C Checkout", "UPI Ready"], image: "/images/product-kerala-spices.jpg", imageAlt: "Kerala food and spices online store demonstration", demoLabel: "DEMO PROJECT", features: ["Pack weight variants", "Nationwide shipping flow", "Clean product stories"], previewAccent: "#402080" },
-  { id: "restaurant-website-demo", title: "Restaurant Website Demo", category: "Business", description: "Warm, fast-loading digital menu concept with signature dishes, opening hours, Google Maps integration, and direct WhatsApp enquiries.", technologies: ["Next.js", "Local SEO", "Google Maps"], image: "/images/demo-restaurant.jpg", imageAlt: "Restaurant business website demonstration", demoLabel: "DEMO PROJECT", features: ["Readable mobile menu", "Table enquiry form", "One-tap directions"], previewAccent: "#438BFF" },
-  { id: "mobile-shopping-app-demo", title: "Mobile Shopping Application Demo", category: "Applications", description: "Botanical cosmetics mobile app UI concept showing product discovery, shade/size selection, cart count, and order confirmation screen.", technologies: ["Cross-Platform", "Mobile UX", "API Ready"], image: "/images/product-natural-cosmetics.jpg", imageAlt: "Mobile shopping app skincare demonstration", demoLabel: "DEMO PROJECT", features: ["Thumb-friendly nav", "Quick add to cart", "Order status screens"], previewAccent: "#632BDB" },
-  { id: "cloud-operations-dashboard-demo", title: "Cloud & CRM Operations Console Demo", category: "Technology", description: "Modern engineering and operations dashboard concept illustrating service architecture layouts, lead pipelines, and automation alerts.", technologies: ["React", "TypeScript", "Cloud API Ready", "CI/CD"], image: "/images/demo-dashboard.jpg", imageAlt: "Custom software and cloud architecture dashboard demonstration", demoLabel: "DEMO PROJECT", features: ["Unified operations view", "Webhook alert flows", "Role-based UI"], previewAccent: "#09091B" },
-  { id: "whatsapp-order-automation-demo", title: "WhatsApp Order Automation Demo", category: "Business", description: "Bakery pre-order & WhatsApp alert workflow concept demonstrating automated greetings, order confirmation messages, and staff notifications.", technologies: ["WhatsApp API Ready", "Webhooks", "Telegram Alerts"], image: "/images/product-bakery-cakes.jpg", imageAlt: "Artisan bakery WhatsApp order automation demonstration", demoLabel: "DEMO PROJECT", features: ["Auto order reply", "Pickup time capture", "Admin Telegram/WhatsApp ping"], previewAccent: "#632BDB" },
+  { id: "restaurant-website-demo", title: "Restaurant Website Demo", category: "Websites", description: "Warm, fast-loading digital menu concept with signature dishes, opening hours, Google Maps integration, and direct WhatsApp enquiries.", technologies: ["Next.js", "Local SEO", "Google Maps"], image: "/images/demo-restaurant.jpg", imageAlt: "Restaurant business website demonstration", demoLabel: "DEMO PROJECT", features: ["Readable mobile menu", "Table enquiry form", "One-tap directions"], previewAccent: "#438BFF" },
+  { id: "mobile-shopping-app-demo", title: "Mobile Shopping Application Demo", category: "Mobile Applications", description: "Android & iOS retail shopping app concept showing clean product discovery, shade/size selection, cart count, and order confirmation screen.", technologies: ["Cross-Platform", "Mobile UX", "API Ready"], image: "/images/service-mobile-app.jpg", imageAlt: "Modern smartphone displaying a sleek mobile shopping app interface", demoLabel: "DEMO PROJECT", features: ["Thumb-friendly nav", "Quick add to cart", "Order status screens"], previewAccent: "#632BDB" },
+  { id: "crm-lead-pipeline-demo", title: "Lead & Sales CRM Dashboard Demo", category: "CRM", description: "Streamlined CRM concept illustrating lead capture pipelines, follow-up reminders, quotations, and team activity summaries.", technologies: ["React", "TypeScript", "Role-Based UI"], image: "/images/demo-dashboard.jpg", imageAlt: "Custom CRM pipeline dashboard demonstration", demoLabel: "DEMO PROJECT", features: ["Unified lead inbox", "Follow-up stages", "Team permissions"], previewAccent: "#09091B" },
+  { id: "inventory-billing-software-demo", title: "Inventory & Billing Software Demo", category: "Business Software", description: "Bakery and retail operations concept combining stock tracking, purchase notes, automated WhatsApp order alerts, and daily billing summaries.", technologies: ["Web App", "WhatsApp API Ready", "Telegram Alerts"], image: "/images/product-bakery-cakes.jpg", imageAlt: "Inventory, billing, and WhatsApp order alert software demonstration", demoLabel: "DEMO PROJECT", features: ["Stock tracking", "Invoice workflows", "Admin WhatsApp ping"], previewAccent: "#632BDB" },
+  { id: "digital-marketing-analytics-demo", title: "Digital Marketing Campaign Demo", category: "Digital Marketing", description: "Campaign performance showcase demonstrating SEO keyword growth, Google Ads landing page alignment, and monthly Meta Ads reporting views.", technologies: ["SEO", "Google Ads", "Meta Ads"], image: "/images/service-digital-marketing.jpg", imageAlt: "Laptop showing digital marketing campaign analytics dashboard", demoLabel: "DEMO PROJECT", features: ["Channel tracking", "Lead conversion view", "Monthly ROI summary"], previewAccent: "#1FAF54" },
   { id: "retail-lifestyle-store-demo", title: "Lifestyle Boutique Storefront Demo", category: "E-commerce", description: "Curated lifestyle and gifting store concept with crisp studio photography, clean collections, and mobile checkout flow.", technologies: ["Next.js", "Tailwind CSS", "Cart & Checkout"], image: "/images/demo-ecommerce.jpg", imageAlt: "Lifestyle retail e-commerce concept", demoLabel: "DEMO PROJECT", features: ["Editorial grid", "Quick cart", "Clean collections"], previewAccent: "#438BFF" },
 ];
 
 export const workflowSteps = [
-  { step: "01", title: "Discover", description: "Understand your business, celebration, or technical goals, timeline, and budget clearly." },
+  { step: "01", title: "Discover", description: "Understand your business, marketing, or celebration goals, timeline, and budget clearly." },
   { step: "02", title: "Design", description: "Craft responsive layouts, interactive previews, and visual systems for your approval." },
-  { step: "03", title: "Develop", description: "Build cleanly with payments, WhatsApp integration, automation, or cloud architecture." },
+  { step: "03", title: "Develop", description: "Build cleanly with payments, mobile UX, CRM workflows, SEO, or WhatsApp automation." },
   { step: "04", title: "Launch", description: "Test thoroughly across devices, deploy live with SSL, and hand over cleanly with agreed support." },
 ];
 
@@ -254,7 +259,8 @@ export const homeFaqItems: FAQItem[] = [
   { question: "How much does a basic business website cost at HYROPS?", answer: "The Starter Website is ₹6,999 and the enhanced Business Website is ₹7,999. Both include up to 5 responsive pages, WhatsApp integration, Google Maps, SSL, and first-year domain registration (subject to availability) and hosting. Renewal charges apply annually after year one." },
   { question: "How much do Event Websites cost?", answer: "Event invitation websites start at ₹999 (Basic, 3 months hosting), ₹1,999 (Premium, 6 months hosting), and ₹2,999 (Luxury, 12 months hosting) on a HYROPS subdomain. Custom domain names are optional add-ons." },
   { question: "What is included in an e-commerce website starting at ₹14,999?", answer: "Standard e-commerce builds include a mobile-responsive storefront, product catalogue, shopping cart, checkout, payment gateway integration setup, and basic order management. Final pricing depends on product count and custom integrations." },
-  { question: "Are payment gateway fees or WhatsApp API fees included?", answer: "No. Third-party charges such as payment gateway transaction fees, SMS costs, Meta/WhatsApp Business API fees, app store developer fees, ad spend, cloud usage bills, and post-year-1 renewals are billed separately by their respective providers." },
-  { question: "Are the portfolio projects real client websites or demos?", answer: "Every project currently displayed in our portfolio is clearly labelled as a DEMO PROJECT—concept showcases illustrating our layout quality, shopping flows, event designs, and engineering interfaces." },
-  { question: "Which services are offered under Technology Solutions?", answer: "Mobile applications (single-platform starter from ₹15,000+), AI application integration, custom software, Microsoft Azure, AWS, Kubernetes, Terraform, DevOps, DevSecOps, and CI/CD automation." },
+  { question: "What is the starting price for Digital Marketing?", answer: "Digital Marketing plans start at ₹3,999/month, covering essential local SEO and social media support. Paid advertising budgets for Google Ads and Meta Ads are billed separately to the respective ad platforms." },
+  { question: "Are payment gateway fees, ad spend, or WhatsApp API fees included?", answer: "No. Third-party charges such as payment gateway transaction fees, SMS costs, Meta/WhatsApp Business API fees, app store developer fees, ad spend, and post-year-1 domain/hosting renewals are billed separately by their respective providers." },
+  { question: "Are the portfolio projects real client websites or demos?", answer: "Every project currently displayed in our portfolio is clearly labelled as a DEMO PROJECT—concept showcases illustrating our layout quality, shopping flows, CRM views, marketing dashboards, and event designs." },
+  { question: "What kinds of CRM & Business Software do you build?", answer: "We deliver custom CRM systems, school management systems, inventory & billing software, customer management portals, workflow automation, and tailored web applications scoped to your operations." },
 ];

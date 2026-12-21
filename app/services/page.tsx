@@ -8,9 +8,9 @@ import { contactConfig } from "@/config/contactConfig";
 import { serviceSubpages } from "@/lib/servicesData";
 
 export const metadata: Metadata = {
-  title: "All Services | Websites, E-commerce, Apps, SEO, Cloud & DevOps | HYROPS",
+  title: "All Services | Websites, Apps, CRM Software, Marketing & Events | HYROPS",
   description:
-    "Explore all HYROPS services across Business Solutions, Event Websites, Digital Marketing, Automation, Software Development, and Cloud/DevOps.",
+    "Explore all HYROPS services across Website Development, E-commerce, Mobile Apps, CRM & Business Software, Digital Marketing, SEO, and Automation.",
   alternates: { canonical: `${contactConfig.websiteUrl}/services` },
 };
 
@@ -27,7 +27,7 @@ export default function ServicesIndexPage() {
             Every HYROPS Service
           </h1>
           <p className="mt-4 max-w-2xl text-base text-[#5C5F7A]">
-            Browse individual capabilities across websites, e-commerce, automation, marketing, custom software, and cloud infrastructure.
+            Browse individual capabilities across websites, e-commerce, mobile apps, CRM &amp; business software, digital marketing, and automation.
           </p>
         </div>
       </section>

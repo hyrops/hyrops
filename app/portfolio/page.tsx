@@ -6,9 +6,9 @@ import CTA from "@/components/CTA";
 import { contactConfig } from "@/config/contactConfig";
 
 export const metadata: Metadata = {
-  title: "Portfolio & Demo Projects | Business, E-commerce, Events & Tech | HYROPS",
+  title: "Portfolio & Demo Projects | Websites, Apps, CRM, Marketing & Events | HYROPS",
   description:
-    "Explore interactive concept showcases across Business Websites, E-commerce Stores, Event Invitation Websites, Mobile Applications, and Cloud/Technology dashboards.",
+    "Explore interactive concept showcases across Websites, E-commerce, Mobile Applications, CRM, Business Software, Digital Marketing, and Event Websites.",
   alternates: { canonical: `${contactConfig.websiteUrl}/portfolio` },
 };
 
@@ -25,9 +25,9 @@ export default function PortfolioPage() {
             Interactive Demo Portfolio
           </h1>
           <p className="mt-4 max-w-2xl text-base text-[#5C5F7A] sm:text-lg">
-            Filter across Business, E-commerce, Events, Applications, and Technology. Every item
-            below is clearly labelled as a <strong>DEMO PROJECT</strong> illustrating our design
-            quality and architecture standards.
+            Filter across Websites, E-commerce, Mobile Applications, CRM, Business Software, Digital
+            Marketing, and Event Websites. Every item below is clearly labelled as a{" "}
+            <strong>DEMO PROJECT</strong> illustrating our design quality and craft.
           </p>
         </div>
       </section>

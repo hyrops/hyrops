@@ -5,6 +5,7 @@ import {
   buildWhatsAppUrl,
   getWhatsAppPresetMessage,
 } from "@/config/contactConfig";
+import { trackEvent } from "@/lib/analytics";
 
 export function WhatsAppIcon({ className = "size-4" }: { className?: string }) {
   return (
@@ -39,6 +40,7 @@ export default function WhatsAppButton({
   ariaLabel,
 }: WhatsAppButtonProps) {
   const url = buildWhatsAppUrl(message || getWhatsAppPresetMessage(service));
+  const handleClick = () => trackEvent("whatsapp_click", { service: service || "general" });
 
   if (variant === "icon") {
     return (
@@ -46,6 +48,7 @@ export default function WhatsAppButton({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={handleClick}
         aria-label={ariaLabel || label}
         className={`inline-flex items-center justify-center text-[#25D366] hover:text-white transition-colors ${className}`}
       >
@@ -60,6 +63,7 @@ export default function WhatsAppButton({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={handleClick}
         className={`inline-flex items-center gap-2 transition-colors ${className}`}
       >
         <WhatsAppIcon className={iconClassName} />
@@ -74,7 +78,8 @@ export default function WhatsAppButton({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#1FAF54]/30 bg-[#1FAF54]/[0.08] px-3 py-1.5 text-xs font-semibold text-[#15803D] transition-colors hover:bg-[#1FAF54] hover:text-white ${className}`}
+        onClick={handleClick}
+        className={`inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#1FAF54]/30 bg-[#1FAF54]/[0.08] px-3 py-1.5 text-xs font-semibold text-[#15803D] transition-colors hover:bg-[#1FAF54] hover:text-white whitespace-nowrap ${className}`}
       >
         <WhatsAppIcon className="size-3.5 shrink-0" />
         <span>{label}</span>
@@ -87,7 +92,8 @@ export default function WhatsAppButton({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#189446] ${className}`}
+      onClick={handleClick}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#189446] whitespace-nowrap ${className}`}
     >
       <WhatsAppIcon className={iconClassName} />
       <span>{label}</span>

@@ -1,466 +1,296 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
   motion,
-  useMotionValue,
   useReducedMotion,
-  useSpring,
+  useScroll,
+  useTransform,
 } from "motion/react";
 import {
-  ArrowDown,
   ArrowRight,
-  CalendarHeart,
-  Cloud,
+  BarChart3,
+  Globe,
   Heart,
   Layers,
-  MapPin,
-  ShoppingCart,
+  Smartphone,
   Sparkles,
-  Terminal,
 } from "lucide-react";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { WHATSAPP_MESSAGES } from "@/config/contactConfig";
 
-type SceneId = "business" | "events" | "technology";
+type SceneId = "websites" | "apps" | "crm" | "marketing" | "events";
 
 interface HeroScene {
   id: SceneId;
-  label: string;
-  eyebrow: string;
-  caption: string;
-  priceNote: string;
-  href: string;
+  tabLabel: string;
+  title: string;
+  priceTag: string;
+  subtitle: string;
+  ctaHref: string;
+  ctaLabel: string;
+  image: string;
+  imageAlt: string;
+  icon: React.ComponentType<{ className?: string }>;
+  accentBg: string;
 }
 
 const heroScenes: HeroScene[] = [
   {
-    id: "business",
-    label: "Business",
-    eyebrow: "Grow Your Business",
-    caption: "Websites, online stores, CRM & WhatsApp automation",
-    priceNote: "From ₹6,999",
-    href: "/business-solutions",
+    id: "websites",
+    tabLabel: "Websites",
+    title: "Business & E-commerce Websites",
+    priceTag: "From ₹6,999",
+    subtitle: "Responsive storefronts, product catalogues, UPI/card checkout & WhatsApp ordering.",
+    ctaHref: "/website-development",
+    ctaLabel: "Explore Websites",
+    image: "/images/demo-supermarket.jpg",
+    imageAlt: "Modern supermarket and retail e-commerce website showcase",
+    icon: Globe,
+    accentBg: "from-[#2D146B] via-[#402080] to-[#632BDB]",
+  },
+  {
+    id: "apps",
+    tabLabel: "Apps",
+    title: "Android & iOS Mobile Apps",
+    priceTag: "From ₹15,000",
+    subtitle: "Customer-ready shopping, booking, and service apps built for smooth mobile experiences.",
+    ctaHref: "/app-development",
+    ctaLabel: "Explore Apps",
+    image: "/images/service-mobile-app.jpg",
+    imageAlt: "Sleek smartphone showcasing a custom mobile shopping app interface",
+    icon: Smartphone,
+    accentBg: "from-[#09091B] via-[#1C1647] to-[#438BFF]",
+  },
+  {
+    id: "crm",
+    tabLabel: "CRM",
+    title: "CRM & Business Software",
+    priceTag: "Custom Quote",
+    subtitle: "Lead pipelines, school management, inventory, billing & workflow automation.",
+    ctaHref: "/crm-software",
+    ctaLabel: "Explore Software",
+    image: "/images/demo-dashboard.jpg",
+    imageAlt: "Modern CRM pipeline and business management dashboard preview",
+    icon: Layers,
+    accentBg: "from-[#0E132F] via-[#261B66] to-[#632BDB]",
+  },
+  {
+    id: "marketing",
+    tabLabel: "Marketing",
+    title: "SEO, Ads & Social Media",
+    priceTag: "From ₹3,999/mo",
+    subtitle: "Targeted Google Ads, Meta Ads, local SEO & content strategy for steady leads.",
+    ctaHref: "/digital-marketing",
+    ctaLabel: "Explore Marketing",
+    image: "/images/service-digital-marketing.jpg",
+    imageAlt: "Digital marketing campaign performance charts and growth analytics",
+    icon: BarChart3,
+    accentBg: "from-[#0D232A] via-[#154238] to-[#1FAF54]",
   },
   {
     id: "events",
-    label: "Celebrations",
-    eyebrow: "Celebrate Every Moment",
-    caption: "Wedding, engagement, baby shower & milestone sites",
-    priceNote: "From ₹999",
-    href: "/event-websites",
+    tabLabel: "Events",
+    title: "Digital Event Invitations",
+    priceTag: "From ₹999",
+    subtitle: "Shareable wedding, engagement, baby shower & celebration websites with maps & RSVP.",
+    ctaHref: "/event-websites",
+    ctaLabel: "Preview Templates",
+    image: "/images/event-wedding-hero.jpg",
+    imageAlt: "Editorial wedding invitation website concept",
+    icon: Heart,
+    accentBg: "from-[#4A2059] via-[#6D3382] to-[#9E5BB8]",
   },
-  {
-    id: "technology",
-    label: "Technology",
-    eyebrow: "Build What's Next",
-    caption: "Mobile apps, AI systems, cloud & DevOps engineering",
-    priceNote: "Custom Quote",
-    href: "/technology-solutions",
-  },
-];
-
-const particles = [
-  { left: "12%", top: "24%", size: 4, delay: "0s" },
-  { left: "26%", top: "74%", size: 3, delay: "1.2s" },
-  { left: "48%", top: "18%", size: 5, delay: "0.7s" },
-  { left: "63%", top: "30%", size: 3, delay: "2.1s" },
-  { left: "77%", top: "16%", size: 4, delay: "1.6s" },
-  { left: "89%", top: "48%", size: 5, delay: "0.4s" },
-  { left: "71%", top: "78%", size: 3, delay: "2.6s" },
-  { left: "92%", top: "76%", size: 4, delay: "1.9s" },
 ];
 
 export default function HeroSection() {
-  const prefersReduced = useReducedMotion();
-  const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+  const wrapperRef = useRef<HTMLElement>(null);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20 });
-  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20 });
+  const { scrollYProgress } = useScroll({
+    target: wrapperRef,
+    offset: ["start start", "end start"],
+  });
+  const imageParallaxY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 28]);
 
   useEffect(() => {
     if (prefersReduced || isPaused) return;
-    const timer = window.setInterval(() => {
-      setActiveSceneIndex((prev) => (prev + 1) % heroScenes.length);
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % heroScenes.length);
     }, 5200);
-    return () => window.clearInterval(timer);
+    return () => clearInterval(timer);
   }, [prefersReduced, isPaused]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReduced || !containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(x * 16);
-    mouseY.set(y * 12);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-    setIsPaused(false);
-  };
-
-  const activeScene = heroScenes[activeSceneIndex];
+  const activeScene = heroScenes[activeIndex];
+  const ActiveIcon = activeScene.icon;
 
   return (
-    <section className="px-3 pt-3 pb-10 sm:px-5 sm:pt-4 lg:px-8">
-      <div
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={handleMouseLeave}
-        className="hero-split-canvas relative mx-auto max-w-[1400px] min-h-[78vh] lg:min-h-[84vh] overflow-hidden rounded-[2rem] border border-[#E6E3F2]/80 shadow-2xl shadow-[#09091B]/12 flex flex-col justify-between"
-      >
-        {/* Ambient drifting mesh lights */}
-        <div
-          className="hero-mesh-a pointer-events-none absolute -top-32 right-[8%] h-[420px] w-[420px] rounded-full opacity-45 blur-3xl"
-          style={{
-            background: "radial-gradient(circle, #632BDB 0%, transparent 70%)",
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className="hero-mesh-b pointer-events-none absolute -bottom-32 right-[22%] h-[360px] w-[360px] rounded-full opacity-35 blur-3xl"
-          style={{
-            background: "radial-gradient(circle, #438BFF 0%, transparent 72%)",
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className="hero-mesh-b pointer-events-none absolute top-[18%] -left-24 h-[300px] w-[300px] rounded-full opacity-60 blur-3xl"
-          style={{
-            background: "radial-gradient(circle, #F4D9F3 0%, transparent 70%)",
-          }}
-          aria-hidden="true"
-        />
+    <section
+      ref={wrapperRef}
+      className="relative overflow-hidden bg-[#FAF9FF] pt-6 pb-16 sm:pt-8 sm:pb-20 lg:pb-24 px-4 sm:px-6 lg:px-8"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div className="mx-auto max-w-[1440px]">
+        <div className="relative overflow-hidden rounded-[2rem] border border-[#E6E3F2] bg-white shadow-2xl shadow-[#09091B]/[0.06] sm:rounded-[2.5rem]">
+          {/* Soft ambient backdrop glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-32 -left-24 size-[26rem] rounded-full bg-[#E8DFFF]/70 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-32 -right-24 size-[24rem] rounded-full bg-[#438BFF]/15 blur-3xl"
+          />
 
-        {/* Subtle particle field */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          {particles.map((p, idx) => (
-            <span
-              key={idx}
-              className="hero-particle absolute rounded-full bg-white/75"
-              style={{
-                left: p.left,
-                top: p.top,
-                width: `${p.size}px`,
-                height: `${p.size}px`,
-                animationDelay: p.delay,
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Main Split Composition */}
-        <div className="relative z-10 grid flex-1 items-center gap-10 px-6 pt-12 pb-8 sm:px-10 sm:pt-16 lg:grid-cols-12 lg:gap-8 lg:px-14 lg:py-12">
-          {/* Left Light Editorial Column */}
-          <div className="lg:col-span-6 text-[#09091B]">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#632BDB]">
-              Next-Generation Digital Experiences
-            </p>
-
-            <h1 className="mt-5 font-display text-[clamp(2.6rem,5.2vw,4.6rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-[#09091B]">
-              Build Your
-              <span className="block bg-gradient-to-r from-[#632BDB] via-[#402080] to-[#438BFF] bg-clip-text text-transparent">
-                Digital Future.
-              </span>
-            </h1>
-
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-[#3E3A54] sm:text-lg">
-              From growing businesses to unforgettable celebrations, we turn your ideas into
-              beautiful digital experiences.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href="#solutions"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#09091B] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#09091B]/20 transition-all hover:bg-[#632BDB] hover:-translate-y-0.5"
-              >
-                <span>Explore Our Solutions</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#09091B]/15 bg-white/80 px-6 py-3.5 text-sm font-semibold text-[#09091B] backdrop-blur-md transition-all hover:bg-white hover:border-[#632BDB]/40"
-              >
-                <span>Start Your Project</span>
-              </Link>
-            </div>
-
-            <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#4A4663] sm:text-sm">
-              <span>
-                Websites from <strong className="font-mono text-[#09091B] tabular-nums">₹6,999</strong>
-              </span>
-              <span className="text-[#632BDB]/50" aria-hidden="true">
-                |
-              </span>
-              <span>
-                Event Websites from <strong className="font-mono text-[#09091B] tabular-nums">₹999</strong>
-              </span>
-            </p>
-          </div>
-
-          {/* Right Deep Navy / Purple 3D Interactive Scene Showcase */}
-          <div className="lg:col-span-6 flex flex-col items-center lg:items-end">
-            <div className="w-full max-w-[540px]">
-              {/* Scene selector segmented controls */}
-              <div
-                role="tablist"
-                aria-label="Digital solution scenes"
-                className="mb-5 flex items-center justify-center lg:justify-end gap-1.5"
-              >
-                {heroScenes.map((scene, idx) => {
-                  const selected = idx === activeSceneIndex;
-                  return (
-                    <button
-                      key={scene.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setActiveSceneIndex(idx)}
-                      className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap ${
-                        selected
-                          ? "bg-white text-[#09091B] shadow-md"
-                          : "bg-white/12 text-white/85 hover:bg-white/22 backdrop-blur-md"
-                      }`}
-                    >
-                      {scene.label}
-                    </button>
-                  );
-                })}
+          <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-14 xl:p-16">
+            {/* Left Copy Column */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+                <Sparkles className="size-3.5" aria-hidden="true" />
+                <span>Your Vision. Our Creativity. Digital Excellence.</span>
               </div>
 
-              {/* Focal 3D Stage */}
-              <motion.div
-                style={prefersReduced ? undefined : { x: smoothX, y: smoothY }}
-                className="relative h-[340px] sm:h-[390px] w-full [perspective:1200px]"
-              >
-                <AnimatePresence mode="wait">
-                  {activeScene.id === "business" && (
-                    <motion.div
-                      key="scene-business"
-                      initial={{ opacity: 0, y: 20, rotateY: -6, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, rotateY: -3, scale: 1 }}
-                      exit={{ opacity: 0, y: -16, rotateY: 5, scale: 0.96 }}
-                      transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative flex h-full w-full items-center justify-center"
-                    >
-                      {/* Main Floating Laptop Frame */}
-                      <div className="hero-float relative w-[92%] max-w-[440px] overflow-hidden rounded-2xl border border-white/25 bg-[#12122E] shadow-2xl shadow-black/45">
-                        <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-3.5 py-2">
-                          <div className="flex items-center gap-1.5">
-                            <span className="size-2 rounded-full bg-rose-400/80" />
-                            <span className="size-2 rounded-full bg-amber-300/80" />
-                            <span className="size-2 rounded-full bg-emerald-400/80" />
-                          </div>
-                          <span className="font-mono text-[10px] text-slate-300/80">
-                            yourstore.com
-                          </span>
-                          <span className="w-8" />
-                        </div>
-                        <div className="aspect-[16/10] w-full overflow-hidden">
-                          <img
-                            src="/images/demo-supermarket.jpg"
-                            alt="Business e-commerce supermarket storefront concept"
-                            className="size-full object-cover"
-                          />
-                        </div>
-                      </div>
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-[#0F1021] sm:text-5xl xl:text-[3.5rem] leading-[1.06] text-balance">
+                Creative Digital Solutions for{" "}
+                <span className="bg-gradient-to-r from-[#632BDB] via-[#438BFF] to-[#632BDB] bg-clip-text text-transparent">
+                  Websites, Apps, Software
+                </span>{" "}
+                &amp; Celebrations.
+              </h1>
 
-                      {/* Floating Secondary Order Card */}
-                      <div className="hero-float-delayed glass-light absolute -bottom-1 left-2 sm:left-4 w-52 rounded-2xl p-3.5 shadow-xl shadow-black/25">
-                        <div className="flex items-center gap-2.5">
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#632BDB] text-white">
-                            <ShoppingCart className="size-4" aria-hidden="true" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-[11px] font-bold text-[#09091B] truncate">
-                              Online Store Ready
-                            </p>
-                            <p className="text-[10px] text-[#5C5F7A] truncate">
-                              UPI · Cards · WhatsApp Alerts
-                            </p>
-                          </div>
-                        </div>
-                      </div>
+              <p className="max-w-xl text-base leading-relaxed text-[#5C5F7A] sm:text-lg">
+                HYROPS designs and builds modern business websites, e-commerce stores, mobile
+                applications, CRM software, digital marketing campaigns, and unforgettable event
+                websites tailored to your vision.
+              </p>
 
-                      {/* Floating Price Highlight */}
-                      <div className="glass-dark absolute top-3 right-2 sm:right-4 rounded-xl px-3.5 py-2 text-right text-white shadow-lg">
-                        <p className="font-mono text-[9px] uppercase tracking-wider text-[#E8DFFF]/80">
-                          Websites
-                        </p>
-                        <p className="font-mono text-sm font-bold tabular-nums">₹6,999+</p>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeScene.id === "events" && (
-                    <motion.div
-                      key="scene-events"
-                      initial={{ opacity: 0, y: 20, rotateY: 6, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, rotateY: 3, scale: 1 }}
-                      exit={{ opacity: 0, y: -16, rotateY: -5, scale: 0.96 }}
-                      transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative flex h-full w-full items-center justify-center"
-                    >
-                      {/* Secondary soft floral card behind */}
-                      <div className="hidden sm:block absolute left-8 top-10 w-36 overflow-hidden rounded-2xl border border-white/25 bg-white shadow-xl -rotate-6 opacity-95">
-                        <div className="aspect-[4/3] overflow-hidden">
-                          <img
-                            src="/images/event-engagement.jpg"
-                            alt="Engagement invitation card preview"
-                            className="size-full object-cover"
-                          />
-                        </div>
-                        <div className="p-2 text-center">
-                          <p className="text-[9px] font-bold text-[#632BDB]">Engagement</p>
-                        </div>
-                      </div>
-
-                      {/* Primary Floating Smartphone Invitation */}
-                      <div className="hero-float relative z-10 w-[215px] sm:w-[235px] overflow-hidden rounded-[2rem] border-[6px] border-[#09091B] bg-[#FAF7FC] shadow-2xl shadow-black/50">
-                        <div className="h-44 w-full overflow-hidden">
-                          <img
-                            src="/images/event-wedding-hero.jpg"
-                            alt="Wedding invitation website mobile mockup"
-                            className="size-full object-cover"
-                          />
-                        </div>
-                        <div className="p-4 text-center">
-                          <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#632BDB]">
-                            Wedding Invitation
-                          </p>
-                          <p className="mt-1 font-display text-lg font-extrabold text-[#09091B]">
-                            Meera &amp; Arjun
-                          </p>
-                          <p className="mt-0.5 text-[10px] text-[#5C5F7A]">
-                            14 Feb 2027 · Kovalam
-                          </p>
-                          <div className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-[#632BDB] py-1.5 text-[10px] font-semibold text-white">
-                            <Heart className="size-3" aria-hidden="true" />
-                            <span>View Story &amp; RSVP</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Floating Event Detail Card */}
-                      <div className="hero-float-delayed glass-light absolute bottom-4 right-2 sm:right-6 z-20 rounded-2xl p-3 shadow-xl">
-                        <div className="flex items-center gap-2.5">
-                          <span className="flex size-8 items-center justify-center rounded-xl bg-[#F4D9F3] text-[#632BDB]">
-                            <CalendarHeart className="size-4" aria-hidden="true" />
-                          </span>
-                          <div>
-                            <p className="text-[11px] font-bold text-[#09091B]">Event Websites</p>
-                            <p className="font-mono text-[10px] font-semibold text-[#632BDB] tabular-nums">
-                              Starting at ₹999
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Floating Maps pin */}
-                      <div className="hidden sm:flex glass-dark absolute top-8 right-6 z-20 items-center gap-2 rounded-xl px-3 py-2 text-white">
-                        <MapPin className="size-3.5 text-[#F4D9F3]" aria-hidden="true" />
-                        <span className="text-[10px] font-medium">Live Maps &amp; Countdown</span>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeScene.id === "technology" && (
-                    <motion.div
-                      key="scene-technology"
-                      initial={{ opacity: 0, y: 20, rotateY: -6, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, rotateY: -2, scale: 1 }}
-                      exit={{ opacity: 0, y: -16, rotateY: 5, scale: 0.96 }}
-                      transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative flex h-full w-full items-center justify-center"
-                    >
-                      {/* Main Dark Engineering Dashboard Frame */}
-                      <div className="hero-float relative w-[92%] max-w-[440px] overflow-hidden rounded-2xl border border-[#438BFF]/35 bg-[#09091B] shadow-2xl shadow-black/55">
-                        <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2.5">
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#438BFF]">
-                            <Terminal className="size-3.5" aria-hidden="true" />
-                            <span>HYROPS Engineering</span>
-                          </span>
-                          <span className="font-mono text-[10px] text-slate-400">
-                            Cloud · AI · Apps
-                          </span>
-                        </div>
-                        <div className="aspect-[16/10] w-full overflow-hidden">
-                          <img
-                            src="/images/demo-dashboard.jpg"
-                            alt="Custom software and cloud architecture dashboard interface"
-                            className="size-full object-cover"
-                          />
-                        </div>
-                      </div>
-
-                      {/* Floating Cloud / DevOps chip card */}
-                      <div className="hero-float-delayed glass-dark absolute bottom-2 left-2 sm:left-4 rounded-2xl p-3.5 text-white shadow-xl">
-                        <div className="flex items-center gap-2.5">
-                          <span className="flex size-9 items-center justify-center rounded-xl bg-[#438BFF]/25 text-[#438BFF]">
-                            <Cloud className="size-4" aria-hidden="true" />
-                          </span>
-                          <div>
-                            <p className="text-[11px] font-bold">Azure · AWS · K8s</p>
-                            <p className="text-[10px] text-slate-300">Terraform &amp; CI/CD Pipelines</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Floating AI badge card */}
-                      <div className="glass-light absolute top-3 right-2 sm:right-4 rounded-xl px-3.5 py-2 shadow-lg">
-                        <div className="flex items-center gap-1.5 text-[#09091B]">
-                          <Sparkles className="size-3.5 text-[#632BDB]" aria-hidden="true" />
-                          <span className="text-[11px] font-bold">AI &amp; Mobile Apps</span>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-
-              {/* Scene Caption Bar */}
-              <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-[#09091B]/45 px-4 py-3 text-white backdrop-blur-md">
-                <div className="min-w-0">
-                  <p className="font-display text-sm font-bold truncate">
-                    {activeScene.eyebrow}
-                  </p>
-                  <p className="text-xs text-[#E8DFFF]/80 truncate">
-                    {activeScene.caption}
-                  </p>
-                </div>
+              {/* CTAs */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  href={activeScene.href}
-                  className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white hover:text-[#09091B] transition-colors whitespace-nowrap"
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#09091B] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#09091B]/15 transition-all hover:bg-[#632BDB]"
                 >
-                  <span>{activeScene.priceNote}</span>
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                  <span>Start Your Project</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <WhatsAppButton
+                  message={WHATSAPP_MESSAGES.general}
+                  label="WhatsApp Enquiry"
+                  variant="primary"
+                  className="px-6 py-3.5"
+                />
+                <Link
+                  href="/portfolio"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E3F2] bg-white px-5 py-3.5 text-sm font-semibold text-[#0F1021] transition-colors hover:border-[#632BDB]/45 hover:text-[#632BDB]"
+                >
+                  <span>View Demos</span>
                 </Link>
               </div>
+
+              {/* 5-scene manual tabs */}
+              <div className="pt-4 border-t border-[#E6E3F2]">
+                <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5C5F7A]">
+                  Interactive Showcase · 5 Divisions
+                </p>
+                <div
+                  className="flex flex-wrap gap-2"
+                  role="tablist"
+                  aria-label="HYROPS division showcase"
+                >
+                  {heroScenes.map((scene, idx) => {
+                    const SceneIcon = scene.icon;
+                    const active = idx === activeIndex;
+                    return (
+                      <button
+                        key={scene.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveIndex(idx)}
+                        className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap ${
+                          active
+                            ? "bg-[#632BDB] text-white shadow-md shadow-[#632BDB]/25"
+                            : "border border-[#E6E3F2] bg-[#FAF9FF] text-[#5C5F7A] hover:border-[#632BDB]/40 hover:text-[#0F1021]"
+                        }`}
+                      >
+                        <SceneIcon className="size-3.5" aria-hidden="true" />
+                        <span>{scene.tabLabel}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Animated Split Stage */}
+            <div className="lg:col-span-6">
+              <div
+                className={`relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br ${activeScene.accentBg} p-4 sm:p-5 transition-colors duration-700 shadow-xl shadow-[#09091B]/18`}
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeScene.id}
+                    initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
+                    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-4"
+                  >
+                    {/* Visual Frame */}
+                    <div className="relative overflow-hidden rounded-2xl bg-black/20 aspect-[4/3]">
+                      <motion.img
+                        style={{ y: imageParallaxY }}
+                        src={activeScene.image}
+                        alt={activeScene.imageAlt}
+                        referrerPolicy="no-referrer"
+                        className="size-full object-cover scale-105"
+                      />
+                    </div>
+
+                    {/* Scene Details Bar */}
+                    <div className="rounded-2xl bg-white/95 backdrop-blur-md p-4 sm:p-5 shadow-lg">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-start gap-3">
+                          <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#E8DFFF] text-[#632BDB]">
+                            <ActiveIcon className="size-4" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <h2 className="font-display text-base sm:text-lg font-bold text-[#0F1021]">
+                              {activeScene.title}
+                            </h2>
+                            <p className="mt-1 text-xs sm:text-sm text-[#5C5F7A] leading-snug">
+                              {activeScene.subtitle}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 font-mono text-xs font-bold text-[#632BDB] tabular-nums">
+                          {activeScene.priceTag}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E6E3F2] pt-3">
+                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C5F7A] tabular-nums">
+                          0{activeIndex + 1} / 0{heroScenes.length}
+                        </span>
+                        <Link
+                          href={activeScene.ctaHref}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#632BDB] hover:text-[#09091B] transition-colors"
+                        >
+                          <span>{activeScene.ctaLabel}</span>
+                          <ArrowRight className="size-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Bottom Scroll Indicator */}
-        <div className="relative z-10 flex items-center justify-between px-6 pb-5 sm:px-10 lg:px-14">
-          <div className="hidden sm:flex items-center gap-2 text-xs text-[#4A4663]">
-            <Layers className="size-3.5 text-[#632BDB]" aria-hidden="true" />
-            <span>Business Solutions · Event Websites · Technology</span>
-          </div>
-          <a
-            href="#solutions"
-            className="mx-auto sm:mx-0 inline-flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white transition-colors"
-          >
-            <span>Scroll to Explore</span>
-            <ArrowDown className="size-3.5" aria-hidden="true" />
-          </a>
         </div>
       </div>
     </section>

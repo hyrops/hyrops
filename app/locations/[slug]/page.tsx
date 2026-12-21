@@ -53,7 +53,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
           ))}
         </div>
       </section>
-      <CTA title={`Serving ${loc.city} & surrounding areas`} description="Reach out via WhatsApp or enquiry form for business websites, event invitations, or cloud & software solutions." />
+      <CTA title={`Serving ${loc.city} & surrounding areas`} description="Reach out via WhatsApp or enquiry form for business websites, apps, CRM software, digital marketing, or event invitations." />
     </div>
   );
 }
