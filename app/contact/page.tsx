@@ -11,13 +11,74 @@ export const metadata: Metadata = {
   description:
     "Get in touch with HYROPS in Thiruvananthapuram, Kerala for business websites (₹6,999+), e-commerce stores (₹14,999+), mobile apps (₹15,000+), or WhatsApp/Telegram automation.",
   alternates: { canonical: `${contactConfig.websiteUrl}/contact` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/contact`,
+    title: "Contact HYROPS | Start Your Website, App or Automation Project",
+    description:
+      "Contact HYROPS in Thiruvananthapuram, Kerala via enquiry form, email, or official WhatsApp (+91 9656329642).",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact HYROPS | Kerala Web, App & Digital Solutions",
+    description:
+      "Contact HYROPS in Thiruvananthapuram, Kerala for websites, e-commerce, mobile apps, CRM, and automation.",
+  },
 };
 
 export default function ContactPage() {
   const office = contactConfig.offices[0];
 
+  const localBusinessSchema = office
+    ? {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": `${contactConfig.websiteUrl}/contact#localbusiness`,
+        name: "HYROPS",
+        url: contactConfig.websiteUrl,
+        telephone: "+919656329642",
+        email: contactConfig.emails.info,
+        priceRange: "₹6,999+",
+        image: `${contactConfig.websiteUrl}/logo.png`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: office.address,
+          addressLocality: office.city,
+          addressRegion: office.region,
+          postalCode: office.postalCode,
+          addressCountry: office.country,
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 8.5581,
+          longitude: 76.8812,
+        },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "09:00",
+            closes: "18:00",
+          },
+        ],
+        areaServed: [
+          { "@type": "State", name: "Kerala" },
+          { "@type": "Country", name: "India" },
+        ],
+        parentOrganization: {
+          "@id": `${contactConfig.websiteUrl}/#organization`,
+        },
+      }
+    : null;
+
   return (
     <div className="bg-[#F8F9FC]">
+      {localBusinessSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
+      )}
       <section className="border-b border-[#E5E7EB] bg-white pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Contact" }]} />

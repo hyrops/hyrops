@@ -119,6 +119,8 @@ export default function PortfolioGrid({
                   <img
                     src={project.image}
                     alt={project.imageAlt}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

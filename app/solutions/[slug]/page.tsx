@@ -8,6 +8,17 @@ import FaqAccordion from "@/components/FaqAccordion";
 import CTA from "@/components/CTA";
 import { contactConfig } from "@/config/contactConfig";
 import { solutionSubpages } from "@/lib/solutionsData";
+import { serviceSubpages } from "@/lib/servicesData";
+
+const solutionRelatedServices: Record<string, string[]> = {
+  supermarkets: ["ecommerce-development", "mobile-app-development", "inventory-management", "whatsapp-automation"],
+  "grocery-stores": ["ecommerce-development", "whatsapp-automation", "local-seo", "inventory-management"],
+  restaurants: ["website-development", "ecommerce-development", "whatsapp-automation", "social-media-marketing"],
+  "retail-business": ["ecommerce-development", "website-development", "inventory-management", "social-media-marketing"],
+  clinics: ["website-development", "local-seo", "whatsapp-automation", "crm-development"],
+  crm: ["crm-development", "custom-software-development", "business-automation", "whatsapp-automation"],
+  "inventory-management": ["inventory-management", "erp-development", "custom-software-development", "ecommerce-development"],
+};
 
 export function generateStaticParams() {
   return solutionSubpages.map((sol) => ({ slug: sol.slug }));
@@ -22,10 +33,26 @@ export async function generateMetadata({
   const solution = solutionSubpages.find((s) => s.slug === slug);
   if (!solution) return {};
 
+  const url = `${contactConfig.websiteUrl}/solutions/${solution.slug}`;
   return {
     title: solution.seoTitle,
     description: solution.seoDescription,
-    alternates: { canonical: `${contactConfig.websiteUrl}/solutions/${solution.slug}` },
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      url,
+      title: solution.seoTitle,
+      description: solution.seoDescription,
+      images: solution.image
+        ? [{ url: `${contactConfig.websiteUrl}${solution.image}`, alt: solution.imageAlt || solution.title }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: solution.seoTitle,
+      description: solution.seoDescription,
+      images: solution.image ? [`${contactConfig.websiteUrl}${solution.image}`] : undefined,
+    },
   };
 }
 
@@ -38,8 +65,36 @@ export default async function SolutionDetailPage({
   const solution = solutionSubpages.find((s) => s.slug === slug);
   if (!solution) notFound();
 
+  const relatedSlugs = solutionRelatedServices[solution.slug] ?? [
+    "website-development",
+    "ecommerce-development",
+    "whatsapp-automation",
+  ];
+  const relatedServices = relatedSlugs
+    .map((s) => serviceSubpages.find((srv) => srv.slug === s))
+    .filter((srv): srv is NonNullable<typeof srv> => Boolean(srv));
+
+  const faqSchema =
+    solution.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: solution.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }
+      : null;
+
   return (
     <div className="bg-[#F8F9FC]">
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <section className="border-b border-[#E5E7EB] bg-white pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb
@@ -87,6 +142,7 @@ export default async function SolutionDetailPage({
                   <img
                     src={solution.image}
                     alt={solution.imageAlt || solution.title}
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="aspect-[4/3] w-full object-cover"
                   />
@@ -143,6 +199,39 @@ export default async function SolutionDetailPage({
           </div>
         </div>
       </section>
+
+      {relatedServices.length > 0 && (
+        <section className="border-t border-[#E5E7EB] bg-[#F8F9FC] py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-display text-2xl font-extrabold text-[#111827]">
+              Explore Related Services
+            </h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {relatedServices.map((srv) => (
+                <Link
+                  key={srv.slug}
+                  href={`/services/${srv.slug}`}
+                  className="group flex flex-col rounded-2xl border border-[#E5E7EB] bg-white p-5 transition-all hover:border-[#635BFF]/40 hover:shadow-md"
+                >
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#009B86]">
+                    {srv.categoryLabel}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-base font-bold text-[#111827] group-hover:text-[#635BFF] transition-colors">
+                    {srv.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#64748B] flex-1">
+                    {srv.summary}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#635BFF]">
+                    <span>View Service</span>
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {solution.faqs.length > 0 && (
         <section className="border-t border-[#E5E7EB] bg-white py-16">

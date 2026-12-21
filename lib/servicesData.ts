@@ -46,6 +46,7 @@ export interface ServiceSubpageData {
   exclusions?: string[];
   faqs: { question: string; answer: string }[];
   contactServiceValue: string;
+  relatedSlugs?: string[];
 }
 
 export interface PricingPackage {
@@ -368,7 +369,7 @@ export const serviceSubpages: ServiceSubpageData[] = [
   {
     slug: "website-development",
     title: "Website Development",
-    seoTitle: "Website Development Company Kerala | Business Websites from ₹6,999",
+    seoTitle: "Website Development Company Kerala | Business Websites from ₹6,999 | HYROPS",
     seoDescription:
       "Affordable, responsive business website design and development in Kerala (Kollam, Trivandrum & across India). Starter sites from ₹6,999 including 1-year domain & hosting.",
     division: "Primary",
@@ -427,7 +428,7 @@ export const serviceSubpages: ServiceSubpageData[] = [
   {
     slug: "ecommerce-development",
     title: "E-commerce Development",
-    seoTitle: "E-commerce Website Development Kerala | Online Stores from ₹14,999",
+    seoTitle: "E-commerce Website Development Kerala | HYROPS",
     seoDescription:
       "Start selling products online with custom e-commerce websites in Kerala & India. Product catalogue, cart, checkout, payment gateway & admin dashboard starting at ₹14,999.",
     division: "Primary",
@@ -485,7 +486,7 @@ export const serviceSubpages: ServiceSubpageData[] = [
   {
     slug: "mobile-app-development",
     title: "Mobile App Development",
-    seoTitle: "Mobile App Development Kerala | Shopping & Business Apps from ₹15,000",
+    seoTitle: "Mobile App Development Kerala | Android & iOS Apps | HYROPS",
     seoDescription:
       "Custom Android, iOS, and cross-platform shopping applications built by HYROPS in Kerala. Basic business mobile apps start at ₹15,000.",
     division: "Primary",
@@ -534,7 +535,7 @@ export const serviceSubpages: ServiceSubpageData[] = [
   {
     slug: "whatsapp-automation",
     title: "WhatsApp Automation",
-    seoTitle: "WhatsApp Business Automation India | Order & Enquiry Flows from ₹4,999",
+    seoTitle: "WhatsApp Business Automation India | Order & Enquiry Flows | HYROPS",
     seoDescription:
       "Automate customer enquiries, instant replies, and order notifications with WhatsApp Business automation in Kerala and India. Setup starts at ₹4,999.",
     division: "Primary",
@@ -583,7 +584,7 @@ export const serviceSubpages: ServiceSubpageData[] = [
   {
     slug: "telegram-bot-development",
     title: "Telegram Bot Development",
-    seoTitle: "Telegram Bot Development India | Business & Order Bots from ₹4,999",
+    seoTitle: "Telegram Bot Development India | Business & Order Bots | HYROPS",
     seoDescription:
       "Custom Telegram bot development in India for order alerts, product catalogues, customer enquiries, and internal workflow automation starting at ₹4,999.",
     division: "Primary",
@@ -630,7 +631,7 @@ export const serviceSubpages: ServiceSubpageData[] = [
   {
     slug: "custom-software-development",
     title: "Custom Software",
-    seoTitle: "Custom Software Development Kerala | CRM, Inventory & Billing Systems",
+    seoTitle: "Custom Software Development Kerala | CRM & Business Applications | HYROPS",
     seoDescription:
       "Tailored CRM, ERP, inventory, billing, and custom business workflow software developed by HYROPS in Kerala for growing businesses and startups.",
     division: "Primary",
@@ -672,7 +673,7 @@ export const serviceSubpages: ServiceSubpageData[] = [
   {
     slug: "digital-marketing",
     title: "Digital Marketing",
-    seoTitle: "Digital Marketing Services Kerala | Social Media & Google Ads | HYROPS",
+    seoTitle: "Digital Marketing Company Kerala | Social Media & Google Ads | HYROPS",
     seoDescription:
       "Practical digital marketing, Instagram & Facebook advertising, and Google Ads management for businesses in Kerala and India. Management fees separated from ad budgets.",
     division: "Secondary",
@@ -711,7 +712,7 @@ export const serviceSubpages: ServiceSubpageData[] = [
   {
     slug: "seo-services",
     title: "SEO Services",
-    seoTitle: "SEO & Local SEO Services Kerala | HYROPS",
+    seoTitle: "SEO Services Kerala | Local SEO & Website Optimization | HYROPS",
     seoDescription:
       "On-page SEO, technical hygiene, and local Google Business Profile optimization for businesses in Kerala and India. Honest practices with no fake ranking guarantees.",
     division: "Secondary",
@@ -847,7 +848,7 @@ export const serviceSubpages: ServiceSubpageData[] = [
   {
     slug: "cloud-devops",
     title: "Cloud & DevOps",
-    seoTitle: "Cloud & DevOps Services | Azure, AWS, Kubernetes & CI/CD | HYROPS",
+    seoTitle: "Cloud & DevOps Services India | Azure, AWS & Kubernetes | HYROPS",
     seoDescription:
       "Microsoft Azure, AWS, Kubernetes, CI/CD automation, Terraform, and cloud migration services offered as secondary engineering capabilities by HYROPS.",
     division: "Secondary",
@@ -877,6 +878,293 @@ export const serviceSubpages: ServiceSubpageData[] = [
     exclusions: ["Direct cloud consumption bills are paid by the client.", "No unverified uptime guarantees outside mutually signed SLAs."],
     faqs: [{ question: "Do you offer separate Cloud Solutions and DevOps pages?", answer: "Yes—visit Cloud Solutions for Azure/AWS & migration, or DevOps Services for CI/CD, Kubernetes, and Terraform." }],
     contactServiceValue: "Cloud & DevOps",
+  },
+  {
+    slug: "crm-development",
+    title: "CRM Development",
+    seoTitle: "CRM Development Kerala | Custom Lead & Sales Systems | HYROPS",
+    seoDescription:
+      "Custom CRM software development in Kerala for lead tracking, sales pipelines, quotation history, WhatsApp alerts, and follow-up management built around your team.",
+    division: "Primary",
+    categoryLabel: "Software & Systems",
+    eyebrow: "Custom CRM Development · Kerala",
+    headline: "Organize Every Lead, Follow-Up, and Customer in One CRM",
+    summary:
+      "Stop losing enquiries across scattered phone calls, notebooks, and WhatsApp chats. HYROPS builds lightweight, tailored CRM applications for small businesses, distributors, clinics, and sales teams in Thiruvananthapuram, Kollam, and across Kerala.",
+    priceNote: "Custom CRM builds are scoped and quoted after a short workflow consultation.",
+    iconName: "Layers",
+    image: "/images/demo-dashboard.jpg",
+    imageAlt: "Custom CRM lead pipeline and customer tracking dashboard",
+    idealFor: ["Distributors & wholesalers", "Retail chains", "Service businesses & agencies", "Clinics & education institutes", "B2B sales teams"],
+    features: [
+      { title: "Unified Lead Capture", description: "Collect website forms, manual entries, and WhatsApp/Telegram enquiries in a single inbox." },
+      { title: "Pipeline & Deal Stages", description: "Track New, Contacted, Quoted, Won, and Follow-Up stages cleanly without spreadsheet clutter." },
+      { title: "Quotation & Notes History", description: "Keep customer interactions, requirements, and shared quotes attached to each account." },
+      { title: "Automated Follow-Up Alerts", description: "Remind staff on pending callbacks and connect instant Telegram or email notifications." },
+    ],
+    deliverables: [
+      "Requirements & sales pipeline specification",
+      "Responsive web-based CRM with role-based access",
+      "Enquiry form & messaging webhook integrations",
+      "Deployment, testing & staff onboarding guide",
+    ],
+    process: [
+      { step: "01", title: "Workflow Map", description: "Review how enquiries arrive and move toward sales." },
+      { step: "02", title: "Data Design", description: "Model leads, contacts, notes, quotes, and staff roles." },
+      { step: "03", title: "Build", description: "Develop clean, fast CRM dashboards for desktop and mobile." },
+      { step: "04", title: "Integrate", description: "Connect website enquiry forms and alert webhooks." },
+      { step: "05", title: "Support", description: "Refine views and deliver agreed ongoing support." },
+    ],
+    exclusions: ["Third-party SMS, WhatsApp API conversation charges, and cloud hosting fees are excluded unless specified in writing."],
+    faqs: [
+      { question: "Why build a custom CRM instead of using spreadsheets?", answer: "A custom CRM prevents lost follow-ups, separates staff permissions, logs interaction history cleanly, and connects directly to your website enquiry forms." },
+      { question: "Can the CRM send alerts to WhatsApp or Telegram?", answer: "Yes. New lead alerts and follow-up reminders can connect via webhooks to Telegram bots or WhatsApp Business API workflows." },
+    ],
+    contactServiceValue: "Custom Software",
+    relatedSlugs: ["inventory-management", "business-automation", "erp-development", "custom-software-development"],
+  },
+  {
+    slug: "erp-development",
+    title: "ERP Development",
+    seoTitle: "ERP & Business Management Software Kerala | HYROPS",
+    seoDescription:
+      "Tailored ERP and business management software in Kerala covering orders, inventory, billing, suppliers, staff roles, and reporting for growing companies.",
+    division: "Primary",
+    categoryLabel: "Software & Systems",
+    eyebrow: "ERP & Business Management · Kerala",
+    headline: "Connect Orders, Stock, Billing, and Operations in One System",
+    summary:
+      "Replace disconnected registers and manual reconciliations with a focused ERP built for the exact departments you actually run—ideal for Kerala manufacturers, wholesalers, supermarkets, and multi-branch businesses.",
+    priceNote: "Every ERP engagement is itemized by modules, user roles, and migration needs.",
+    iconName: "Workflow",
+    image: "/images/demo-dashboard.jpg",
+    imageAlt: "Custom ERP business management software interface",
+    idealFor: ["Manufacturers & food processors", "Wholesale distributors", "Multi-branch retail stores", "Supermarkets", "Growing SMEs in Kerala"],
+    features: [
+      { title: "Purchase & Supplier Tracking", description: "Manage purchase orders, supplier records, incoming stock, and payment dues." },
+      { title: "Sales & Billing Workflows", description: "Generate clean invoices, track order statuses, and review daily summaries." },
+      { title: "Multi-Branch Stock Visibility", description: "Monitor inventory across godowns and store counters from a single dashboard." },
+      { title: "Role-Based Access Control", description: "Give owners, accountants, warehouse staff, and cashiers only the screens they need." },
+    ],
+    deliverables: [
+      "Modular ERP architecture & database design",
+      "Responsive admin portal with user role permissions",
+      "Core sales, purchase, inventory, and reporting modules",
+      "Deployment, documentation, and team walkthrough",
+    ],
+    process: [
+      { step: "01", title: "Audit", description: "Map existing paper, Excel, or legacy billing steps." },
+      { step: "02", title: "Scope", description: "Prioritize phase-1 modules for fast team adoption." },
+      { step: "03", title: "Develop", description: "Build modules iteratively with real sample data." },
+      { step: "04", title: "Test & Train", description: "Verify calculations, roles, and staff workflows." },
+      { step: "05", title: "Support", description: "Provide agreed maintenance and future module expansion." },
+    ],
+    exclusions: ["Accounting/GST statutory compliance filings require review with your CA; hosting and third-party API costs are billed separately."],
+    faqs: [
+      { question: "Can we start with just inventory and billing, then add CRM later?", answer: "Yes. Modular phasing lets your team adopt essential tools first without paying for unused enterprise screens." },
+    ],
+    contactServiceValue: "Custom Software",
+    relatedSlugs: ["inventory-management", "crm-development", "custom-software-development", "business-automation"],
+  },
+  {
+    slug: "business-automation",
+    title: "Business Automation",
+    seoTitle: "Business Automation Kerala | WhatsApp & Telegram Automation | HYROPS",
+    seoDescription:
+      "Business process automation in Kerala using WhatsApp Business automation, Telegram bots, order alerts, enquiry routing, and API integrations starting at ₹4,999.",
+    division: "Primary",
+    categoryLabel: "Business Automation",
+    eyebrow: "Business Automation · Kerala & India",
+    headline: "Automate Enquiries, Order Alerts, and Repetitive Daily Tasks",
+    summary:
+      "Free your staff from copying customer details and replying to the same questions all day. HYROPS builds practical WhatsApp automation, Telegram bots, and webhook integrations connecting your website, online store, and operations.",
+    startingPrice: "₹4,999",
+    priceNote:
+      "Standard WhatsApp or Telegram automation setup starts at ₹4,999. Third-party API, Meta/BSP conversation, and cloud hosting charges are billed separately.",
+    iconName: "Sparkles",
+    image: "/images/product-bakery-cakes.jpg",
+    imageAlt: "Automated retail order notification workflow preview",
+    idealFor: ["E-commerce stores & online sellers", "Supermarkets & grocery shops", "Bakeries & restaurants", "Service businesses", "Growing SMEs"],
+    features: [
+      { title: "WhatsApp Business Automation", description: "Instant greetings, FAQ replies, enquiry qualification, and order confirmation updates." },
+      { title: "Telegram Bot Alerts", description: "Push new website leads, checkout orders, and low-stock alerts straight to staff groups." },
+      { title: "Website & Storefront Triggers", description: "Connect contact forms and online orders automatically to email, sheets, or CRM tools." },
+      { title: "Custom API Workflows", description: "Reduce manual data re-entry between payment notifications, billing, and customer updates." },
+    ],
+    deliverables: [
+      "Automation workflow map & trigger plan",
+      "Configured WhatsApp or Telegram flow setup",
+      "Webhook connections to website or storefront events",
+      "End-to-end testing & usage handover",
+    ],
+    process: [
+      { step: "01", title: "Identify", description: "Spot repetitive enquiries and manual notification steps." },
+      { step: "02", title: "Design", description: "Map triggers, reply menus, and fallback escalation." },
+      { step: "03", title: "Connect", description: "Implement WhatsApp, Telegram, or API webhook flows." },
+      { step: "04", title: "Verify", description: "Test live triggers with real sample submissions." },
+      { step: "05", title: "Support", description: "Refine messages per agreed support scope." },
+    ],
+    exclusions: ["Official WhatsApp Business API fees, BSP subscriptions, SMS costs, and external cloud hosting are excluded."],
+    faqs: [
+      { question: "Should my business choose WhatsApp automation or a Telegram bot?", answer: "WhatsApp works best for direct customer conversations and order updates; Telegram bots are ideal for free, instant internal team alerts and lightweight command menus." },
+      { question: "Does automation replace human customer service completely?", answer: "No. Good automation handles instant replies, capture, and status alerts so your team can focus on complex questions and closing orders." },
+    ],
+    contactServiceValue: "WhatsApp Automation",
+    relatedSlugs: ["whatsapp-automation", "telegram-bot-development", "crm-development", "ecommerce-development"],
+  },
+  {
+    slug: "social-media-marketing",
+    title: "Social Media Marketing",
+    seoTitle: "Social Media Marketing Kerala | Instagram & Facebook Management | HYROPS",
+    seoDescription:
+      "Structured Instagram and Facebook management and paid campaign setup for retail shops, restaurants, D2C brands, and local businesses in Kerala.",
+    division: "Secondary",
+    categoryLabel: "Growth & Marketing",
+    eyebrow: "Secondary Service · Social Media Marketing",
+    headline: "Consistent Social Presence That Drives Store and Website Visits",
+    summary:
+      "Turn casual scrollers into real website visitors and WhatsApp enquiries with planned Instagram and Facebook content, product highlights, and targeted local campaigns across Kerala.",
+    iconName: "Megaphone",
+    image: "/images/product-natural-cosmetics.jpg",
+    imageAlt: "Botanical product styling suitable for social media marketing",
+    idealFor: ["Clothing & textile shops", "Cosmetics & skincare brands", "Restaurants & bakeries", "Supermarkets", "Local service businesses"],
+    features: [
+      { title: "Content Calendar & Planning", description: "Consistent posting rhythm built around your products, offers, and seasonal launches." },
+      { title: "Instagram & Facebook Ads", description: "Geo-targeted awareness and enquiry campaigns directed to your website or WhatsApp." },
+      { title: "Creative & Copy Guidance", description: "Clear product messaging focused on benefits, pricing clarity, and simple calls to action." },
+      { title: "Monthly Insights Review", description: "Honest reporting covering reach, clicks, and enquiry actions without vanity hype." },
+    ],
+    deliverables: ["Monthly content plan & caption copy", "Platform scheduling & campaign configuration", "Performance summary review"],
+    process: [
+      { step: "01", title: "Review", description: "Audit existing profiles, audience, and product mix." },
+      { step: "02", title: "Plan", description: "Define content pillars and realistic local targets." },
+      { step: "03", title: "Publish", description: "Schedule consistent posts and campaign creatives." },
+      { step: "04", title: "Monitor", description: "Track response signals and click paths." },
+      { step: "05", title: "Refine", description: "Improve messaging based on real engagement." },
+    ],
+    exclusions: ["Meta Ads media spend budgets are paid directly by the client. We do not guarantee specific follower counts, viral reach, or sales figures."],
+    faqs: [
+      { question: "Are Instagram and Facebook ad budgets included in management fees?", answer: "No. Ad spend is paid directly to Meta using your business ad account so billing remains 100% transparent." },
+    ],
+    contactServiceValue: "Digital Marketing / SEO",
+    relatedSlugs: ["digital-marketing", "google-ads", "local-seo", "seo-services"],
+  },
+  {
+    slug: "google-ads",
+    title: "Google Ads Management",
+    seoTitle: "Google Ads Management Kerala | Search & Local Campaigns | HYROPS",
+    seoDescription:
+      "Targeted Google Ads search and local campaign setup in Kerala and India to connect active buyers with your website, store, or enquiry form.",
+    division: "Secondary",
+    categoryLabel: "Growth & Marketing",
+    eyebrow: "Secondary Service · Google Ads",
+    headline: "Reach Buyers Actively Searching for Your Products and Services",
+    summary:
+      "Set up clean, well-structured Google Search campaigns targeting real local and regional intent in Thiruvananthapuram, Kollam, across Kerala, and India—with transparent tracking and separated ad spend.",
+    iconName: "Search",
+    image: "/images/demo-ecommerce.jpg",
+    imageAlt: "Online storefront landing page ready for Google Ads campaigns",
+    idealFor: ["Local service providers", "E-commerce stores", "Clinics & diagnostic centers", "B2B suppliers", "Training institutes"],
+    features: [
+      { title: "Keyword & Negative List Hygiene", description: "Focus budgets on relevant buyer intent while filtering unrelated searches." },
+      { title: "Location Targeting", description: "Target exact Kerala cities, districts, or pan-India shipping regions." },
+      { title: "Landing Page Alignment", description: "Direct clicks to fast, relevant service or product pages built for enquiries." },
+      { title: "Conversion Tracking Setup", description: "Measure form submissions, calls, and WhatsApp clicks transparently." },
+    ],
+    deliverables: ["Campaign & ad group architecture", "Responsive search ad copy & extensions", "Tracking configuration & periodic review"],
+    process: [
+      { step: "01", title: "Audit", description: "Evaluate offer clarity, landing page speed, and search demand." },
+      { step: "02", title: "Structure", description: "Group keywords by service and target geography." },
+      { step: "03", title: "Launch", description: "Deploy ads with negative keyword filters and tracking." },
+      { step: "04", title: "Optimize", description: "Review search terms and prune wasted clicks." },
+      { step: "05", title: "Report", description: "Share transparent click, cost, and enquiry summaries." },
+    ],
+    exclusions: ["Google Ads media spend is billed directly by Google to your ad account. We do not guarantee cost-per-lead or fixed conversion volume."],
+    faqs: [
+      { question: "Do I pay my ad budget to HYROPS or Google?", answer: "Directly to Google via your own Google Ads account. HYROPS charges only the agreed setup and management fee." },
+    ],
+    contactServiceValue: "Digital Marketing / SEO",
+    relatedSlugs: ["digital-marketing", "seo-services", "local-seo", "social-media-marketing"],
+  },
+  {
+    slug: "local-seo",
+    title: "Local SEO",
+    seoTitle: "Local SEO Kerala | Google Business Profile & Maps Optimization | HYROPS",
+    seoDescription:
+      "Local SEO services in Kerala for supermarkets, clinics, restaurants, and local shops—Google Business Profile optimization, NAP consistency, and local landing hygiene.",
+    division: "Secondary",
+    categoryLabel: "Growth & Marketing",
+    eyebrow: "Secondary Service · Local SEO",
+    headline: "Help Nearby Customers Find Your Shop, Clinic, or Office on Google",
+    summary:
+      "Strengthen your local visibility across Google Search and Maps for customers searching in Thiruvananthapuram, Kollam, and across Kerala through accurate listings, clean on-page location context, and mobile-friendly contact pages.",
+    iconName: "Search",
+    image: "/images/demo-restaurant.jpg",
+    imageAlt: "Local restaurant website optimized for Google Maps discovery",
+    idealFor: ["Supermarkets & grocery stores", "Restaurants & bakeries", "Clinics & pharmacies", "Textile shops", "Local service companies"],
+    features: [
+      { title: "Google Business Profile Optimization", description: "Align categories, services, timings, photos, and website links accurately." },
+      { title: "NAP & Location Consistency", description: "Keep business name, address, and phone uniform across your website and listings." },
+      { title: "Local On-Page Signals", description: "Natural geographic context, embedded maps, and structured BreadcrumbList/Organization data." },
+      { title: "Mobile Enquiry Friction Check", description: "Ensure tap-to-call, directions, and WhatsApp buttons work smoothly on mobile." },
+    ],
+    deliverables: ["Local visibility baseline review", "Google Business Profile checklist & optimization", "On-page local metadata & map embed review"],
+    process: [
+      { step: "01", title: "Inspect", description: "Audit your site, Maps listing, and local contact info." },
+      { step: "02", title: "Standardize", description: "Correct inconsistent addresses, hours, and categories." },
+      { step: "03", title: "Optimize", description: "Improve local copy, alt text, and schema details." },
+      { step: "04", title: "Connect", description: "Link Maps, website pages, and WhatsApp enquiry flows." },
+      { step: "05", title: "Review", description: "Check search query trends honestly over time." },
+    ],
+    exclusions: ["No fake reviews, fabricated offices, or guaranteed #1 Google Map Pack rankings. Results vary by competition, proximity, and genuine customer activity."],
+    faqs: [
+      { question: "Can you guarantee top 3 ranking in Google Maps?", answer: "No. Rankings depend on relevance, distance, prominence, and genuine reviews. We implement clean, guideline-compliant local SEO fundamentals." },
+    ],
+    contactServiceValue: "Digital Marketing / SEO",
+    relatedSlugs: ["seo-services", "digital-marketing", "google-ads", "website-development"],
+  },
+  {
+    slug: "inventory-management",
+    title: "Inventory Management Software",
+    seoTitle: "Inventory Management Software Kerala | Stock & Order Control | HYROPS",
+    seoDescription:
+      "Custom inventory management software in Kerala for stock tracking, supplier records, low-stock alerts, barcode-ready workflows, and online store synchronization.",
+    division: "Primary",
+    categoryLabel: "Software & Systems",
+    eyebrow: "Inventory & Stock Control · Kerala",
+    headline: "Track Every Product, Batch, and Reorder Level Accurately",
+    summary:
+      "Eliminate stockouts and mismatched counter counts. HYROPS builds streamlined inventory and stock management web apps tailored for supermarkets, distributors, retail shops, and e-commerce sellers across Kerala and India.",
+    priceNote: "Scoped according to SKU count, branches, billing needs, and storefront sync.",
+    iconName: "Layers",
+    image: "/images/product-fresh-grocery.jpg",
+    imageAlt: "Fresh grocery inventory items managed with digital stock tracking",
+    idealFor: ["Supermarkets & grocery stores", "Wholesalers & distributors", "Food & spice manufacturers", "Multi-branch retail shops", "E-commerce sellers"],
+    features: [
+      { title: "Real-Time Stock Ledger", description: "Log stock in, sales out, returns, and manual adjustments with audit trail." },
+      { title: "Low-Stock Alerts", description: "Trigger instant email or Telegram notifications before fast-moving items run dry." },
+      { title: "Supplier & Purchase Records", description: "Track vendor details, purchase prices, and restock history cleanly." },
+      { title: "E-commerce Sync Ready", description: "Connect custom online stores so web orders deduct available stock automatically." },
+    ],
+    deliverables: [
+      "SKU & warehouse data model",
+      "Responsive inventory management web console",
+      "Low-stock alert hooks & basic stock valuation reports",
+      "Deployment, testing, and staff onboarding",
+    ],
+    process: [
+      { step: "01", title: "Catalog Audit", description: "Review SKUs, units, batches, and current tracking habits." },
+      { step: "02", title: "Data Model", description: "Structure categories, suppliers, and adjustment rules." },
+      { step: "03", title: "Develop", description: "Build fast stock entry, search, and reporting screens." },
+      { step: "04", title: "Connect", description: "Integrate storefront or alert channels where scoped." },
+      { step: "05", title: "Support", description: "Maintain and extend reports as SKUs grow." },
+    ],
+    exclusions: ["Barcode scanner hardware, thermal printers, bulk legacy SKU entry, and cloud hosting fees are excluded unless explicitly quoted."],
+    faqs: [
+      { question: "Can it sync with my online store built by HYROPS?", answer: "Yes. Custom e-commerce platforms can share a unified inventory table so online and counter stock stay aligned." },
+    ],
+    contactServiceValue: "Custom Software",
+    relatedSlugs: ["crm-development", "erp-development", "business-automation", "ecommerce-development"],
   },
 ];
 

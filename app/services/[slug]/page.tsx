@@ -15,6 +15,21 @@ import { AnimatedTimeline } from "@/components/MotionPrimitives";
 import { contactConfig } from "@/config/contactConfig";
 import { serviceSubpages } from "@/lib/servicesData";
 
+const defaultRelatedMap: Record<string, string[]> = {
+  "website-development": ["ecommerce-development", "mobile-app-development", "local-seo", "seo-services"],
+  "ecommerce-development": ["website-development", "mobile-app-development", "whatsapp-automation", "inventory-management"],
+  "mobile-app-development": ["ecommerce-development", "website-development", "business-automation", "crm-development"],
+  "whatsapp-automation": ["business-automation", "telegram-bot-development", "ecommerce-development", "crm-development"],
+  "telegram-bot-development": ["business-automation", "whatsapp-automation", "inventory-management", "ecommerce-development"],
+  "custom-software-development": ["crm-development", "erp-development", "inventory-management", "business-automation"],
+  "digital-marketing": ["seo-services", "google-ads", "social-media-marketing", "local-seo"],
+  "seo-services": ["local-seo", "digital-marketing", "google-ads", "website-development"],
+  "cloud-solutions": ["devops-services", "cloud-devops", "custom-software-development"],
+  "devops-services": ["cloud-solutions", "cloud-devops", "custom-software-development"],
+  "ai-automation": ["business-automation", "whatsapp-automation", "telegram-bot-development", "crm-development"],
+  "cloud-devops": ["cloud-solutions", "devops-services", "custom-software-development"],
+};
+
 export function generateStaticParams() {
   return serviceSubpages.map((service) => ({ slug: service.slug }));
 }
@@ -28,10 +43,35 @@ export async function generateMetadata({
   const service = serviceSubpages.find((s) => s.slug === slug);
   if (!service) return {};
 
+  const canonicalUrl = `${contactConfig.websiteUrl}/services/${service.slug}`;
+  const ogImage = service.image || "/images/product-kerala-spices.jpg";
+
   return {
     title: service.seoTitle,
     description: service.seoDescription,
-    alternates: { canonical: `${contactConfig.websiteUrl}/services/${service.slug}` },
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      title: service.seoTitle,
+      description: service.seoDescription,
+      url: canonicalUrl,
+      siteName: "HYROPS",
+      locale: "en_IN",
+      type: "website",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 900,
+          alt: service.imageAlt || service.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: service.seoTitle,
+      description: service.seoDescription,
+      images: [ogImage],
+    },
   };
 }
 
@@ -44,12 +84,22 @@ export default async function ServiceDetailPage({
   const service = serviceSubpages.find((s) => s.slug === slug);
   if (!service) notFound();
 
+  const relatedSlugs = service.relatedSlugs ?? defaultRelatedMap[service.slug] ?? [];
+  const relatedServices = relatedSlugs
+    .map((s) => serviceSubpages.find((item) => item.slug === s))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  const serviceUrl = `${contactConfig.websiteUrl}/services/${service.slug}`;
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.title,
+    serviceType: service.title,
+    url: serviceUrl,
     provider: {
       "@type": "Organization",
+      "@id": `${contactConfig.websiteUrl}/#organization`,
       name: contactConfig.brandName,
       url: contactConfig.websiteUrl,
     },
@@ -57,12 +107,34 @@ export default async function ServiceDetailPage({
     description: service.seoDescription,
   };
 
+  const faqSchema =
+    service.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: service.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
 
       <div className="bg-[#F8F9FC]">
         {/* Hero */}
@@ -128,6 +200,7 @@ export default async function ServiceDetailPage({
                     <img
                       src={service.image}
                       alt={service.imageAlt || service.title}
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="aspect-[4/3] w-full object-cover"
                     />
@@ -225,6 +298,43 @@ export default async function ServiceDetailPage({
                 Questions About {service.title}
               </h2>
               <FaqAccordion items={service.faqs} />
+            </div>
+          </section>
+        )}
+
+        {/* Contextual Related Services (Internal Linking) */}
+        {relatedServices.length > 0 && (
+          <section className="bg-[#F8F9FC] py-14 border-b border-[#E5E7EB]">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <h2 className="font-display text-xl font-extrabold text-[#111827]">
+                Related Services
+              </h2>
+              <p className="mt-1 text-sm text-[#64748B]">
+                Pair {service.title.toLowerCase()} with complementary solutions from HYROPS.
+              </p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {relatedServices.map((rel) => (
+                  <Link
+                    key={rel.slug}
+                    href={`/services/${rel.slug}`}
+                    className="group rounded-2xl border border-[#E5E7EB] bg-white p-5 transition-all hover:border-[#635BFF]/40 hover:shadow-md"
+                  >
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#009B86]">
+                      {rel.categoryLabel}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-base font-bold text-[#111827] group-hover:text-[#635BFF] transition-colors">
+                      {rel.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-[#64748B] line-clamp-2">
+                      {rel.seoDescription}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#635BFF]">
+                      <span>Explore {rel.title}</span>
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
           </section>
         )}

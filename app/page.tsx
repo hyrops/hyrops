@@ -56,10 +56,34 @@ import {
 } from "@/lib/solutionsData";
 
 export const metadata: Metadata = {
-  title: "HYROPS | Websites, E-commerce, Mobile Apps & Business Automation",
+  title: "HYROPS | Website, App & Digital Marketing Company Kerala",
   description:
-    "Turn your business into a digital experience. HYROPS builds modern business websites (from ₹6,999), e-commerce stores (from ₹14,999), mobile apps (from ₹15,000), and WhatsApp/Telegram automation in Kerala and India.",
+    "HYROPS provides affordable website development, mobile applications, e-commerce, digital marketing, CRM and business automation services in Kerala, India. Websites starting at ₹6,999.",
   alternates: { canonical: contactConfig.websiteUrl },
+  openGraph: {
+    title: "HYROPS | Website, App & Digital Marketing Company Kerala",
+    description:
+      "HYROPS provides affordable website development, mobile applications, e-commerce, digital marketing, CRM and business automation services in Kerala, India. Websites starting at ₹6,999.",
+    url: contactConfig.websiteUrl,
+    siteName: "HYROPS",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/images/product-kerala-spices.jpg",
+        width: 1200,
+        height: 900,
+        alt: "HYROPS website development and e-commerce solutions for businesses in Kerala",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HYROPS | Website, App & Digital Marketing Company Kerala",
+    description:
+      "Affordable website development, mobile apps, e-commerce, digital marketing, CRM and automation in Kerala, India. Websites from ₹6,999.",
+    images: ["/images/product-kerala-spices.jpg"],
+  },
 };
 
 const divisionIcons = {
@@ -351,6 +375,8 @@ export default function HomePage() {
                       <img
                         src={item.image}
                         alt={item.imageAlt}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />

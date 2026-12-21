@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { contactConfig } from "@/config/contactConfig";
 import { serviceSubpages } from "@/lib/servicesData";
 import { solutionSubpages } from "@/lib/solutionsData";
+import { blogPosts } from "@/lib/blogData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = contactConfig.websiteUrl;
@@ -41,5 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...solutionRoutes];
+  const blogRoutes = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.isoDate),
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...solutionRoutes, ...blogRoutes];
 }

@@ -48,6 +48,8 @@ export default function IndustriesPage() {
                   <img
                     src={item.image}
                     alt={item.imageAlt}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

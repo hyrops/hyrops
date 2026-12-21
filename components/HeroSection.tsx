@@ -100,12 +100,13 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#111827] sm:text-5xl lg:text-[3.65rem] text-balance"
+              className="mt-5 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[#111827] sm:text-5xl lg:text-[3.35rem] text-balance"
             >
-              Turn Your Business Into a{" "}
+              Website Development, Mobile Apps &amp;{" "}
               <span className="bg-gradient-to-r from-[#635BFF] via-[#3B82F6] to-[#00C2A8] bg-clip-text text-transparent">
-                Digital Experience.
-              </span>
+                Digital Solutions
+              </span>{" "}
+              for Businesses in Kerala
             </motion.h1>
 
             <motion.p

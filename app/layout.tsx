@@ -5,7 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import { contactConfig } from "@/config/contactConfig";
+import { contactConfig, WHATSAPP_NUMBER } from "@/config/contactConfig";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -25,27 +25,30 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const defaultTitle = "HYROPS | Website, App & Digital Marketing Company Kerala";
+const defaultDescription =
+  "HYROPS provides affordable website development, mobile applications, e-commerce, digital marketing, CRM and business automation services in Kerala, India. Websites starting at ₹6,999.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(contactConfig.websiteUrl),
   title: {
-    default: "HYROPS – Websites, E-Commerce, Mobile Apps & Automation",
-    template: "%s | HYROPS",
+    default: defaultTitle,
+    template: "%s",
   },
-  description:
-    "Your Business. Your Website. Your Digital Growth. HYROPS builds business websites from ₹6,999, e-commerce stores from ₹14,999, mobile apps from ₹15,000, and WhatsApp & Telegram automation in Kerala and India.",
+  description: defaultDescription,
   keywords: [
     "HYROPS",
     "Website Development Company Kerala",
-    "Website Design Kerala",
-    "Affordable Website Development Kerala",
-    "E-commerce Website Development Kerala",
     "Website Development Kollam",
     "Website Development Trivandrum",
     "Mobile App Development Kerala",
-    "Shopping Website Development India",
-    "Online Store Development Kerala",
+    "Digital Marketing Company Kerala",
+    "CRM Development Kerala",
+    "Software Development Company Kerala",
+    "E-commerce Website Development Kerala",
     "WhatsApp Automation India",
     "Telegram Bot Development India",
+    "ERP Software Kerala",
   ],
   authors: [{ name: "HYROPS", url: contactConfig.websiteUrl }],
   creator: "HYROPS",
@@ -55,9 +58,16 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   alternates: {
-    canonical: "/",
+    canonical: contactConfig.websiteUrl,
   },
   icons: {
     icon: [
@@ -69,9 +79,8 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "HYROPS – Turn Your Business Into a Digital Experience",
-    description:
-      "Professional websites, e-commerce platforms, custom mobile applications, and WhatsApp & Telegram automation for businesses across Kerala, India, and worldwide.",
+    title: defaultTitle,
+    description: defaultDescription,
     url: contactConfig.websiteUrl,
     siteName: "HYROPS",
     images: [
@@ -79,7 +88,7 @@ export const metadata: Metadata = {
         url: "/images/product-kerala-spices.jpg",
         width: 1200,
         height: 900,
-        alt: "HYROPS digital commerce solutions for modern businesses",
+        alt: "HYROPS website, e-commerce, mobile app, and automation services in Kerala",
       },
     ],
     locale: "en_IN",
@@ -87,9 +96,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HYROPS – Turn Your Business Into a Digital Experience",
-    description:
-      "Websites from ₹6,999, e-commerce from ₹14,999, mobile apps from ₹15,000, and WhatsApp & Telegram automation from ₹4,999.",
+    title: defaultTitle,
+    description: defaultDescription,
     images: ["/images/product-kerala-spices.jpg"],
   },
 };
@@ -102,12 +110,19 @@ export const viewport: Viewport = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${contactConfig.websiteUrl}/#organization`,
   name: "HYROPS",
   url: contactConfig.websiteUrl,
   logo: `${contactConfig.websiteUrl}/logo.png`,
-  description:
-    "HYROPS builds business websites, e-commerce platforms, custom mobile applications, and WhatsApp & Telegram business automation for startups, retailers, and product brands in Kerala, India, and worldwide.",
-  areaServed: ["Kerala", "Kollam", "Thiruvananthapuram", "India", "Worldwide"],
+  description: defaultDescription,
+  email: contactConfig.emails.info,
+  telephone: `+${WHATSAPP_NUMBER}`,
+  areaServed: [
+    { "@type": "State", name: "Kerala" },
+    { "@type": "City", name: "Thiruvananthapuram" },
+    { "@type": "City", name: "Kollam" },
+    { "@type": "Country", name: "India" },
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: "Janvi Building, Technopark Road, Kazhakkoottam",
@@ -119,6 +134,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     email: contactConfig.emails.info,
+    telephone: `+${WHATSAPP_NUMBER}`,
     contactType: "sales",
     availableLanguage: ["English"],
   },

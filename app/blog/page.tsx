@@ -6,10 +6,23 @@ import CTA from "@/components/CTA";
 import { contactConfig } from "@/config/contactConfig";
 
 export const metadata: Metadata = {
-  title: "Guides & Resources | E-commerce, Websites & Automation | HYROPS",
+  title: "Blog & Practical Guides | Websites, E-commerce, Apps & SEO | HYROPS",
   description:
-    "Practical guides on launching online stores in Kerala, choosing website packages, WhatsApp order automation, Telegram alerts, and mobile app readiness.",
+    "Read 8 practical guides on website costs in Kerala, taking grocery shops and supermarkets online, website vs mobile app, CRM software, digital marketing, WhatsApp automation, and Google visibility.",
   alternates: { canonical: `${contactConfig.websiteUrl}/blog` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/blog`,
+    title: "Blog & Practical Guides | Websites, E-commerce, Apps & SEO | HYROPS",
+    description:
+      "Practical advice on website pricing in Kerala, online grocery stores, mobile apps, CRM, WhatsApp automation, and local SEO.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog & Practical Guides | HYROPS",
+    description:
+      "Practical advice on website pricing in Kerala, online grocery stores, mobile apps, CRM, WhatsApp automation, and local SEO.",
+  },
 };
 
 export default function BlogPage() {

@@ -106,6 +106,8 @@ export default function SolutionsPage() {
                     <img
                       src={sol.image}
                       alt={sol.imageAlt || sol.title}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
