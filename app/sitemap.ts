@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     "",
+    "/business-solutions",
+    "/event-websites",
+    "/technology-solutions",
     "/services",
     "/solutions",
     "/locations",
@@ -27,14 +30,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}`,
     lastModified: now,
     changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
-    priority: route === "" ? 1 : route === "/pricing" || route === "/services" ? 0.9 : 0.8,
+    priority:
+      route === ""
+        ? 1
+        : ["/business-solutions", "/event-websites", "/technology-solutions", "/pricing"].includes(route)
+        ? 0.9
+        : 0.8,
   }));
 
   const serviceRoutes = serviceSubpages.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: service.division === "Primary" ? 0.9 : 0.75,
+    priority: service.division === "Primary" ? 0.85 : 0.75,
   }));
 
   const solutionRoutes = solutionSubpages.map((solution) => ({
@@ -55,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/locations/${loc.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: 0.85,
+    priority: 0.8,
   }));
 
   return [...staticRoutes, ...serviceRoutes, ...solutionRoutes, ...blogRoutes, ...localRoutes];

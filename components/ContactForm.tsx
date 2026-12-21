@@ -38,6 +38,8 @@ export interface FormErrorsState {
 
 interface ContactFormProps {
   defaultService?: string;
+  defaultBudget?: string;
+  defaultMessage?: string;
   compact?: boolean;
   heading?: string;
   subheading?: string;
@@ -46,9 +48,11 @@ interface ContactFormProps {
 
 export default function ContactForm({
   defaultService = "",
+  defaultBudget = "",
+  defaultMessage = "",
   compact = false,
   heading = "Start Your Project Enquiry",
-  subheading = "Share your requirement and HYROPS will review your scope and respond with transparent pricing options.",
+  subheading = "Share your business, celebration, or technical requirement and HYROPS will respond with clear options.",
   submitLabel = "Submit Enquiry",
 }: ContactFormProps) {
   const [formData, setFormData] = useState<FormDataState>({
@@ -58,8 +62,8 @@ export default function ContactForm({
     email: "",
     location: "",
     service: defaultService,
-    budget: "",
-    message: "",
+    budget: defaultBudget,
+    message: defaultMessage,
     honeypot: "",
   });
 
@@ -68,7 +72,6 @@ export default function ContactForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
-  const [submittedVia, setSubmittedVia] = useState<"emailjs" | null>(null);
 
   const validateField = (name: keyof FormDataState, value: string): string => {
     const trimmed = value.trim();
@@ -98,7 +101,7 @@ export default function ContactForm({
         if (!trimmed) return "Please select the service you are interested in.";
         return "";
       case "message":
-        if (!trimmed) return "Please briefly describe your project or goal.";
+        if (!trimmed) return "Please briefly describe your project or event.";
         if (trimmed.length < 10) {
           return "Please enter at least 10 characters about your requirement.";
         }
@@ -150,7 +153,7 @@ export default function ContactForm({
   const contextualWhatsAppMessage = [
     basePreset,
     formData.name ? `Name: ${formData.name}` : "",
-    formData.company ? `Business: ${formData.company}` : "",
+    formData.company ? `Business/Event: ${formData.company}` : "",
     formData.location ? `Location: ${formData.location}` : "",
     formData.budget ? `Budget: ${formData.budget}` : "",
     formData.message ? `Details: ${formData.message}` : "",
@@ -162,11 +165,7 @@ export default function ContactForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
-
-    if (formData.honeypot.trim().length > 0) {
-      return;
-    }
+    if (isSubmitting || formData.honeypot.trim().length > 0) return;
 
     setTouched({
       name: true,
@@ -176,10 +175,7 @@ export default function ContactForm({
       service: true,
       message: true,
     });
-
-    if (!validateAll()) {
-      return;
-    }
+    if (!validateAll()) return;
 
     setIsSubmitting(true);
     setApiError(null);
@@ -192,24 +188,26 @@ export default function ContactForm({
 
       if (!publicKey || !serviceId || !templateId) {
         throw new Error(
-          `Direct email delivery is not configured yet in this environment. Please email ${contactConfig.emails.info}${whatsappUrl ? " or send your enquiry on WhatsApp below." : "."}`
+          `Direct email delivery is not configured yet in this environment. Please email ${contactConfig.emails.info} or send your enquiry on WhatsApp below.`
         );
       }
 
-      const submissionDate = new Date().toUTCString();
-      const adminParams = {
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        company: formData.company.trim() || "Not provided",
-        phone: formData.phone.trim(),
-        location: formData.location.trim() || "Not provided",
-        service: formData.service,
-        budget: formData.budget || "Not specified",
-        message: formData.message.trim(),
-        submission_date: submissionDate,
-      };
-
-      await emailjs.send(serviceId, templateId, adminParams, publicKey);
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          company: formData.company.trim() || "Not provided",
+          phone: formData.phone.trim(),
+          location: formData.location.trim() || "Not provided",
+          service: formData.service,
+          budget: formData.budget || "Not specified",
+          message: formData.message.trim(),
+          submission_date: new Date().toUTCString(),
+        },
+        publicKey
+      );
 
       if (autoReplyTemplateId) {
         await emailjs.send(
@@ -224,14 +222,13 @@ export default function ContactForm({
         );
       }
 
-      setSubmittedVia("emailjs");
       setIsSubmitted(true);
     } catch (err: unknown) {
-      const message =
+      setApiError(
         err instanceof Error
           ? err.message
-          : `Unable to send your enquiry right now. Please email ${contactConfig.emails.info} directly.`;
-      setApiError(message);
+          : `Unable to send your enquiry right now. Please email ${contactConfig.emails.info} directly.`
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -245,71 +242,42 @@ export default function ContactForm({
       email: "",
       location: "",
       service: defaultService,
-      budget: "",
-      message: "",
+      budget: defaultBudget,
+      message: defaultMessage,
       honeypot: "",
     });
     setErrors({});
     setTouched({});
     setIsSubmitted(false);
-    setSubmittedVia(null);
     setApiError(null);
   };
 
   const inputBase = (hasError: boolean) =>
-    `w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#111827] outline-none transition placeholder:text-slate-400 focus-visible:ring-2 ${
+    `w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0F1021] outline-none transition placeholder:text-slate-400 focus-visible:ring-2 ${
       hasError
         ? "border-rose-400 focus-visible:border-rose-500 focus-visible:ring-rose-100"
-        : "border-[#E5E7EB] focus-visible:border-[#635BFF] focus-visible:ring-[#635BFF]/15"
+        : "border-[#E6E3F2] focus-visible:border-[#632BDB] focus-visible:ring-[#632BDB]/15"
     }`;
 
   return (
-    <div className="rounded-3xl border border-[#E5E7EB] bg-white p-6 sm:p-8 shadow-sm">
+    <div className="rounded-3xl border border-[#E6E3F2] bg-white p-6 sm:p-8 shadow-sm">
       {isSubmitted ? (
         <div className="py-8 text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#00C2A8]/15 text-[#009B86]">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#E8DFFF] text-[#632BDB]">
             <CheckCircle2 className="size-8" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 font-display text-2xl font-bold text-[#111827]">
+          <h3 className="mt-4 font-display text-2xl font-bold text-[#0F1021]">
             Thank you, {formData.name}.
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#64748B]">
-            Your enquiry regarding <strong className="text-[#111827]">{formData.service}</strong>{" "}
-            {submittedVia === "emailjs" ? "has been sent to our team." : "has been prepared."}{" "}
-            We will review your requirements and reach out at{" "}
-            <strong className="text-[#111827]">{formData.email}</strong>.
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5C5F7A]">
+            Your enquiry regarding <strong className="text-[#0F1021]">{formData.service}</strong> has been sent to our team. We will reply at{" "}
+            <strong className="text-[#0F1021]">{formData.email}</strong>.
           </p>
-
-          <dl className="mx-auto mt-6 max-w-md divide-y divide-[#E5E7EB] rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC] p-4 text-left text-sm">
-            {formData.company && (
-              <div className="flex justify-between py-2 gap-4">
-                <dt className="text-[#64748B]">Business</dt>
-                <dd className="font-medium text-[#111827] text-right">{formData.company}</dd>
-              </div>
-            )}
-            <div className="flex justify-between py-2 gap-4">
-              <dt className="text-[#64748B]">Phone</dt>
-              <dd className="font-mono font-medium text-[#111827] tabular-nums">{formData.phone}</dd>
-            </div>
-            {formData.location && (
-              <div className="flex justify-between py-2 gap-4">
-                <dt className="text-[#64748B]">Location</dt>
-                <dd className="font-medium text-[#111827] text-right">{formData.location}</dd>
-              </div>
-            )}
-            <div className="flex justify-between py-2 gap-4">
-              <dt className="text-[#64748B]">Budget</dt>
-              <dd className="font-medium text-[#111827] text-right">
-                {formData.budget || "To be discussed"}
-              </dd>
-            </div>
-          </dl>
-
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-xl bg-[#101426] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#635BFF]"
+              className="rounded-xl bg-[#09091B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#632BDB] transition-colors"
             >
               Send Another Enquiry
             </button>
@@ -317,7 +285,7 @@ export default function ContactForm({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#189446]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#189446]"
             >
               <WhatsAppIcon className="size-4 shrink-0" />
               <span>Open in WhatsApp</span>
@@ -326,13 +294,13 @@ export default function ContactForm({
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate>
-          <div className="mb-6 border-b border-[#E5E7EB] pb-4">
-            <h3 className="font-display text-xl font-bold text-[#111827]">{heading}</h3>
-            <p className="mt-1 text-sm text-[#64748B]">{subheading}</p>
+          <div className="mb-6 border-b border-[#E6E3F2] pb-4">
+            <h3 className="font-display text-xl font-bold text-[#0F1021]">{heading}</h3>
+            <p className="mt-1 text-sm text-[#5C5F7A]">{subheading}</p>
           </div>
 
           <div className="hidden" aria-hidden="true">
-            <label htmlFor="website_hp">Leave this field empty</label>
+            <label htmlFor="website_hp">Leave empty</label>
             <input
               id="website_hp"
               name="honeypot"
@@ -350,7 +318,7 @@ export default function ContactForm({
               className="mb-5 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
             >
               <AlertCircle className="size-5 shrink-0 text-rose-600 mt-0.5" aria-hidden="true" />
-              <div className="space-y-1">
+              <div>
                 <p className="font-semibold">Unable to send form directly</p>
                 <p>{apiError}</p>
               </div>
@@ -359,7 +327,7 @@ export default function ContactForm({
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="contact-name" className="block text-sm font-medium text-[#111827]">
+              <label htmlFor="contact-name" className="block text-sm font-medium text-[#0F1021]">
                 Name <span className="text-rose-600">*</span>
               </label>
               <input
@@ -370,37 +338,30 @@ export default function ContactForm({
                 value={formData.name}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                aria-invalid={Boolean(errors.name)}
                 placeholder="Your full name"
                 className={`mt-1.5 ${inputBase(Boolean(errors.name))}`}
               />
-              {errors.name && (
-                <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                  {errors.name}
-                </p>
-              )}
+              {errors.name && <p className="mt-1 text-xs font-medium text-rose-600">{errors.name}</p>}
             </div>
 
             <div>
-              <label htmlFor="contact-company" className="block text-sm font-medium text-[#111827]">
-                Business Name <span className="text-[#64748B] font-normal">(Optional)</span>
+              <label htmlFor="contact-company" className="block text-sm font-medium text-[#0F1021]">
+                Business / Event Name <span className="text-[#5C5F7A] font-normal">(Optional)</span>
               </label>
               <input
                 id="contact-company"
                 name="company"
                 type="text"
-                autoComplete="organization"
                 value={formData.company}
                 onChange={handleChange}
-                onBlur={handleBlur}
-                placeholder="Shop, brand, or company name"
+                placeholder="Company, shop, or couple/event name"
                 className={`mt-1.5 ${inputBase(false)}`}
               />
             </div>
 
             <div>
-              <label htmlFor="contact-phone" className="block text-sm font-medium text-[#111827]">
-                Phone Number <span className="text-rose-600">*</span>
+              <label htmlFor="contact-phone" className="block text-sm font-medium text-[#0F1021]">
+                Phone / WhatsApp <span className="text-rose-600">*</span>
               </label>
               <input
                 id="contact-phone"
@@ -410,19 +371,14 @@ export default function ContactForm({
                 value={formData.phone}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                aria-invalid={Boolean(errors.phone)}
                 placeholder="+91 XXXXX XXXXX"
                 className={`mt-1.5 font-mono tabular-nums ${inputBase(Boolean(errors.phone))}`}
               />
-              {errors.phone && (
-                <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                  {errors.phone}
-                </p>
-              )}
+              {errors.phone && <p className="mt-1 text-xs font-medium text-rose-600">{errors.phone}</p>}
             </div>
 
             <div>
-              <label htmlFor="contact-email" className="block text-sm font-medium text-[#111827]">
+              <label htmlFor="contact-email" className="block text-sm font-medium text-[#0F1021]">
                 Email <span className="text-rose-600">*</span>
               </label>
               <input
@@ -433,21 +389,16 @@ export default function ContactForm({
                 value={formData.email}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                aria-invalid={Boolean(errors.email)}
-                placeholder="you@business.com"
+                placeholder="you@example.com"
                 className={`mt-1.5 ${inputBase(Boolean(errors.email))}`}
               />
-              {errors.email && (
-                <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                  {errors.email}
-                </p>
-              )}
+              {errors.email && <p className="mt-1 text-xs font-medium text-rose-600">{errors.email}</p>}
             </div>
 
             {!compact && (
               <div>
-                <label htmlFor="contact-location" className="block text-sm font-medium text-[#111827]">
-                  Location <span className="text-rose-600">*</span>
+                <label htmlFor="contact-location" className="block text-sm font-medium text-[#0F1021]">
+                  City / Location <span className="text-rose-600">*</span>
                 </label>
                 <input
                   id="contact-location"
@@ -456,21 +407,16 @@ export default function ContactForm({
                   value={formData.location}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  aria-invalid={Boolean(errors.location)}
-                  placeholder="City / District (e.g., Kollam, Kerala)"
+                  placeholder="e.g., Thiruvananthapuram, Kollam, Kochi"
                   className={`mt-1.5 ${inputBase(Boolean(errors.location))}`}
                 />
-                {errors.location && (
-                  <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                    {errors.location}
-                  </p>
-                )}
+                {errors.location && <p className="mt-1 text-xs font-medium text-rose-600">{errors.location}</p>}
               </div>
             )}
 
             <div className={compact ? "sm:col-span-2" : ""}>
-              <label htmlFor="contact-service" className="block text-sm font-medium text-[#111827]">
-                Service Interested In <span className="text-rose-600">*</span>
+              <label htmlFor="contact-service" className="block text-sm font-medium text-[#0F1021]">
+                Service Category <span className="text-rose-600">*</span>
               </label>
               <select
                 id="contact-service"
@@ -478,7 +424,6 @@ export default function ContactForm({
                 value={formData.service}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                aria-invalid={Boolean(errors.service)}
                 className={`mt-1.5 ${inputBase(Boolean(errors.service))}`}
               >
                 <option value="">Select a service...</option>
@@ -488,17 +433,13 @@ export default function ContactForm({
                   </option>
                 ))}
               </select>
-              {errors.service && (
-                <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                  {errors.service}
-                </p>
-              )}
+              {errors.service && <p className="mt-1 text-xs font-medium text-rose-600">{errors.service}</p>}
             </div>
 
             {!compact && (
               <div className="sm:col-span-2">
-                <label htmlFor="contact-budget" className="block text-sm font-medium text-[#111827]">
-                  Budget Range <span className="text-[#64748B] font-normal">(Optional)</span>
+                <label htmlFor="contact-budget" className="block text-sm font-medium text-[#0F1021]">
+                  Estimated Budget <span className="text-[#5C5F7A] font-normal">(Optional)</span>
                 </label>
                 <select
                   id="contact-budget"
@@ -519,8 +460,8 @@ export default function ContactForm({
           </div>
 
           <div className="mt-5">
-            <label htmlFor="contact-message" className="block text-sm font-medium text-[#111827]">
-              Project Description <span className="text-rose-600">*</span>
+            <label htmlFor="contact-message" className="block text-sm font-medium text-[#0F1021]">
+              Project / Event Details <span className="text-rose-600">*</span>
             </label>
             <textarea
               id="contact-message"
@@ -529,22 +470,17 @@ export default function ContactForm({
               value={formData.message}
               onChange={handleChange}
               onBlur={handleBlur}
-              aria-invalid={Boolean(errors.message)}
-              placeholder="Tell us about your products, website/store goals, mobile app idea, or automation needs..."
+              placeholder="Tell us about your website, store, celebration date, mobile app, or cloud/DevOps requirement..."
               className={`mt-1.5 resize-y ${inputBase(Boolean(errors.message))}`}
             />
-            {errors.message && (
-              <p role="alert" className="mt-1 text-xs font-medium text-rose-600">
-                {errors.message}
-              </p>
-            )}
+            {errors.message && <p className="mt-1 text-xs font-medium text-rose-600">{errors.message}</p>}
           </div>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#635BFF] px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-[#635BFF]/20 transition-colors hover:bg-[#4F46E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#635BFF] focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#632BDB] px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-[#632BDB]/20 transition-colors hover:bg-[#5220C2] disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
@@ -569,12 +505,6 @@ export default function ContactForm({
               <span>Open in WhatsApp</span>
             </a>
           </div>
-
-          <p className="mt-3 text-xs text-[#64748B]">
-            By submitting, you agree to be contacted by HYROPS regarding your enquiry. Clicking
-            &ldquo;Open in WhatsApp&rdquo; opens your prefilled message in WhatsApp for you to
-            review and send.
-          </p>
         </form>
       )}
     </div>

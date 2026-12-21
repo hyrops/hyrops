@@ -1,0 +1,12 @@
+<svg width="160" height="36" viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hyrops-grad-dark" x1="0" y1="0" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B46EC"/>
+      <stop offset="1" stop-color="#438BFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="2" width="32" height="32" rx="10" fill="url(#hyrops-grad-dark)"/>
+  <path d="M10.5 11.5V24.5M23.5 11.5V24.5M10.5 18H23.5" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="17" cy="18" r="2.2" fill="#F4D9F3"/>
+  <text x="42" y="25" fill="#FFFFFF" font-family="Manrope, Plus Jakarta Sans, system-ui, sans-serif" font-size="21" font-weight="800" letter-spacing="0.06em">HYROPS</text>
+</svg>

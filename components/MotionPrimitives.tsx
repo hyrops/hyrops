@@ -100,7 +100,7 @@ export function AnimatedTimeline({
     <div className="relative">
       <div
         className={`hidden md:block absolute top-6 left-8 right-8 h-px ${
-          dark ? "bg-white/15" : "bg-[#E5E7EB]"
+          dark ? "bg-white/15" : "bg-[#E6E3F2]"
         }`}
         aria-hidden="true"
       />
@@ -110,10 +110,14 @@ export function AnimatedTimeline({
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         style={{ transformOrigin: "left" }}
-        className="hidden md:block absolute top-6 left-8 right-8 h-px bg-gradient-to-r from-[#635BFF] via-[#3B82F6] to-[#00C2A8]"
+        className="hidden md:block absolute top-6 left-8 right-8 h-px bg-gradient-to-r from-[#632BDB] via-[#438BFF] to-[#F4D9F3]"
         aria-hidden="true"
       />
-      <div className="grid gap-6 md:grid-cols-5">
+      <div
+        className={`grid gap-6 ${
+          steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-5"
+        }`}
+      >
         {steps.map((item, idx) => (
           <motion.div
             key={item.step}
@@ -130,22 +134,22 @@ export function AnimatedTimeline({
             <div
               className={`relative z-10 inline-flex size-12 items-center justify-center rounded-xl border font-mono text-sm font-semibold tabular-nums transition-colors ${
                 dark
-                  ? "border-white/20 bg-[#101426] text-[#00C2A8]"
-                  : "border-[#E5E7EB] bg-white text-[#635BFF] shadow-xs"
+                  ? "border-white/20 bg-[#09091B] text-[#E8DFFF]"
+                  : "border-[#E6E3F2] bg-white text-[#632BDB] shadow-xs"
               }`}
             >
               {item.step}
             </div>
             <h3
               className={`mt-4 font-display text-lg font-bold tracking-tight ${
-                dark ? "text-white" : "text-[#111827]"
+                dark ? "text-white" : "text-[#0F1021]"
               }`}
             >
               {item.title}
             </h3>
             <p
               className={`mt-1.5 text-sm leading-relaxed ${
-                dark ? "text-slate-300" : "text-[#64748B]"
+                dark ? "text-slate-300" : "text-[#5C5F7A]"
               }`}
             >
               {item.description}

@@ -3,15 +3,18 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { contactConfig } from "@/config/contactConfig";
 
-interface BreadcrumbItem {
+export interface BreadcrumbItem {
   label: string;
   href?: string;
 }
 
-export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
-  const baseUrl = contactConfig.websiteUrl;
+interface BreadcrumbProps {
+  items: BreadcrumbItem[];
+  dark?: boolean;
+}
 
-  const breadcrumbSchema = {
+export default function Breadcrumb({ items, dark = false }: BreadcrumbProps) {
+  const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -19,44 +22,57 @@ export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: baseUrl,
+        item: contactConfig.websiteUrl,
       },
       ...items.map((item, idx) => ({
         "@type": "ListItem",
         position: idx + 2,
         name: item.label,
-        ...(item.href ? { item: `${baseUrl}${item.href}` } : {}),
+        ...(item.href ? { item: `${contactConfig.websiteUrl}${item.href}` } : {}),
       })),
     ],
   };
 
   return (
-    <>
+    <nav aria-label="Breadcrumb" className="mb-4">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#64748B]">
-          <li>
-            <Link href="/" className="hover:text-[#635BFF] transition-colors">
-              Home
-            </Link>
-          </li>
-          {items.map((item) => (
-            <li key={item.label} className="flex items-center gap-1.5">
-              <ChevronRight className="size-3.5 text-slate-400" aria-hidden="true" />
-              {item.href ? (
-                <Link href={item.href} className="hover:text-[#635BFF] transition-colors">
+      <ol
+        className={`flex flex-wrap items-center gap-1.5 text-xs font-medium ${
+          dark ? "text-slate-400" : "text-[#5C5F7A]"
+        }`}
+      >
+        <li>
+          <Link
+            href="/"
+            className={dark ? "hover:text-white transition-colors" : "hover:text-[#632BDB] transition-colors"}
+          >
+            Home
+          </Link>
+        </li>
+        {items.map((item, idx) => {
+          const isLast = idx === items.length - 1;
+          return (
+            <li key={item.label} className="inline-flex items-center gap-1.5">
+              <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />
+              {item.href && !isLast ? (
+                <Link
+                  href={item.href}
+                  className={dark ? "hover:text-white transition-colors" : "hover:text-[#632BDB] transition-colors"}
+                >
                   {item.label}
                 </Link>
               ) : (
-                <span className="text-[#111827] font-semibold">{item.label}</span>
+                <span className={dark ? "text-slate-200 font-semibold" : "text-[#0F1021] font-semibold"}>
+                  {item.label}
+                </span>
               )}
             </li>
-          ))}
-        </ol>
-      </nav>
-    </>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }

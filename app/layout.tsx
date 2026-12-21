@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import AnalyticsScripts from "@/components/AnalyticsScripts";
 import { contactConfig, WHATSAPP_NUMBER } from "@/config/contactConfig";
 
 const manrope = Manrope({
@@ -25,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const defaultTitle = "HYROPS | Website, App & Digital Marketing Company Kerala";
+const defaultTitle = "HYROPS | Business Websites, Event Websites & Technology Solutions";
 const defaultDescription =
-  "HYROPS provides affordable website development, mobile applications, e-commerce, digital marketing, CRM and business automation services in Kerala, India. Websites starting at ₹6,999.";
+  "Digital solutions for businesses, individuals, and enterprises in Kerala, India. Business websites from ₹6,999, custom event invitation websites from ₹999, plus e-commerce, mobile apps, AI, cloud, and DevOps.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(contactConfig.websiteUrl),
@@ -45,10 +46,14 @@ export const metadata: Metadata = {
     "Digital Marketing Company Kerala",
     "CRM Development Kerala",
     "Software Development Company Kerala",
+    "Event Website Kerala",
+    "Wedding Invitation Website India",
+    "Engagement Website Kerala",
+    "Baby Shower Invitation Website",
     "E-commerce Website Development Kerala",
     "WhatsApp Automation India",
-    "Telegram Bot Development India",
-    "ERP Software Kerala",
+    "Cloud DevOps Services India",
+    "AI Application Development Kerala",
   ],
   authors: [{ name: "HYROPS", url: contactConfig.websiteUrl }],
   creator: "HYROPS",
@@ -70,13 +75,9 @@ export const metadata: Metadata = {
     canonical: contactConfig.websiteUrl,
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: [{ url: "/logo-icon.svg", type: "image/svg+xml" }],
+    shortcut: "/logo-icon.svg",
+    apple: "/logo-icon.svg",
   },
   openGraph: {
     title: defaultTitle,
@@ -85,10 +86,10 @@ export const metadata: Metadata = {
     siteName: "HYROPS",
     images: [
       {
-        url: "/images/product-kerala-spices.jpg",
+        url: "/images/event-wedding-hero.jpg",
         width: 1200,
         height: 900,
-        alt: "HYROPS website, e-commerce, mobile app, and automation services in Kerala",
+        alt: "HYROPS Business Websites, Event Websites, and Technology Solutions",
       },
     ],
     locale: "en_IN",
@@ -98,12 +99,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
-    images: ["/images/product-kerala-spices.jpg"],
+    images: ["/images/event-wedding-hero.jpg"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#101426",
+  themeColor: "#09091B",
   colorScheme: "light",
 };
 
@@ -113,7 +114,7 @@ const organizationSchema = {
   "@id": `${contactConfig.websiteUrl}/#organization`,
   name: "HYROPS",
   url: contactConfig.websiteUrl,
-  logo: `${contactConfig.websiteUrl}/logo.png`,
+  logo: `${contactConfig.websiteUrl}/logo.svg`,
   description: defaultDescription,
   email: contactConfig.emails.info,
   telephone: `+${WHATSAPP_NUMBER}`,
@@ -152,11 +153,12 @@ export default function RootLayout({
       className={`${manrope.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[#F8F9FC] text-[#111827] antialiased overflow-x-hidden">
+      <body className="min-h-screen flex flex-col bg-[#FAF9FF] text-[#0F1021] antialiased overflow-x-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        <AnalyticsScripts />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

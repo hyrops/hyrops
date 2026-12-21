@@ -26,30 +26,35 @@ export default function CTA({
 }: CTAProps) {
   return (
     <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#101426] px-6 py-14 sm:px-12 sm:py-16 lg:px-16 text-center shadow-2xl shadow-[#101426]/15">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#09091B] px-6 py-16 sm:px-12 sm:py-20 lg:px-16 text-center shadow-2xl shadow-[#09091B]/20 border border-white/10">
         <div
-          className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full opacity-30 blur-3xl"
-          style={{ background: "radial-gradient(circle, #635BFF 0%, transparent 70%)" }}
+          className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full opacity-40 blur-3xl"
+          style={{ background: "radial-gradient(circle, #632BDB 0%, transparent 70%)" }}
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full opacity-25 blur-3xl"
-          style={{ background: "radial-gradient(circle, #00C2A8 0%, transparent 70%)" }}
+          className="pointer-events-none absolute -bottom-28 -right-24 h-96 w-96 rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, #438BFF 0%, transparent 70%)" }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-[65%] rounded-full opacity-15 blur-3xl"
+          style={{ background: "radial-gradient(circle, #F4D9F3 0%, transparent 70%)" }}
           aria-hidden="true"
         />
 
         <div className="relative mx-auto max-w-2xl">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl text-balance">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl text-balance">
             {title}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
             {description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href={primaryHref}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#635BFF] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#635BFF]/25 transition-all hover:bg-[#4F46E5] hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#632BDB] px-6.5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#632BDB]/30 transition-all hover:bg-[#7A45E8] hover:-translate-y-0.5"
             >
               <span>{primaryLabel}</span>
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -60,14 +65,14 @@ export default function CTA({
                 service={whatsAppService}
                 label="Chat on WhatsApp"
                 variant="primary"
-                className="px-6 py-3.5"
+                className="px-6.5 py-3.5"
               />
             )}
 
             {secondaryLabel && secondaryHref && (
               <Link
                 href={secondaryHref}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/12"
               >
                 <span>{secondaryLabel}</span>
               </Link>

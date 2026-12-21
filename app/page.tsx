@@ -4,116 +4,211 @@ import type { Metadata } from "next";
 import {
   ArrowRight,
   Bot,
-  Check,
+  CalendarHeart,
   CheckCircle2,
   Cloud,
-  Croissant,
+  Code2,
+  Cpu,
   Globe,
-  GraduationCap,
   Layers,
   MapPin,
-  Megaphone,
-  Package,
-  Shirt,
-  ShoppingBag,
+  MessageSquare,
+  ShieldCheck,
   ShoppingCart,
   Smartphone,
   Sparkles,
-  Stethoscope,
   Store,
   UtensilsCrossed,
+  Workflow,
 } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
-import EcommerceDemo from "@/components/EcommerceDemo";
+import EventTemplatesStudio from "@/components/EventTemplatesStudio";
 import PortfolioGrid from "@/components/PortfolioGrid";
 import FaqAccordion from "@/components/FaqAccordion";
 import CTA from "@/components/CTA";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import {
   AnimatedTimeline,
   ScrollReveal,
   StaggerGrid,
   StaggerItem,
 } from "@/components/MotionPrimitives";
-import {
-  contactConfig,
-  getPackageWhatsAppMessage,
-} from "@/config/contactConfig";
-import {
-  coreDivisions,
-  mobileAndAutomationPackages,
-  packageComparisonRows,
-  websitePackages,
-} from "@/lib/servicesData";
-import {
-  businessCategories,
-  ecommerceIndustries,
-  homeFaqItems,
-  valuePropositions,
-  whyChooseHyropsItems,
-  workflowSteps,
-} from "@/lib/solutionsData";
+import { contactConfig } from "@/config/contactConfig";
+import { homeFaqItems, workflowSteps } from "@/lib/solutionsData";
 import { localLandingPages } from "@/lib/localPagesData";
 
 export const metadata: Metadata = {
-  title: "HYROPS | Website, App & Digital Marketing Company Kerala",
+  title: "HYROPS | Business Websites, Event Websites & Technology Solutions",
   description:
-    "HYROPS provides affordable website development, mobile applications, e-commerce, digital marketing, CRM and business automation services in Kerala, India. Websites starting at ₹6,999.",
+    "Digital solutions for businesses, individuals, and enterprises in Kerala, India. Business websites from ₹6,999, event invitation websites from ₹999, e-commerce, mobile apps, AI, cloud & DevOps.",
   alternates: { canonical: contactConfig.websiteUrl },
   openGraph: {
-    title: "HYROPS | Website, App & Digital Marketing Company Kerala",
+    title: "HYROPS | Business Websites, Event Websites & Technology Solutions",
     description:
-      "HYROPS provides affordable website development, mobile applications, e-commerce, digital marketing, CRM and business automation services in Kerala, India. Websites starting at ₹6,999.",
+      "Building digital experiences, empowering businesses, celebrating moments. Websites from ₹6,999, event websites from ₹999, and custom technology solutions.",
     url: contactConfig.websiteUrl,
     siteName: "HYROPS",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/images/product-kerala-spices.jpg",
+        url: "/images/event-wedding-hero.jpg",
         width: 1200,
         height: 900,
-        alt: "HYROPS website development and e-commerce solutions for businesses in Kerala",
+        alt: "HYROPS Business Websites, Event Websites, and Technology Solutions",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HYROPS | Website, App & Digital Marketing Company Kerala",
+    title: "HYROPS | Business Websites, Event Websites & Technology Solutions",
     description:
-      "Affordable website development, mobile apps, e-commerce, digital marketing, CRM and automation in Kerala, India. Websites from ₹6,999.",
-    images: ["/images/product-kerala-spices.jpg"],
+      "Websites from ₹6,999, Event Websites from ₹999, plus E-commerce, Mobile Apps, AI, Cloud & DevOps.",
+    images: ["/images/event-wedding-hero.jpg"],
   },
 };
 
-const divisionIcons = {
-  Globe,
-  Smartphone,
-  Megaphone,
-  Layers,
-  Cloud,
-};
+const primaryDivisions = [
+  {
+    id: "business",
+    eyebrow: "01 · For Brands & Local Businesses",
+    title: "Business Solutions",
+    price: "Starting at ₹6,999",
+    description:
+      "Fast, mobile-first business websites, e-commerce stores, restaurant menus, CRM workflows, SEO, and WhatsApp automation built to convert enquiries into customers.",
+    cta: "Explore Business Solutions",
+    href: "/business-solutions",
+    image: "/images/demo-supermarket.jpg",
+    imageAlt: "Modern supermarket and e-commerce storefront mockup",
+    tone: "light" as const,
+    highlights: ["Business Websites ₹6,999+", "E-commerce ₹14,999+", "WhatsApp Automation ₹4,999+"],
+  },
+  {
+    id: "events",
+    eyebrow: "02 · For Personal Celebrations",
+    title: "Event Websites",
+    price: "Starting at ₹999",
+    description:
+      "Shareable, beautifully crafted digital invitation websites for weddings, engagements, baby showers, birthdays, anniversaries, baptisms, and housewarmings.",
+    cta: "Browse Event Templates",
+    href: "/event-websites",
+    image: "/images/event-wedding-hero.jpg",
+    imageAlt: "Editorial wedding invitation website photography",
+    tone: "lavender" as const,
+    highlights: ["Basic ₹999", "Premium ₹1,999", "Luxury ₹2,999"],
+  },
+  {
+    id: "technology",
+    eyebrow: "03 · For Startups & Enterprises",
+    title: "Technology Solutions",
+    price: "Custom Quotation",
+    description:
+      "End-to-end engineering across mobile applications, AI-powered workflows, custom software, Microsoft Azure, AWS, Kubernetes, Terraform, DevOps, and CI/CD pipelines.",
+    cta: "Explore Technology",
+    href: "/technology-solutions",
+    image: "/images/demo-dashboard.jpg",
+    imageAlt: "Cloud architecture and software engineering dashboard console",
+    tone: "dark" as const,
+    highlights: ["Mobile Apps & AI", "Azure & AWS Cloud", "Kubernetes & DevOps"],
+  },
+];
 
-const categoryIcons = {
-  ShoppingCart,
-  Store,
-  UtensilsCrossed,
-  Croissant,
-  Shirt,
-  Sparkles,
-  Stethoscope,
-  ShoppingBag,
-  GraduationCap,
-  Package,
-};
+const featuredBusinessCapabilities = [
+  {
+    icon: Globe,
+    title: "Business Websites",
+    summary: "Starter (₹6,999) and Business (₹7,999) responsive sites with WhatsApp, Maps, SSL, and Year-1 domain & hosting.",
+    href: "/services/website-development",
+  },
+  {
+    icon: ShoppingCart,
+    title: "E-commerce Stores",
+    summary: "Product catalogues, cart, checkout, payment gateway integration, and admin order queues starting at ₹14,999.",
+    href: "/services/ecommerce-development",
+  },
+  {
+    icon: Store,
+    title: "Supermarkets & Grocery",
+    summary: "Aisle-based categories, weekend offers, delivery slots, and direct WhatsApp or online ordering.",
+    href: "/solutions/supermarkets",
+  },
+  {
+    icon: UtensilsCrossed,
+    title: "Restaurants & Bakeries",
+    summary: "Fast mobile digital menus, cake pre-order forms, directions, and commission-free enquiry flows.",
+    href: "/solutions/restaurants",
+  },
+  {
+    icon: Layers,
+    title: "CRM & Lead Systems",
+    summary: "Organize customer enquiries, quotations, follow-ups, and team pipelines inside one clean dashboard.",
+    href: "/services/crm-development",
+  },
+  {
+    icon: MessageSquare,
+    title: "WhatsApp & Telegram Automation",
+    summary: "Instant greetings, FAQ replies, and automated order/enquiry notifications starting at ₹4,999.",
+    href: "/services/whatsapp-automation",
+  },
+];
 
-const thirdPartyExclusions = [
-  "Payment gateway transaction fees (billed by provider)",
-  "Meta / WhatsApp Business API & SMS charges",
-  "Google Play ($25) & Apple Developer ($99/yr) fees",
-  "Annual domain & hosting renewals after Year 1",
-  "Ad spend budgets for Google / Meta Ads",
-  "Cloud provider usage bills (Azure / AWS)",
+const techCapabilities = [
+  {
+    icon: Sparkles,
+    title: "AI Solutions",
+    description: "Practical AI integrations, intelligent workflows, document processing, and customer support assistants.",
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile Apps",
+    description: "Android and iOS applications tailored for retail ordering, bookings, and customer engagement.",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud Architecture",
+    description: "Structured infrastructure design, migration planning, and cost-aware deployments on Azure and AWS.",
+  },
+  {
+    icon: Workflow,
+    title: "DevOps & CI/CD",
+    description: "Automated build/release pipelines, containerization, Kubernetes orchestration, and Terraform IaC.",
+  },
+  {
+    icon: Bot,
+    title: "Automation Systems",
+    description: "Webhook orchestration, WhatsApp/Telegram alerts, and scheduled operational workflows.",
+  },
+  {
+    icon: Code2,
+    title: "Custom Software",
+    description: "Web portals, internal dashboards, billing flows, inventory systems, and API backends.",
+  },
+];
+
+const whyHyropsPoints = [
+  {
+    title: "One Unified Partner",
+    description: "From ₹999 family event invitations to business websites and cloud infrastructure under one roof.",
+  },
+  {
+    title: "Transparent INR Pricing",
+    description: "Upfront starting prices, clear hosting durations, and explicit third-party cost notes before work begins.",
+  },
+  {
+    title: "Mobile-First Craft",
+    description: "Every website, store, and invitation is designed primarily for the phones your guests and buyers use daily.",
+  },
+  {
+    title: "Direct Engineering Access",
+    description: "Work directly with our Thiruvananthapuram team via WhatsApp, email, or scheduled calls.",
+  },
+  {
+    title: "Modern, Maintainable Stack",
+    description: "Built on TypeScript, React, Next.js, and proven cloud tooling for speed, SEO, and reliability.",
+  },
+  {
+    title: "Honest Scope & Deliverables",
+    description: "Zero hidden renewals, fake reviews, or unverified claims—every demo is clearly labelled.",
+  },
 ];
 
 export default function HomePage() {
@@ -149,634 +244,405 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* 1. Hero Section */}
+      {/* 1. Signature Animated Split-Screen Hero */}
       <HeroSection />
 
-      {/* 2. Trust & Value Proposition */}
-      <section className="bg-white py-16 sm:py-20 border-b border-[#E5E7EB]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 2. Three Primary Solution Cards */}
+      <section id="solutions" className="scroll-mt-20 py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
           <ScrollReveal className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
-              Why Businesses Go Digital With HYROPS
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+              Three Focused Divisions
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl text-balance">
-              Practical digital systems built for real customers and daily orders.
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-5xl text-balance">
+              Digital solutions built for every stage of growth and life.
             </h2>
           </ScrollReveal>
 
-          <StaggerGrid className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {valuePropositions.map((prop) => (
-              <StaggerItem
-                key={prop.number}
-                className="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC]/60 p-6 transition-colors hover:border-[#635BFF]/40"
-              >
-                <span className="font-mono text-xs font-bold text-[#635BFF] tabular-nums">
-                  {prop.number}
-                </span>
-                <h3 className="mt-3 font-display text-lg font-bold text-[#111827]">
-                  {prop.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
-                  {prop.description}
-                </p>
-              </StaggerItem>
-            ))}
+          <StaggerGrid className="mt-12 grid gap-6 lg:grid-cols-3">
+            {primaryDivisions.map((div) => {
+              const isDark = div.tone === "dark";
+              const isLavender = div.tone === "lavender";
+              return (
+                <StaggerItem key={div.id} className="h-full">
+                  <Link
+                    href={div.href}
+                    className={`group flex h-full flex-col overflow-hidden rounded-[2rem] border p-3 transition-all duration-500 hover:-translate-y-1.5 ${
+                      isDark
+                        ? "border-white/10 bg-[#09091B] text-white shadow-xl shadow-[#09091B]/20 hover:shadow-2xl hover:shadow-[#632BDB]/20"
+                        : isLavender
+                        ? "border-[#E1D4F9] bg-gradient-to-br from-[#F7F2FF] via-white to-[#FCF0FA] text-[#0F1021] shadow-sm hover:border-[#632BDB]/45 hover:shadow-xl hover:shadow-[#632BDB]/10"
+                        : "border-[#E6E3F2] bg-white text-[#0F1021] shadow-sm hover:border-[#632BDB]/45 hover:shadow-xl hover:shadow-[#09091B]/[0.08]"
+                    }`}
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.5rem]">
+                      <img
+                        src={div.image}
+                        alt={div.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <p
+                        className={`font-mono text-[10px] font-semibold uppercase tracking-[0.15em] ${
+                          isDark ? "text-[#438BFF]" : "text-[#632BDB]"
+                        }`}
+                      >
+                        {div.eyebrow}
+                      </p>
+
+                      <div className="mt-2.5 flex items-baseline justify-between gap-3">
+                        <h3 className="font-display text-2xl font-extrabold tracking-tight">
+                          {div.title}
+                        </h3>
+                      </div>
+
+                      <p
+                        className={`mt-1 font-mono text-sm font-bold tabular-nums ${
+                          isDark ? "text-[#E8DFFF]" : "text-[#632BDB]"
+                        }`}
+                      >
+                        {div.price}
+                      </p>
+
+                      <p
+                        className={`mt-3 text-sm leading-relaxed flex-1 ${
+                          isDark ? "text-slate-300" : "text-[#5C5F7A]"
+                        }`}
+                      >
+                        {div.description}
+                      </p>
+
+                      <p
+                        className={`mt-4 pt-3.5 border-t text-[11px] font-mono ${
+                          isDark
+                            ? "border-white/10 text-slate-400"
+                            : "border-[#E6E3F2] text-[#5C5F7A]"
+                        }`}
+                      >
+                        {div.highlights.join(" · ")}
+                      </p>
+
+                      <span
+                        className={`mt-5 inline-flex items-center gap-2 text-sm font-semibold ${
+                          isDark
+                            ? "text-white group-hover:text-[#438BFF]"
+                            : "text-[#09091B] group-hover:text-[#632BDB]"
+                        } transition-colors`}
+                      >
+                        <span>{div.cta}</span>
+                        <ArrowRight
+                          className="size-4 transition-transform group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </div>
+                  </Link>
+                </StaggerItem>
+              );
+            })}
           </StaggerGrid>
         </div>
       </section>
 
-      {/* 3. Five Core Divisions */}
-      <section className="bg-[#F8F9FC] py-20 sm:py-24 border-b border-[#E5E7EB]">
+      {/* 3. Featured Business Solutions */}
+      <section className="bg-white py-20 sm:py-24 border-y border-[#E6E3F2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
-              Five Core Divisions
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl text-balance">
-              Everything you need to build, market, manage, and scale online.
-            </h2>
-            <p className="mt-3 text-base text-[#64748B]">
-              Integrated delivery across websites &amp; e-commerce, mobile apps, digital marketing
-              &amp; SEO, CRM / custom software &amp; business automation, and cloud &amp; DevOps.
-            </p>
-          </ScrollReveal>
-
-          <div className="mt-14 space-y-8">
-            {coreDivisions.map((div, idx) => {
-              const Icon = divisionIcons[div.iconName];
-              const isDark = div.accent === "dark";
-              const isTeal = div.accent === "teal";
-              return (
-                <ScrollReveal key={div.id} delay={idx * 0.05}>
-                  <div
-                    className={`rounded-3xl border p-7 sm:p-10 lg:p-12 transition-all ${
-                      isDark
-                        ? "border-white/10 bg-[#101426] text-white shadow-2xl shadow-[#101426]/15"
-                        : "border-[#E5E7EB] bg-white text-[#111827] shadow-xs hover:border-[#635BFF]/30"
-                    }`}
-                  >
-                    <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-                      <div className={`lg:col-span-6 ${idx === 1 ? "lg:order-2" : ""}`}>
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`inline-flex size-11 items-center justify-center rounded-xl ${
-                              isDark
-                                ? "bg-[#00C2A8]/15 text-[#00C2A8]"
-                                : isTeal
-                                ? "bg-[#00C2A8]/15 text-[#009B86]"
-                                : "bg-[#635BFF]/10 text-[#635BFF]"
-                            }`}
-                          >
-                            <Icon className="size-5" aria-hidden="true" />
-                          </span>
-                          <span
-                            className={`font-mono text-xs font-semibold uppercase tracking-[0.14em] ${
-                              isDark ? "text-[#00C2A8]" : isTeal ? "text-[#009B86]" : "text-[#635BFF]"
-                            }`}
-                          >
-                            Division {div.number} · {div.title}
-                          </span>
-                        </div>
-
-                        <h3
-                          className={`mt-5 font-display text-2xl font-extrabold tracking-tight sm:text-3xl text-balance ${
-                            isDark ? "text-white" : "text-[#111827]"
-                          }`}
-                        >
-                          {div.headline}
-                        </h3>
-
-                        <p
-                          className={`mt-4 text-base leading-relaxed ${
-                            isDark ? "text-slate-300" : "text-[#64748B]"
-                          }`}
-                        >
-                          {div.description}
-                        </p>
-
-                        <p
-                          className={`mt-4 text-xs leading-relaxed ${
-                            isDark ? "text-slate-400" : "text-[#64748B]"
-                          }`}
-                        >
-                          <strong className={isDark ? "text-slate-200" : "text-[#111827]"}>
-                            Ideal for:{" "}
-                          </strong>
-                          {div.targetCustomers}
-                        </p>
-
-                        <div className="mt-7 flex flex-wrap items-center gap-3">
-                          <Link
-                            href={div.href}
-                            className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all ${
-                              isDark
-                                ? "bg-[#00C2A8] text-[#101426] hover:bg-[#00b098]"
-                                : isTeal
-                                ? "bg-[#101426] text-white hover:bg-[#009B86]"
-                                : "bg-[#635BFF] text-white hover:bg-[#4F46E5]"
-                            }`}
-                          >
-                            <span>{div.ctaLabel}</span>
-                            <ArrowRight className="size-4" aria-hidden="true" />
-                          </Link>
-                          {div.secondaryLink && (
-                            <Link
-                              href={div.secondaryLink.href}
-                              className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
-                                isDark
-                                  ? "border-white/20 text-white hover:bg-white/10"
-                                  : "border-[#E5E7EB] text-[#111827] hover:bg-[#F8F9FC]"
-                              }`}
-                            >
-                              <span>{div.secondaryLink.label}</span>
-                            </Link>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className={`lg:col-span-6 ${idx === 1 ? "lg:order-1" : ""}`}>
-                        <div className="grid gap-3 sm:grid-cols-2">
-                          {div.features.map((feat) => (
-                            <div
-                              key={feat}
-                              className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium ${
-                                isDark
-                                  ? "border-white/10 bg-white/[0.04] text-slate-100"
-                                  : "border-[#E5E7EB] bg-[#F8F9FC]/70 text-[#111827]"
-                              }`}
-                            >
-                              <CheckCircle2
-                                className={`size-4 shrink-0 ${
-                                  isDark || isTeal ? "text-[#00C2A8]" : "text-[#635BFF]"
-                                }`}
-                                aria-hidden="true"
-                              />
-                              <span>{feat}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Interactive E-commerce Store Simulator + E-commerce Industries */}
-      <section id="live-demo" className="scroll-mt-20 bg-white py-20 sm:py-24 border-b border-[#E5E7EB]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#009B86]">
-              Interactive Storefront Demo
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl text-balance">
-              Experience how your customers will browse, add to cart, and order online.
-            </h2>
-            <p className="mt-3 text-base text-[#64748B]">
-              Filter categories, inspect products, test checkout, then switch to the{" "}
-              <strong className="text-[#111827]">Admin Orders</strong> tab to watch your simulated
-              order arrive immediately.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal className="mt-10" delay={0.08}>
-            <EcommerceDemo />
-          </ScrollReveal>
-
-          {/* 8 E-commerce Industries */}
-          <div className="mt-20">
-            <ScrollReveal className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-              <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
-                  Built For Online Sellers
-                </p>
-                <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
-                  Industries selling online with HYROPS-style storefronts
-                </h3>
-              </div>
-              <Link
-                href="/services/ecommerce-development"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF] hover:text-[#111827]"
-              >
-                <span>Explore E-commerce</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </ScrollReveal>
-
-            <StaggerGrid className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {ecommerceIndustries.map((item) => (
-                <StaggerItem key={item.id}>
-                  <Link
-                    href={item.href}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white transition-all hover:border-[#635BFF]/40 hover:shadow-lg"
-                  >
-                    <div className="aspect-[16/10] overflow-hidden bg-[#F8F9FC]">
-                      <img
-                        src={item.image}
-                        alt={item.imageAlt}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col p-4">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#009B86]">
-                        {item.highlight}
-                      </p>
-                      <h4 className="mt-1 font-display text-base font-bold text-[#111827] group-hover:text-[#635BFF] transition-colors">
-                        {item.title}
-                      </h4>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </Link>
-                </StaggerItem>
-              ))}
-            </StaggerGrid>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. 10 Industry Solutions Grid */}
-      <section className="bg-[#F8F9FC] py-20 sm:py-24 border-b border-[#E5E7EB]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
-                Tailored Industry Solutions
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+                Business Solutions
               </p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl text-balance">
-                Digital packages matched to your business type.
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl text-balance">
+                Everything your business needs to attract buyers and sell online.
               </h2>
             </div>
             <Link
-              href="/solutions"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF] hover:text-[#111827]"
+              href="/business-solutions"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#09091B] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#632BDB]"
             >
-              <span>View All Solutions</span>
+              <span>Explore Business Solutions</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </ScrollReveal>
 
-          <StaggerGrid className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {businessCategories.map((cat) => {
-              const Icon = categoryIcons[cat.iconName];
+          <StaggerGrid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredBusinessCapabilities.map((item) => {
+              const Icon = item.icon;
               return (
-                <StaggerItem key={cat.id}>
+                <StaggerItem key={item.title}>
                   <Link
-                    href={cat.href}
-                    className="group flex h-full flex-col rounded-2xl border border-[#E5E7EB] bg-white p-5 transition-all hover:border-[#635BFF]/40 hover:-translate-y-0.5 hover:shadow-md"
+                    href={item.href}
+                    className="group flex h-full flex-col rounded-3xl border border-[#E6E3F2] bg-[#FAF9FF]/70 p-6 transition-all hover:border-[#632BDB]/45 hover:bg-white hover:shadow-lg hover:shadow-[#09091B]/[0.05]"
                   >
-                    <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#F8F9FC] text-[#635BFF] group-hover:bg-[#635BFF] group-hover:text-white transition-colors">
+                    <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[#E8DFFF]/75 text-[#632BDB] transition-colors group-hover:bg-[#632BDB] group-hover:text-white">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
-                    <h3 className="mt-4 font-display text-base font-bold text-[#111827]">
-                      {cat.title}
+                    <h3 className="mt-5 font-display text-xl font-bold text-[#0F1021]">
+                      {item.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#64748B] flex-1">
-                      {cat.description}
+                    <p className="mt-2 text-sm leading-relaxed text-[#5C5F7A] flex-1">
+                      {item.summary}
                     </p>
-                    <p className="mt-3 pt-3 border-t border-[#E5E7EB] font-mono text-[10px] text-[#009B86]">
-                      {cat.recommendedServices.join(" · ")}
-                    </p>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#632BDB]">
+                      <span>Learn more</span>
+                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
                   </Link>
                 </StaggerItem>
               );
             })}
           </StaggerGrid>
+
+          <p className="mt-8 text-xs text-[#5C5F7A]">
+            Starter (₹6,999) and Business (₹7,999) websites include first-year domain registration (subject to availability) and hosting; annual renewal applies after year 1. Third-party payment gateway, SMS, and WhatsApp API fees are billed separately.{" "}
+            <Link href="/pricing" className="font-semibold text-[#632BDB] hover:underline">
+              View full pricing →
+            </Link>
+          </p>
         </div>
       </section>
 
-      {/* 6. Transparent Pricing Section */}
-      <section id="pricing" className="bg-white py-20 sm:py-24 border-b border-[#E5E7EB]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
-              Transparent Pricing
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl text-balance">
-              Clear starting prices in INR with no hidden surprises.
-            </h2>
-            <p className="mt-3 text-base text-[#64748B]">
-              Starter and Business websites include first-year domain registration (subject to
-              availability) and hosting; renewal applies annually after year one.
-            </p>
-          </ScrollReveal>
-
-          {/* Website & E-commerce Packages */}
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {websitePackages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`flex flex-col rounded-2xl border p-6 transition-all ${
-                  pkg.recommended
-                    ? "border-[#635BFF] bg-[#635BFF]/[0.025] shadow-xl shadow-[#635BFF]/10 ring-1 ring-[#635BFF]/20"
-                    : "border-[#E5E7EB] bg-white hover:border-[#635BFF]/40"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold text-[#111827]">{pkg.name}</h3>
-                  {pkg.recommended && (
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#635BFF]">
-                      Popular
-                    </span>
-                  )}
-                </div>
-
-                <div className="mt-4">
-                  {pkg.pricePrefix && (
-                    <span className="block font-mono text-[11px] text-[#64748B]">
-                      {pkg.pricePrefix}
-                    </span>
-                  )}
-                  <span className="font-mono text-3xl font-bold text-[#111827] tabular-nums">
-                    {pkg.price}
-                  </span>
-                  <p className="mt-1 text-xs text-[#64748B]">{pkg.priceLabel}</p>
-                </div>
-
-                <p className="mt-4 text-sm text-[#64748B] leading-relaxed">{pkg.summary}</p>
-
-                <ul className="mt-5 space-y-2 border-t border-[#E5E7EB] pt-5 text-xs text-[#111827]/90 flex-1">
-                  {pkg.includes.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2">
-                      <Check className="size-3.5 text-[#00C2A8] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 space-y-2.5">
-                  <Link
-                    href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
-                    className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-                      pkg.recommended
-                        ? "bg-[#635BFF] text-white hover:bg-[#4F46E5]"
-                        : "bg-[#101426] text-white hover:bg-[#635BFF]"
-                    }`}
-                  >
-                    <span>{pkg.ctaLabel}</span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
-                  <WhatsAppButton
-                    message={getPackageWhatsAppMessage(pkg)}
-                    label="Enquire on WhatsApp"
-                    variant="compact"
-                    className="w-full py-2.5"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Mobile App & Automation Packages */}
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {mobileAndAutomationPackages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className="flex flex-col rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC]/60 p-6"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#009B86]">
-                      {pkg.category === "mobile" ? "Mobile App" : "Business Automation"}
-                    </p>
-                    <h3 className="mt-1 font-display text-lg font-bold text-[#111827]">
-                      {pkg.name}
-                    </h3>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <span className="block font-mono text-[10px] text-[#64748B]">
-                      {pkg.pricePrefix}
-                    </span>
-                    <span className="font-mono text-2xl font-bold text-[#111827] tabular-nums">
-                      {pkg.price}
-                    </span>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm text-[#64748B] leading-relaxed">{pkg.summary}</p>
-                <ul className="mt-4 space-y-1.5 text-xs text-[#111827]/90 flex-1">
-                  {pkg.includes.slice(0, 4).map((inc) => (
-                    <li key={inc} className="flex items-start gap-2">
-                      <Check className="size-3.5 text-[#00C2A8] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E5E7EB]">
-                  <Link
-                    href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF] hover:text-[#111827]"
-                  >
-                    <span>{pkg.ctaLabel}</span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
-                  <WhatsAppButton
-                    message={getPackageWhatsAppMessage(pkg)}
-                    label="WhatsApp"
-                    variant="compact"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Comparison Table */}
-          <div className="mt-12 overflow-x-auto rounded-2xl border border-[#E5E7EB]">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-[#F8F9FC] border-b border-[#E5E7EB]">
-                <tr className="text-xs font-mono uppercase tracking-wider text-[#64748B]">
-                  <th className="py-3.5 px-5">Feature</th>
-                  <th className="py-3.5 px-4">Starter (₹6,999)</th>
-                  <th className="py-3.5 px-4 text-[#635BFF]">Business (₹7,999)</th>
-                  <th className="py-3.5 px-5">E-commerce (₹14,999+)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E5E7EB] bg-white">
-                {packageComparisonRows.map((row) => (
-                  <tr key={row.feature} className="hover:bg-[#F8F9FC]/60">
-                    <td className="py-3 px-5 font-medium text-[#111827]">{row.feature}</td>
-                    <td className="py-3 px-4 text-[#64748B]">{row.starter}</td>
-                    <td className="py-3 px-4 font-semibold text-[#111827]">{row.business}</td>
-                    <td className="py-3 px-5 text-[#111827]">{row.ecommerce}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Third-Party Fee Disclosures */}
-          <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC] p-5">
-            <div>
-              <h4 className="font-display text-sm font-bold text-[#111827]">
-                Excluded Third-Party &amp; Renewal Costs
-              </h4>
-              <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
-                {thirdPartyExclusions.join(" · ")}.
+      {/* 4. Event Website Showcase */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F8F3FF] via-[#FAF9FF] to-[#FCF3FA] py-20 sm:py-24 border-b border-[#E6E3F2]">
+        <div
+          className="pointer-events-none absolute top-10 right-[-8%] h-80 w-80 rounded-full opacity-40 blur-3xl"
+          style={{ background: "radial-gradient(circle, #F4D9F3 0%, transparent 70%)" }}
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+                <CalendarHeart className="size-3.5" aria-hidden="true" />
+                <span>Event Websites · Starting at ₹999</span>
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl text-balance">
+                Every special moment deserves a beautiful digital invitation.
+              </h2>
+              <p className="mt-3 text-base text-[#5C5F7A]">
+                Tap any template below to preview it inside a live mobile mockup, test your own
+                names and photo, and compare our Basic (₹999), Premium (₹1,999), and Luxury
+                (₹2,999) packages.
               </p>
             </div>
             <Link
-              href="/pricing"
-              className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold text-[#635BFF] hover:text-[#111827] whitespace-nowrap"
+              href="/event-websites"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#632BDB] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#632BDB]/25 transition-colors hover:bg-[#5220C2]"
             >
-              <span>Full Pricing Terms</span>
-              <ArrowRight className="size-3.5" aria-hidden="true" />
+              <span>View All Templates</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
+          </ScrollReveal>
+
+          <EventTemplatesStudio compact limit={6} />
+        </div>
+      </section>
+
+      {/* 5. Technology Capabilities (Dark Engineering Band) */}
+      <section className="relative overflow-hidden bg-[#09091B] py-20 sm:py-24 text-white">
+        <div className="tech-grid-pattern pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full opacity-30 blur-3xl"
+          style={{ background: "radial-gradient(circle, #632BDB 0%, transparent 70%)" }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-24 right-10 h-96 w-96 rounded-full opacity-25 blur-3xl"
+          style={{ background: "radial-gradient(circle, #438BFF 0%, transparent 70%)" }}
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#438BFF]">
+                Technology Solutions
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl text-balance">
+                Engineering reliable apps, automation, and cloud infrastructure.
+              </h2>
+              <p className="mt-3 text-base text-slate-300">
+                Custom-scoped software, AI integration, Microsoft Azure, AWS, Kubernetes,
+                Terraform, and CI/CD delivery built for growing teams.
+              </p>
+            </div>
+            <Link
+              href="/technology-solutions"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#09091B]"
+            >
+              <span>Explore Technology</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </ScrollReveal>
+
+          <StaggerGrid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {techCapabilities.map((cap) => {
+              const Icon = cap.icon;
+              return (
+                <StaggerItem
+                  key={cap.title}
+                  className="rounded-3xl border border-white/12 bg-white/[0.04] p-6 backdrop-blur-sm transition-colors hover:border-[#438BFF]/45 hover:bg-white/[0.07]"
+                >
+                  <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[#632BDB]/25 text-[#E8DFFF] border border-[#632BDB]/35">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 font-display text-lg font-bold text-white">
+                    {cap.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                    {cap.description}
+                  </p>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGrid>
+
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 font-mono text-xs text-slate-400">
+            <span className="inline-flex items-center gap-1.5 text-slate-300">
+              <Cpu className="size-3.5 text-[#438BFF]" aria-hidden="true" />
+              Core Stack:
+            </span>
+            <span>Next.js &amp; TypeScript</span>
+            <span>React Native / Mobile</span>
+            <span>Microsoft Azure &amp; AWS</span>
+            <span>Kubernetes &amp; Docker</span>
+            <span>Terraform &amp; CI/CD</span>
           </div>
         </div>
       </section>
 
-      {/* 7. Demo Portfolio Showcase */}
-      <section className="bg-[#F8F9FC] py-20 sm:py-24 border-b border-[#E5E7EB]">
+      {/* 6. Portfolio Preview with Category Filters */}
+      <section className="bg-[#FAF9FF] py-20 sm:py-24 border-b border-[#E6E3F2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+          <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
-                Concept Showcase · Demo Projects
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+                Interactive Portfolio · Demo Projects
               </p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl text-balance">
-                Explore sample storefronts, mobile apps, and automation flows.
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl text-balance">
+                Sample storefronts, event invitations, apps, and consoles.
               </h2>
-              <p className="mt-2 text-sm text-[#64748B]">
-                Every item below is clearly labelled as a <strong>DEMO PROJECT</strong> showing our
-                interface design and functionality standards.
+              <p className="mt-2 text-sm text-[#5C5F7A]">
+                Every showcase item is explicitly labelled as a <strong>DEMO PROJECT</strong>{" "}
+                demonstrating our design craft and interactive architecture.
               </p>
             </div>
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF] hover:text-[#111827]"
+              className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[#632BDB] hover:text-[#09091B]"
             >
-              <span>View All 7 Demos</span>
+              <span>View Full Portfolio</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </ScrollReveal>
 
-          <PortfolioGrid limit={6} showFilters={false} />
+          <PortfolioGrid limit={6} showFilters />
         </div>
       </section>
 
-      {/* 8. Animated 5-Step Workflow */}
-      <section className="bg-[#101426] py-20 sm:py-24 text-white">
+      {/* 7. How We Work (4-Step Animated Timeline) */}
+      <section className="bg-white py-20 sm:py-24 border-b border-[#E6E3F2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="max-w-2xl mb-14">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#00C2A8]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
               How We Work
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl text-balance">
-              From your first enquiry to a live digital storefront.
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl text-balance">
+              Four clear steps from idea to launch.
             </h2>
           </ScrollReveal>
-          <AnimatedTimeline steps={workflowSteps} dark />
+          <AnimatedTimeline steps={workflowSteps} />
         </div>
       </section>
 
-      {/* 9. Why Choose HYROPS */}
-      <section className="bg-white py-20 sm:py-24 border-b border-[#E5E7EB]">
+      {/* 8. Why HYROPS */}
+      <section className="bg-[#FAF9FF] py-20 sm:py-24 border-b border-[#E6E3F2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
-              Why Choose HYROPS
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+              Why HYROPS
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl text-balance">
-              Built for clarity, mobile speed, and honest execution.
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl text-balance">
+              Built on clear scope, modern craft, and direct communication.
             </h2>
           </ScrollReveal>
 
-          <StaggerGrid className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {whyChooseHyropsItems.map((item) => (
+          <StaggerGrid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {whyHyropsPoints.map((item) => (
               <StaggerItem
                 key={item.title}
-                className="rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC]/60 p-5"
+                className="rounded-3xl border border-[#E6E3F2] bg-white p-6"
               >
-                <CheckCircle2 className="size-5 text-[#00C2A8]" aria-hidden="true" />
-                <h3 className="mt-3 font-display text-base font-bold text-[#111827]">
+                <CheckCircle2 className="size-5 text-[#632BDB]" aria-hidden="true" />
+                <h3 className="mt-3.5 font-display text-lg font-bold text-[#0F1021]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">
+                <p className="mt-2 text-sm leading-relaxed text-[#5C5F7A]">
                   {item.description}
                 </p>
               </StaggerItem>
             ))}
           </StaggerGrid>
-        </div>
-      </section>
 
-      {/* 10. Kerala Service Areas & Local SEO Hub */}
-      <section className="bg-[#F8F9FC] py-16 border-b border-[#E5E7EB]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="max-w-xl">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#009B86]">
-                <MapPin className="size-3.5" aria-hidden="true" />
-                Serving Kerala &amp; India
+          {/* Local Service Areas link strip for preserved SEO */}
+          <div className="mt-12 pt-8 border-t border-[#E6E3F2]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-[#5C5F7A]">
+                <MapPin className="size-3.5 text-[#632BDB]" aria-hidden="true" />
+                <span>Serving Kerala, India &amp; Remote Clients</span>
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold text-[#111827]">
-                Regional digital solutions across Kerala
-              </h2>
-              <p className="mt-2 text-sm text-[#64748B]">
-                Based near Technopark, Thiruvananthapuram—working directly with businesses in
-                Trivandrum, Kollam, Kochi, and all 14 districts of Kerala.
-              </p>
-            </div>
-            <Link
-              href="/locations"
-              className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF] hover:text-[#111827]"
-            >
-              <span>All Kerala Service Areas</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            {localLandingPages.map((loc) => (
               <Link
-                key={loc.slug}
-                href={`/locations/${loc.slug}`}
-                className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-semibold text-[#111827] shadow-xs transition-colors hover:border-[#635BFF]/40 hover:text-[#635BFF]"
+                href="/locations"
+                className="text-xs font-semibold text-[#632BDB] hover:text-[#09091B]"
               >
-                {loc.title}
+                All Service Areas →
               </Link>
-            ))}
-          </div>
-
-          <div className="mt-6 pt-5 border-t border-[#E5E7EB] flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#635BFF]">
-            <Link href="/services/crm-development" className="hover:text-[#111827]">CRM Development →</Link>
-            <Link href="/services/business-automation" className="hover:text-[#111827]">Business Automation →</Link>
-            <Link href="/services/digital-marketing" className="hover:text-[#111827]">Digital Marketing →</Link>
-            <Link href="/services/seo-services" className="hover:text-[#111827]">SEO Services →</Link>
-            <Link href="/services/devops-services" className="hover:text-[#111827]">DevOps Services →</Link>
-            <Link href="/services/telegram-bot-development" className="hover:text-[#111827] inline-flex items-center gap-1"><Bot className="size-3.5" aria-hidden="true" /> Telegram Bots →</Link>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {localLandingPages.map((loc) => (
+                <Link
+                  key={loc.slug}
+                  href={`/locations/${loc.slug}`}
+                  className="rounded-xl border border-[#E6E3F2] bg-white px-3.5 py-2 text-xs font-medium text-[#0F1021] transition-colors hover:border-[#632BDB]/40 hover:text-[#632BDB]"
+                >
+                  {loc.title}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 11. FAQ Section */}
+      {/* FAQ Section */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="text-center mb-10">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
               Frequently Asked Questions
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
-              Clear answers before you start
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl">
+              Clear answers before you begin
             </h2>
           </ScrollReveal>
           <FaqAccordion items={homeFaqItems} />
+          <p className="mt-6 flex items-center justify-center gap-1.5 text-xs text-[#5C5F7A]">
+            <ShieldCheck className="size-3.5 text-[#632BDB]" aria-hidden="true" />
+            <span>Need help picking a division? Message us on WhatsApp anytime during business hours.</span>
+          </p>
         </div>
       </section>
 
-      {/* 12. Final CTA */}
+      {/* 9. Final CTA */}
       <CTA
-        title="Ready to launch your website, online store, or automation?"
-        description="Tell us about your business and receive a transparent scope, timeline, and INR quotation from our team in Kerala."
+        title="Have an Idea? Let's Bring It to Life."
+        description="Whether you're launching a business website, planning a special celebration, or architecting custom software and cloud infrastructure, HYROPS is ready to help."
         primaryLabel="Start Your Project"
         primaryHref="/contact"
-        secondaryLabel="Compare Pricing"
+        secondaryLabel="Explore Pricing"
         secondaryHref="/pricing"
       />
     </>

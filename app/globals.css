@@ -1,28 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --hyrops-bg: #F8F9FC;
+  --hyrops-navy: #09091B;
+  --hyrops-navy-surface: #12122E;
+  --hyrops-purple: #632BDB;
+  --hyrops-purple-hover: #5220C2;
+  --hyrops-royal: #402080;
+  --hyrops-lavender: #E8DFFF;
+  --hyrops-soft-white: #FAF9FF;
   --hyrops-white: #FFFFFF;
-  --hyrops-text: #111827;
-  --hyrops-muted: #64748B;
-  --hyrops-primary: #635BFF;
-  --hyrops-primary-hover: #4F46E5;
-  --hyrops-secondary: #00C2A8;
+  --hyrops-blue: #438BFF;
+  --hyrops-pink: #F4D9F3;
+  --hyrops-teal: #00C2A8;
+  --hyrops-text: #0F1021;
+  --hyrops-muted: #5C5F7A;
+  --hyrops-border: #E6E3F2;
+
+  --hyrops-bg: var(--hyrops-soft-white);
+  --hyrops-primary: var(--hyrops-purple);
+  --hyrops-primary-hover: var(--hyrops-purple-hover);
+  --hyrops-secondary: var(--hyrops-teal);
   --hyrops-secondary-dark: #009B86;
-  --hyrops-dark: #101426;
-  --hyrops-dark-surface: #171C36;
-  --hyrops-border: #E5E7EB;
+  --hyrops-dark: var(--hyrops-navy);
+  --hyrops-dark-surface: var(--hyrops-navy-surface);
 }
 
 @theme inline {
-  --color-background: var(--hyrops-bg);
+  --color-background: var(--hyrops-soft-white);
   --color-foreground: var(--hyrops-text);
   --color-muted: var(--hyrops-muted);
-  --color-brand: var(--hyrops-primary);
-  --color-brand-hover: var(--hyrops-primary-hover);
-  --color-teal: var(--hyrops-secondary);
-  --color-dark: var(--hyrops-dark);
-  --color-dark-surface: var(--hyrops-dark-surface);
+  --color-brand: var(--hyrops-purple);
+  --color-brand-hover: var(--hyrops-purple-hover);
+  --color-navy: var(--hyrops-navy);
+  --color-navy-surface: var(--hyrops-navy-surface);
+  --color-royal: var(--hyrops-royal);
+  --color-lavender: var(--hyrops-lavender);
+  --color-electric-blue: var(--hyrops-blue);
+  --color-soft-pink: var(--hyrops-pink);
+  --color-teal: var(--hyrops-teal);
+  --color-dark: var(--hyrops-navy);
+  --color-dark-surface: var(--hyrops-navy-surface);
   --color-border: var(--hyrops-border);
   --font-display: var(--font-manrope), "Manrope", var(--font-plus-jakarta-sans), system-ui, sans-serif;
   --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -34,7 +51,7 @@ html {
 }
 
 body {
-  background: var(--hyrops-bg);
+  background: var(--hyrops-soft-white);
   color: var(--hyrops-text);
   font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   text-rendering: optimizeLegibility;
@@ -48,47 +65,74 @@ h1, h2, h3, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
+.glass-light {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.glass-dark {
+  background: rgba(18, 18, 46, 0.64);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(232, 223, 255, 0.16);
+}
+
+.hero-split-canvas {
+  background:
+    radial-gradient(62% 72% at 14% 18%, rgba(255, 255, 255, 0.96) 0%, rgba(232, 223, 255, 0.85) 50%, rgba(244, 217, 243, 0.4) 100%),
+    radial-gradient(68% 82% at 88% 28%, rgba(99, 43, 219, 0.95) 0%, rgba(64, 32, 128, 0.98) 42%, rgba(9, 9, 27, 1) 100%),
+    linear-gradient(120deg, #FAF9FF 0%, #E8DFFF 38%, #402080 68%, #09091B 100%);
+}
+
+@media (min-width: 1024px) {
+  .hero-split-canvas {
+    background:
+      radial-gradient(50% 70% at 86% 24%, rgba(67, 139, 255, 0.34) 0%, transparent 62%),
+      radial-gradient(46% 62% at 72% 84%, rgba(244, 217, 243, 0.22) 0%, transparent 68%),
+      radial-gradient(42% 65% at 18% 22%, rgba(255, 255, 255, 0.98) 0%, rgba(232, 223, 255, 0.65) 58%, transparent 100%),
+      linear-gradient(112deg, #FAF9FF 0%, #EFEAFF 36%, #CFC0FA 49%, #5B2FD6 63%, #251559 80%, #09091B 100%);
+  }
+}
+
+.tech-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(232, 223, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 223, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
 @keyframes meshDrift {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(3%, -2%, 0) scale(1.06);
-  }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -2%, 0) scale(1.06); }
 }
 
 @keyframes meshDriftAlt {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-3%, 2%, 0) scale(1.04);
-  }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-3%, 2%, 0) scale(1.05); }
 }
 
-.hero-mesh-a {
-  animation: meshDrift 16s ease-in-out infinite;
-  will-change: transform;
+@keyframes floatGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
 }
 
-.hero-mesh-b {
-  animation: meshDriftAlt 20s ease-in-out infinite;
-  will-change: transform;
+@keyframes particleDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
+  50% { transform: translate3d(6px, -16px, 0); opacity: 0.72; }
 }
+
+.hero-mesh-a { animation: meshDrift 16s ease-in-out infinite; will-change: transform; }
+.hero-mesh-b { animation: meshDriftAlt 20s ease-in-out infinite; will-change: transform; }
+.hero-float { animation: floatGentle 6.5s ease-in-out infinite; will-change: transform; }
+.hero-float-delayed { animation: floatGentle 7.8s ease-in-out 1.4s infinite; will-change: transform; }
+.hero-particle { animation: particleDrift 9s ease-in-out infinite; will-change: transform, opacity; }
 
 @keyframes whatsappPulseRing {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  70% {
-    transform: scale(1.28);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.28);
-    opacity: 0;
-  }
+  0% { transform: scale(1); opacity: 0.55; }
+  70% { transform: scale(1.28); opacity: 0; }
+  100% { transform: scale(1.28); opacity: 0; }
 }
 
 .whatsapp-pulse-ring {
@@ -97,19 +141,14 @@ h1, h2, h3, .font-display {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
+  html { scroll-behavior: auto; }
   .hero-mesh-a,
   .hero-mesh-b,
-  .whatsapp-pulse-ring {
-    animation: none;
-  }
-
-  *,
-  *::before,
-  *::after {
+  .hero-float,
+  .hero-float-delayed,
+  .hero-particle,
+  .whatsapp-pulse-ring { animation: none; }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

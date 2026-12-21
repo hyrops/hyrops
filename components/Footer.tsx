@@ -13,34 +13,34 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#101426] text-slate-300 border-t border-white/10">
+    <footer className="bg-[#09091B] text-slate-300 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-block">
               <img
-                src="/logo-white.png"
+                src="/logo-white.svg"
                 alt="HYROPS"
-                width={132}
+                width={140}
                 height={32}
                 decoding="async"
                 className="h-8 w-auto object-contain"
               />
             </Link>
-            <p className="font-display text-sm font-semibold text-white">
+            <p className="font-display text-sm font-semibold text-white leading-snug max-w-xs">
               {contactConfig.tagline}
             </p>
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
-              Websites, e-commerce online stores, mobile shopping applications, and WhatsApp or
-              Telegram business automation built in Kerala for India and international clients.
+              One unified digital solutions partner for growing businesses, unforgettable personal
+              celebrations, and modern software and cloud engineering.
             </p>
-            <div className="space-y-2 pt-2 text-xs text-slate-300">
+            <div className="space-y-2.5 pt-2 text-xs text-slate-300">
               <a
                 href={`mailto:${contactConfig.emails.info}`}
-                className="flex items-center gap-2 hover:text-[#00C2A8] transition-colors"
+                className="flex items-center gap-2 hover:text-[#E8DFFF] transition-colors"
               >
-                <Mail className="size-3.5 text-[#00C2A8]" aria-hidden="true" />
+                <Mail className="size-3.5 text-[#438BFF]" aria-hidden="true" />
                 <span>{contactConfig.emails.info}</span>
               </a>
               <WhatsAppButton
@@ -53,15 +53,15 @@ export default function Footer() {
               {contactConfig.phoneNumbers.primary && (
                 <a
                   href={`tel:${contactConfig.phoneNumbers.primary.replace(/\s+/g, "")}`}
-                  className="flex items-center gap-2 hover:text-[#00C2A8] transition-colors tabular-nums"
+                  className="flex items-center gap-2 hover:text-[#E8DFFF] transition-colors tabular-nums"
                 >
-                  <Phone className="size-3.5 text-[#00C2A8]" aria-hidden="true" />
+                  <Phone className="size-3.5 text-[#438BFF]" aria-hidden="true" />
                   <span>{contactConfig.phoneNumbers.primary}</span>
                 </a>
               )}
               {office && (
                 <p className="flex items-start gap-2 text-slate-400">
-                  <MapPin className="size-3.5 text-[#00C2A8] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="size-3.5 text-[#438BFF] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
                     {office.address}, {office.city}, {office.region} {office.postalCode}, {office.country}
                   </span>
@@ -70,45 +70,45 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Development */}
+          {/* Primary Divisions */}
           <div className="lg:col-span-2">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
-              Development
+              Divisions
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-              <li><Link href="/services/website-development" className="hover:text-white transition-colors">Website Development</Link></li>
+              <li><Link href="/business-solutions" className="hover:text-white transition-colors">Business Solutions</Link></li>
+              <li><Link href="/event-websites" className="hover:text-white transition-colors">Event Websites</Link></li>
+              <li><Link href="/technology-solutions" className="hover:text-white transition-colors">Technology Solutions</Link></li>
+              <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing &amp; Packages</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors">All Services</Link></li>
+            </ul>
+          </div>
+
+          {/* Business & Events */}
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
+              Web &amp; Events
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              <li><Link href="/services/website-development" className="hover:text-white transition-colors">Business Websites</Link></li>
               <li><Link href="/services/ecommerce-development" className="hover:text-white transition-colors">E-commerce Stores</Link></li>
+              <li><Link href="/event-websites#templates" className="hover:text-white transition-colors">Wedding Websites</Link></li>
+              <li><Link href="/services/whatsapp-automation" className="hover:text-white transition-colors">WhatsApp Automation</Link></li>
+              <li><Link href="/services/digital-marketing" className="hover:text-white transition-colors">SEO &amp; Marketing</Link></li>
+            </ul>
+          </div>
+
+          {/* Technology */}
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
+              Technology
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               <li><Link href="/services/mobile-app-development" className="hover:text-white transition-colors">Mobile Apps</Link></li>
               <li><Link href="/services/custom-software-development" className="hover:text-white transition-colors">Custom Software</Link></li>
-              <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing Packages</Link></li>
-            </ul>
-          </div>
-
-          {/* Automation & CRM */}
-          <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
-              CRM &amp; Automation
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-              <li><Link href="/services/crm-development" className="hover:text-white transition-colors">CRM Development</Link></li>
-              <li><Link href="/services/business-automation" className="hover:text-white transition-colors">Business Automation</Link></li>
-              <li><Link href="/services/whatsapp-automation" className="hover:text-white transition-colors">WhatsApp Automation</Link></li>
-              <li><Link href="/services/telegram-bot-development" className="hover:text-white transition-colors">Telegram Bots</Link></li>
-              <li><Link href="/services/erp-development" className="hover:text-white transition-colors">ERP Software</Link></li>
-            </ul>
-          </div>
-
-          {/* Marketing & Cloud */}
-          <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
-              Growth &amp; Cloud
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-              <li><Link href="/services/digital-marketing" className="hover:text-white transition-colors">Digital Marketing</Link></li>
-              <li><Link href="/services/seo-services" className="hover:text-white transition-colors">SEO Services</Link></li>
-              <li><Link href="/services/local-seo" className="hover:text-white transition-colors">Local SEO</Link></li>
-              <li><Link href="/services/cloud-solutions" className="hover:text-white transition-colors">Cloud Solutions</Link></li>
-              <li><Link href="/services/devops-services" className="hover:text-white transition-colors">DevOps Services</Link></li>
+              <li><Link href="/services/crm-development" className="hover:text-white transition-colors">CRM Systems</Link></li>
+              <li><Link href="/services/cloud-solutions" className="hover:text-white transition-colors">Cloud Architecture</Link></li>
+              <li><Link href="/services/devops-services" className="hover:text-white transition-colors">DevOps &amp; CI/CD</Link></li>
             </ul>
           </div>
 
@@ -119,12 +119,12 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               <li><Link href="/about" className="hover:text-white transition-colors">About HYROPS</Link></li>
-              <li><Link href="/locations" className="hover:text-white transition-colors">Kerala Service Areas</Link></li>
-              <li><Link href="/portfolio" className="hover:text-white transition-colors">Demo Portfolio</Link></li>
+              <li><Link href="/portfolio" className="hover:text-white transition-colors">Portfolio</Link></li>
+              <li><Link href="/locations" className="hover:text-white transition-colors">Locations</Link></li>
               <li><Link href="/industries" className="hover:text-white transition-colors">Industries</Link></li>
-              <li><Link href="/blog" className="hover:text-white transition-colors">Guides &amp; Blog</Link></li>
+              <li><Link href="/blog" className="hover:text-white transition-colors">Blog &amp; Guides</Link></li>
               <li><Link href="/careers" className="hover:text-white transition-colors">Careers</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>
         </div>

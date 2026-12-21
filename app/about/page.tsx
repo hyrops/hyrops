@@ -1,146 +1,97 @@
 import React from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
-import { CheckCircle2, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import CTA from "@/components/CTA";
 import { contactConfig } from "@/config/contactConfig";
 
 export const metadata: Metadata = {
-  title: "About HYROPS | Web, App, Marketing, CRM & Cloud Partner Kerala",
+  title: "About HYROPS | Digital Solutions for Businesses, Events & Technology",
   description:
-    "Learn about HYROPS in Thiruvananthapuram, Kerala. We deliver websites, e-commerce stores, mobile apps, digital marketing & SEO, CRM & automation, and cloud engineering with honest pricing.",
+    "Learn about HYROPS in Thiruvananthapuram, Kerala—one unified digital partner delivering Business Solutions (₹6,999+), Event Websites (₹999+), and Technology Solutions.",
   alternates: { canonical: `${contactConfig.websiteUrl}/about` },
-  openGraph: {
-    type: "website",
-    url: `${contactConfig.websiteUrl}/about`,
-    title: "About HYROPS | Web, App, Marketing, CRM & Cloud Partner Kerala",
-    description:
-      "Based in Thiruvananthapuram, Kerala—websites, e-commerce, mobile apps, digital marketing & SEO, CRM/automation, and cloud engineering with honest pricing.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About HYROPS | Digital Growth Partner in Kerala",
-    description:
-      "Websites, e-commerce, mobile apps, digital marketing & SEO, CRM, automation, and cloud engineering from Kerala.",
-  },
 };
 
-const principles = [
-  {
-    title: "Transparency First",
-    description:
-      "Clear starting prices, honest first-year domain/hosting terms, and explicit notes about excluded third-party fees before work begins.",
-  },
-  {
-    title: "Built for Real Shoppers",
-    description:
-      "Mobile-first layouts designed for fast browsing, clean product photography, and straightforward WhatsApp or checkout flows.",
-  },
-  {
-    title: "No Fake Claims",
-    description:
-      "We label concept showcases clearly as demo projects and never fabricate client counts, testimonials, or ranking guarantees.",
-  },
-  {
-    title: "Room to Grow",
-    description:
-      "Start with a ₹6,999 website or ₹4,999 automation setup, then expand into e-commerce, mobile apps, marketing, or cloud engineering as your business scales.",
-  },
+const values = [
+  { title: "One Unified Brand", description: "Serving small businesses, personal celebrations, and engineering teams under clear divisions." },
+  { title: "Honest Pricing & Scope", description: "Upfront INR starting prices with explicit renewal, hosting duration, and third-party cost clarity." },
+  { title: "Mobile-First Craft", description: "Every storefront, business page, and wedding invitation is designed for everyday smartphone readers." },
+  { title: "Direct Communication", description: "Work directly with our Thiruvananthapuram team via WhatsApp, email, or scheduled calls." },
 ];
 
 export default function AboutPage() {
-  const office = contactConfig.offices[0];
-
   return (
-    <div className="bg-[#F8F9FC]">
-      <section className="border-b border-[#E5E7EB] bg-white pt-12 pb-16 sm:pt-16 sm:pb-20">
+    <div className="bg-[#FAF9FF]">
+      <section className="border-b border-[#E6E3F2] bg-white pt-10 pb-16 sm:pt-14 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "About" }]} />
-          <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
-              About HYROPS
-            </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-[#111827] sm:text-5xl text-balance">
-              Helping traditional and growing businesses move online with confidence.
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-[#64748B]">
-              Based in Thiruvananthapuram, Kerala, HYROPS builds modern business websites, online
-              selling platforms, mobile shopping apps, and WhatsApp or Telegram automation for
-              businesses across Kerala, India, and international markets.
-            </p>
-          </div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+            About HYROPS
+          </p>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-[#0F1021] sm:text-5xl text-balance">
+            Building Digital Experiences. Empowering Businesses. Celebrating Moments.
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#5C5F7A] sm:text-lg">
+            Based near Technopark in Thiruvananthapuram, Kerala, HYROPS operates across three
+            focused divisions—Business Solutions, Event Websites, and Technology Solutions—so
+            individuals, growing local brands, and startups can move forward with one trustworthy
+            digital partner.
+          </p>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6 space-y-5">
-              <h2 className="font-display text-2xl font-extrabold text-[#111827] sm:text-3xl">
-                Our Focus
-              </h2>
-              <p className="text-base leading-relaxed text-[#64748B]">
-                Many great shops, food manufacturers, clothing brands, and service businesses rely
-                solely on social media messages and phone calls. We bridge that gap with clean,
-                fast digital products that organize your products, accept enquiries or online
-                payments, and automate repetitive customer updates.
-              </p>
-              <p className="text-base leading-relaxed text-[#64748B]">
-                HYROPS works across five practical divisions: Website &amp; E-commerce Development,
-                Mobile App Development, Digital Marketing &amp; SEO, CRM / Custom Software &amp;
-                Business Automation, and Cloud &amp; DevOps. We never fabricate certifications,
-                partner badges, uptime promises, or client case studies—every quote clearly states
-                what is included and what third-party fees apply.
-              </p>
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-6 md:grid-cols-3 mb-14">
+            <Link href="/business-solutions" className="rounded-3xl border border-[#E6E3F2] bg-white p-6 hover:border-[#632BDB]/45 transition-colors">
+              <p className="font-mono text-xs font-semibold text-[#632BDB]">Division 01</p>
+              <h2 className="mt-2 font-display text-xl font-bold text-[#0F1021]">Business Solutions</h2>
+              <p className="mt-2 text-sm text-[#5C5F7A]">Websites (₹6,999+), e-commerce stores (₹14,999+), CRM, SEO, and WhatsApp automation.</p>
+            </Link>
+            <Link href="/event-websites" className="rounded-3xl border border-[#E1D4F9] bg-gradient-to-br from-[#F7F2FF] to-white p-6 hover:border-[#632BDB]/45 transition-colors">
+              <p className="font-mono text-xs font-semibold text-[#632BDB]">Division 02</p>
+              <h2 className="mt-2 font-display text-xl font-bold text-[#0F1021]">Event Websites</h2>
+              <p className="mt-2 text-sm text-[#5C5F7A]">Wedding, engagement, baby shower, birthday, and ceremony sites starting at ₹999.</p>
+            </Link>
+            <Link href="/technology-solutions" className="rounded-3xl border border-white/10 bg-[#09091B] p-6 text-white hover:border-[#438BFF]/50 transition-colors">
+              <p className="font-mono text-xs font-semibold text-[#438BFF]">Division 03</p>
+              <h2 className="mt-2 font-display text-xl font-bold text-white">Technology Solutions</h2>
+              <p className="mt-2 text-sm text-slate-300">Mobile apps, AI integrations, custom software, Azure, AWS, Kubernetes, and DevOps.</p>
+            </Link>
+          </div>
 
-              {office && (
-                <div className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white p-5">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="size-5 text-[#635BFF] shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <h3 className="font-display text-sm font-bold text-[#111827]">
-                        {office.officeName} · {office.city}, {office.region}
-                      </h3>
-                      <p className="mt-1 text-sm text-[#64748B]">
-                        {office.address}, {office.city}, {office.region} {office.postalCode},{" "}
-                        {office.country}
-                      </p>
-                      <p className="mt-2 text-xs text-[#64748B]">
-                        Serving {contactConfig.primaryMarket} &amp; {contactConfig.secondaryMarket}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+          <h2 className="font-display text-3xl font-extrabold text-[#0F1021] mb-8">How We Work With Clients</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v) => (
+              <div key={v.title} className="rounded-3xl border border-[#E6E3F2] bg-white p-6">
+                <CheckCircle2 className="size-5 text-[#632BDB]" aria-hidden="true" />
+                <h3 className="mt-3 font-display text-lg font-bold text-[#0F1021]">{v.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#5C5F7A]">{v.description}</p>
+              </div>
+            ))}
+          </div>
 
-            <div className="lg:col-span-6 grid gap-4 sm:grid-cols-2">
-              {principles.map((p) => (
-                <div
-                  key={p.title}
-                  className="rounded-2xl border border-[#E5E7EB] bg-white p-6"
-                >
-                  <CheckCircle2 className="size-5 text-[#00C2A8]" aria-hidden="true" />
-                  <h3 className="mt-3 font-display text-lg font-bold text-[#111827]">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
-                    {p.description}
-                  </p>
-                </div>
-              ))}
+          <div className="mt-12 rounded-3xl border border-[#E6E3F2] bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <MapPin className="size-5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <h3 className="font-display text-base font-bold text-[#0F1021]">Thiruvananthapuram Office</h3>
+                <p className="text-sm text-[#5C5F7A]">
+                  Janvi Building, Technopark Road, Kazhakkoottam, Thiruvananthapuram, Kerala 695582, India
+                </p>
+              </div>
             </div>
+            <Link href="/contact" className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[#632BDB]">
+              <span>Contact Us</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
-
       <CTA
-        title="Ready to work with HYROPS?"
-        description="Start with a simple conversation about your business goals and preferred budget."
-        primaryLabel="Contact Our Team"
-        primaryHref="/contact"
-        secondaryLabel="Explore Services"
-        secondaryHref="/services"
+        title="Ready to start a conversation?"
+        description="Tell us about your business, upcoming celebration, or software roadmap."
       />
     </div>
   );

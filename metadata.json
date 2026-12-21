@@ -1,8 +1,5 @@
 {
-  "name": "Hyrops IT Services",
-  "description": "Cloud Consulting, Azure DevOps, Kubernetes, Platform Engineering, AI Solutions, Website Development, Application Development, and Digital Engineering.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "name": "HYROPS",
+  "description": "Digital solutions for businesses, individuals, and enterprises in Kerala, India. Business websites from ₹6,999, custom event invitation websites from ₹999, e-commerce, mobile apps, AI, cloud, and DevOps.",
+  "requestFramePermissions": []
 }

@@ -32,7 +32,7 @@ export const WHATSAPP_NUMBER = "919656329642";
 export const WHATSAPP_DISPLAY_NUMBER = "+91 9656329642";
 
 export const WHATSAPP_MESSAGES = {
-  general: "Hi HYROPS, I am interested in your services.",
+  general: "Hi HYROPS, I am interested in your digital solutions.",
   website:
     "Hi HYROPS, I am interested in developing a professional business website. Please share your packages and pricing.",
   ecommerce:
@@ -42,6 +42,10 @@ export const WHATSAPP_MESSAGES = {
   whatsappAutomation: "Hi HYROPS, I need WhatsApp automation for my business.",
   telegramBot:
     "Hi HYROPS, I am interested in developing a Telegram bot for my business.",
+  event:
+    "Hi HYROPS, I would like to create a custom event invitation website (Wedding, Engagement, Baby Shower, Birthday, or Celebration). Please share package details.",
+  technology:
+    "Hi HYROPS, I would like to discuss a Technology Solution (AI, Custom Software, Mobile App, Cloud, or DevOps). Please share next steps.",
   pricing:
     "Hi HYROPS, I would like to know more about your pricing and packages.",
 } as const;
@@ -67,7 +71,7 @@ export const contactConfig = {
   brandName: "HYROPS",
   companyName: "HYROPS",
   legalDisplayName: "HYROPS",
-  tagline: "Your Business. Your Website. Your Digital Growth.",
+  tagline: "Building Digital Experiences. Empowering Businesses. Celebrating Moments.",
   websiteUrl: configuredSiteUrl,
   primaryMarket: "Kerala, India",
   secondaryMarket: "All India & International Clients",
@@ -107,7 +111,13 @@ export const contactConfig = {
   servicesList: [
     "Business Website",
     "E-commerce Website",
+    "Wedding Invitation Website",
+    "Engagement Website",
+    "Baby Shower Website",
+    "Birthday / Anniversary Website",
+    "Custom Event Website",
     "Mobile Application",
+    "AI Application Development",
     "Custom Shopping Platform",
     "WhatsApp Automation",
     "Telegram Bot",
@@ -118,12 +128,14 @@ export const contactConfig = {
   ],
 
   budgetRanges: [
+    "₹999 – ₹1,999 (Basic / Premium Event Website)",
+    "₹2,000 – ₹2,999 (Luxury Event Website)",
     "₹4,999 – ₹7,999 (Starter / Business Website / Automation)",
     "₹8,000 – ₹14,999",
     "₹15,000 – ₹24,999 (E-commerce / Basic Mobile App)",
     "₹25,000 – ₹75,000 (Custom Store / Shopping App)",
     "₹75,000 – ₹2,50,000",
-    "₹2,50,000+ (Custom Software / Cloud)",
+    "₹2,50,000+ (Custom Software / AI / Cloud)",
     "To Be Discussed",
   ],
 
@@ -139,12 +151,6 @@ export const contactConfig = {
       handle: "hyrops",
     },
   ] as SocialLink[],
-
-  responseNote: {
-    heading: "Direct Project Review",
-    description:
-      "Every enquiry is reviewed by our team to outline recommended scope, timeline, and transparent quotation options.",
-  },
 };
 
 export function getWhatsAppPresetMessage(service?: string): string {
@@ -156,6 +162,13 @@ export function getWhatsAppPresetMessage(service?: string): string {
     case "Custom Shopping Platform":
     case "E-commerce Development":
       return WHATSAPP_MESSAGES.ecommerce;
+    case "Wedding Invitation Website":
+    case "Engagement Website":
+    case "Baby Shower Website":
+    case "Birthday / Anniversary Website":
+    case "Custom Event Website":
+    case "Event Website":
+      return WHATSAPP_MESSAGES.event;
     case "Mobile Application":
     case "Mobile App Development":
       return WHATSAPP_MESSAGES.mobileApp;
@@ -164,6 +177,11 @@ export function getWhatsAppPresetMessage(service?: string): string {
     case "Telegram Bot":
     case "Telegram Bot Development":
       return WHATSAPP_MESSAGES.telegramBot;
+    case "AI Application Development":
+    case "Custom Software":
+    case "Cloud & DevOps":
+    case "Technology Solutions":
+      return WHATSAPP_MESSAGES.technology;
     case "Pricing":
     case "Pricing Enquiry":
       return WHATSAPP_MESSAGES.pricing;
