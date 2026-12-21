@@ -6,10 +6,23 @@ import CTA from "@/components/CTA";
 import { contactConfig } from "@/config/contactConfig";
 
 export const metadata: Metadata = {
-  title: "Careers | HYROPS",
+  title: "Careers at HYROPS | Join Our Kerala Digital Team",
   description:
-    "Connect with HYROPS in Thiruvananthapuram, Kerala. Share your portfolio or resume for web development, e-commerce, mobile app, and automation opportunities.",
+    "Connect with HYROPS in Thiruvananthapuram, Kerala. Share your portfolio or resume for web development, e-commerce, mobile app, digital marketing, CRM, automation, and cloud roles.",
   alternates: { canonical: `${contactConfig.websiteUrl}/careers` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/careers`,
+    title: "Careers at HYROPS | Join Our Kerala Digital Team",
+    description:
+      "Share your portfolio or resume directly with HYROPS for web, mobile, marketing, CRM, automation, and cloud collaboration.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Careers at HYROPS",
+    description:
+      "Share your portfolio or resume directly with HYROPS in Thiruvananthapuram, Kerala.",
+  },
 };
 
 const interestAreas = [
@@ -26,8 +39,12 @@ const interestAreas = [
     description: "Cross-platform Android/iOS shopping and business enquiry applications.",
   },
   {
-    title: "Automation & Cloud Engineers",
-    description: "WhatsApp/Telegram bots, webhooks, CI/CD pipelines, Azure, and AWS.",
+    title: "Automation, CRM & Cloud Engineers",
+    description: "Custom CRM workflows, WhatsApp/Telegram bots, webhooks, CI/CD, Azure, and AWS.",
+  },
+  {
+    title: "Digital Marketing & SEO Specialists",
+    description: "Local SEO, Google Ads, Instagram & Facebook campaigns, content marketing, and lead tracking.",
   },
 ];
 

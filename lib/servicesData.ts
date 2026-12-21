@@ -9,7 +9,7 @@ export interface CoreDivision {
   ctaLabel: string;
   href: string;
   accent: "indigo" | "teal" | "dark";
-  iconName: "Globe" | "Smartphone" | "MessageSquare";
+  iconName: "Globe" | "Smartphone" | "Megaphone" | "Layers" | "Cloud";
   secondaryLink?: { label: string; href: string };
 }
 
@@ -115,27 +115,77 @@ export const coreDivisions: CoreDivision[] = [
     iconName: "Smartphone",
   },
   {
-    id: "business-automation",
+    id: "digital-marketing-seo",
     number: "03",
-    title: "Business Automation",
-    headline: "Let Your Business Work Smarter.",
+    title: "Digital Marketing & SEO",
+    headline: "Get Found on Google and Convert Local Attention Into Enquiries.",
     description:
-      "Automate customer communication, order alerts, enquiry routing, and repetitive daily workflows using WhatsApp Business API, Telegram bots, and custom API integrations.",
+      "Structured Social Media Management, Instagram & Facebook campaigns, Google Ads, Local SEO, content marketing, and lead generation tailored for Kerala businesses—with ad budgets always billed transparently separate from management fees.",
     features: [
+      "Social Media Management",
+      "Instagram Marketing",
+      "Facebook Advertising",
+      "Google Ads Management",
+      "Local SEO & Maps",
+      "Content Marketing",
+      "Lead Generation",
+      "Conversion Tracking",
+    ],
+    targetCustomers:
+      "Retail stores, supermarkets, clothing brands, bakeries, restaurants, clinics, institutes, and service businesses across Kerala.",
+    ctaLabel: "Explore Digital Marketing",
+    href: "/services/digital-marketing",
+    secondaryLink: { label: "Local SEO", href: "/services/local-seo" },
+    accent: "indigo",
+    iconName: "Megaphone",
+  },
+  {
+    id: "crm-software-automation",
+    number: "04",
+    title: "CRM, Custom Software & Automation",
+    headline: "Organize Leads, Operations, and Messaging in One System.",
+    description:
+      "Replace scattered notebooks and missed chat follow-ups with custom CRM systems, inventory & ERP software, WhatsApp Business automation, Telegram bots, and API integrations built around your real workflow.",
+    features: [
+      "CRM Development",
+      "Custom Software & ERP",
+      "Inventory Management",
       "WhatsApp Automation",
       "Telegram Bots",
-      "Order Notifications",
-      "Customer Enquiry Automation",
       "Business Workflow Automation",
+      "Order Notifications",
       "API Integrations",
     ],
     targetCustomers:
-      "E-commerce stores, online sellers, retail shops, restaurants, manufacturers, and fast-growing startups.",
-    ctaLabel: "Automate My Business",
-    href: "/services/whatsapp-automation",
-    secondaryLink: { label: "Telegram Bots", href: "/services/telegram-bot-development" },
+      "Distributors, wholesalers, clinics, e-commerce sellers, retail chains, restaurants, manufacturers, and growing startups.",
+    ctaLabel: "Explore CRM Development",
+    href: "/services/crm-development",
+    secondaryLink: { label: "Business Automation", href: "/services/business-automation" },
     accent: "teal",
-    iconName: "MessageSquare",
+    iconName: "Layers",
+  },
+  {
+    id: "cloud-devops",
+    number: "05",
+    title: "Cloud & DevOps",
+    headline: "Reliable Cloud Architecture & Automated Delivery Pipelines.",
+    description:
+      "Practical Microsoft Azure and AWS setup, CI/CD pipelines, Docker, Kubernetes, Terraform, and hosting hygiene for growing web platforms, SaaS startups, and engineering teams—without unverified partner claims or hidden bills.",
+    features: [
+      "Azure & AWS Architecture",
+      "CI/CD Pipelines",
+      "Docker & Kubernetes",
+      "Terraform IaC",
+      "Deployment Automation",
+      "Backup & Security Hygiene",
+    ],
+    targetCustomers:
+      "Software startups, SaaS platforms, growing e-commerce backends, and engineering teams scaling production workloads.",
+    ctaLabel: "Explore Cloud & DevOps",
+    href: "/services/cloud-solutions",
+    secondaryLink: { label: "DevOps Services", href: "/services/devops-services" },
+    accent: "dark",
+    iconName: "Cloud",
   },
 ];
 
@@ -667,47 +717,63 @@ export const serviceSubpages: ServiceSubpageData[] = [
     exclusions: ["Hosting, third-party SaaS APIs, SMS/email gateways, and legacy data cleanup are quoted separately."],
     faqs: [
       { question: "How is custom software priced?", answer: "Pricing depends on modules, user roles, integrations, and timeline. We share a clear itemized proposal after understanding your requirements." },
+      { question: "Can HYROPS build CRM, ERP, and inventory modules together?", answer: "Yes. We often launch a focused Phase 1 module (such as CRM or stock tracking) first and expand cleanly as your team grows." },
+      { question: "Do we own the application data and workflows?", answer: "Yes. Your custom application is deployed with your own database and role-based access rules clearly documented during handover." },
     ],
     contactServiceValue: "Custom Software",
+    relatedSlugs: ["crm-development", "erp-development", "inventory-management", "business-automation"],
   },
   {
     slug: "digital-marketing",
     title: "Digital Marketing",
-    seoTitle: "Digital Marketing Company Kerala | Social Media & Google Ads | HYROPS",
+    seoTitle: "Digital Marketing Company Kerala | Google Ads, Social & SEO | HYROPS",
     seoDescription:
-      "Practical digital marketing, Instagram & Facebook advertising, and Google Ads management for businesses in Kerala and India. Management fees separated from ad budgets.",
-    division: "Secondary",
-    categoryLabel: "Growth & Marketing",
-    eyebrow: "Secondary Service · Digital Marketing",
-    headline: "Reach More Customers Once Your Website Is Live",
+      "Result-focused digital marketing in Kerala: social media management, Instagram marketing, Facebook advertising, Google Ads, Local SEO, content marketing, and lead generation.",
+    division: "Primary",
+    categoryLabel: "Digital Marketing & SEO",
+    eyebrow: "Digital Marketing & SEO · Kerala",
+    headline: "Grow Visibility, Traffic & Qualified Enquiries Across Kerala",
     summary:
-      "Support your online store or website with structured social media management, Meta ads, and Google Ads campaigns tailored for local and regional audiences. Ad platform spend is always billed separately from management fees.",
+      "HYROPS helps shops, clinics, D2C brands, and service businesses build steady local and regional demand through social media management, Instagram marketing, Facebook advertising, Google Ads management, Local SEO, content marketing, and lead generation. Platform ad budgets are always billed separately from management fees.",
     iconName: "Megaphone",
     image: "/images/product-natural-cosmetics.jpg",
-    imageAlt: "Skincare brand products suitable for social media marketing campaigns",
-    idealFor: ["Local shops & supermarkets", "D2C clothing & cosmetics brands", "Restaurants & bakeries", "Service businesses seeking enquiries"],
+    imageAlt: "Skincare brand products suitable for Instagram and digital marketing campaigns in Kerala",
+    idealFor: ["Local shops & supermarkets", "D2C clothing & cosmetics brands", "Restaurants & bakeries", "Clinics & institutes", "Service businesses seeking enquiries"],
     features: [
-      { title: "Social Media Management", description: "Consistent Instagram and Facebook post scheduling aligned to your catalog." },
-      { title: "Facebook & Instagram Ads", description: "Targeted local or product-focused campaigns designed around clear objectives." },
-      { title: "Google Ads Management", description: "Search campaigns reaching buyers actively looking for your products." },
-      { title: "Performance Reporting", description: "Transparent summaries covering reach, clicks, and enquiry actions." },
+      { title: "Social Media Management", description: "Consistent posting calendars, captions, and brand-aligned visuals across Instagram and Facebook." },
+      { title: "Instagram Marketing", description: "Product showcases, Reels planning, highlight structure, and DM/WhatsApp enquiry flows." },
+      { title: "Facebook Advertising", description: "Geo-targeted local awareness, catalogue promotion, and lead campaigns aimed at Kerala buyers." },
+      { title: "Google Ads Management", description: "High-intent Search campaigns with negative keyword filtering and conversion tracking." },
+      { title: "Local SEO", description: "Google Business Profile optimization, NAP consistency, and local landing hygiene for Maps discovery." },
+      { title: "Content Marketing", description: "Useful blogs, service guides, and buyer-focused copy that strengthens trust and organic search." },
+      { title: "Lead Generation", description: "Focused landing pages, tracked enquiry forms, and fast WhatsApp or CRM follow-up workflows." },
+      { title: "Transparent Reporting", description: "Honest monthly reviews covering impressions, clicks, ad spend, and real enquiry actions." },
     ],
-    deliverables: ["Channel strategy & audience setup", "Campaign creation & creative guidance", "Monthly performance review"],
+    deliverables: [
+      "Channel strategy, target audience & local Kerala geography setup",
+      "Monthly social content calendar & campaign creative direction",
+      "Google Ads / Meta Ads setup with tracked WhatsApp & form conversions",
+      "Local SEO alignment & transparent monthly performance review",
+    ],
     process: [
-      { step: "01", title: "Audit", description: "Review your website, product offer, and target region." },
-      { step: "02", title: "Plan", description: "Define ad budget, channels, and messaging." },
-      { step: "03", title: "Launch", description: "Deploy campaigns with tracking links." },
-      { step: "04", title: "Optimize", description: "Refine targeting based on real response data." },
-      { step: "05", title: "Report", description: "Share transparent results and next steps." },
+      { step: "01", title: "Audit", description: "Review your website, Google profile, offer clarity, and target districts." },
+      { step: "02", title: "Plan", description: "Map channels, realistic monthly ad budgets, and content themes." },
+      { step: "03", title: "Launch", description: "Publish social content, SEO updates, and tracked ad campaigns." },
+      { step: "04", title: "Optimize", description: "Refine search terms, audiences, and landing pages using real data." },
+      { step: "05", title: "Report", description: "Share honest enquiry, click, and next-step summaries." },
     ],
     exclusions: [
-      "Advertising platform budgets (Google Ads / Meta Ads) are billed separately from HYROPS management fees.",
-      "We do not guarantee specific lead counts, sales volume, or search rankings.",
+      "Advertising platform budgets (Google Ads / Meta Ads) are paid directly by the client and billed separately from HYROPS management fees.",
+      "We do not guarantee specific lead counts, follower growth, sales volume, or #1 search rankings.",
     ],
     faqs: [
-      { question: "Do you guarantee sales or leads from ads?", answer: "No. Results depend on product pricing, offer strength, competition, landing page quality, and ad budget. We focus on clean setup, accurate tracking, and steady optimization." },
+      { question: "What is included in HYROPS digital marketing services?", answer: "Our digital marketing services cover social media management, Instagram marketing, Facebook advertising, Google Ads management, Local SEO, content marketing, and lead generation workflows tailored to your business goals." },
+      { question: "Are Google Ads and Facebook ad budgets included in your fee?", answer: "No. Media spend is paid directly to Google or Meta through your own business ad account so spend stays 100% transparent." },
+      { question: "Do you guarantee leads, sales, or #1 Google rankings?", answer: "No. Real outcomes depend on product pricing, offer clarity, competition, landing page quality, and ad budget. We focus on clean setup, accurate tracking, and steady optimization." },
+      { question: "Can digital marketing connect straight to WhatsApp or a CRM?", answer: "Yes. We pair campaigns with click-to-WhatsApp flows, enquiry forms, or custom CRM lead pipelines so enquiries are never missed." },
     ],
     contactServiceValue: "Digital Marketing / SEO",
+    relatedSlugs: ["social-media-marketing", "google-ads", "local-seo", "seo-services"],
   },
   {
     slug: "seo-services",
@@ -715,9 +781,9 @@ export const serviceSubpages: ServiceSubpageData[] = [
     seoTitle: "SEO Services Kerala | Local SEO & Website Optimization | HYROPS",
     seoDescription:
       "On-page SEO, technical hygiene, and local Google Business Profile optimization for businesses in Kerala and India. Honest practices with no fake ranking guarantees.",
-    division: "Secondary",
-    categoryLabel: "Growth & Marketing",
-    eyebrow: "Secondary Service · SEO",
+    division: "Primary",
+    categoryLabel: "Digital Marketing & SEO",
+    eyebrow: "SEO Services · Kerala & India",
     headline: "Build Sustainable Search Visibility for Your Website",
     summary:
       "Improve how search engines understand your products, services, and location with clean technical structure, keyword-aligned page copy, and Google Business Profile optimization across Kerala and India.",
@@ -750,13 +816,13 @@ export const serviceSubpages: ServiceSubpageData[] = [
     title: "Cloud Solutions",
     seoTitle: "Cloud Solutions & Migration | Azure & AWS | HYROPS",
     seoDescription:
-      "Secondary enterprise capability: Microsoft Azure and AWS architecture, cloud migration, and infrastructure optimization for software teams and growing companies.",
+      "Microsoft Azure and AWS architecture, hosting setup, infrastructure as code, and cost hygiene for growing web platforms, startups, and engineering teams.",
     division: "Secondary",
     categoryLabel: "Cloud & DevOps",
-    eyebrow: "Secondary Service · Cloud Solutions",
+    eyebrow: "Cloud Solutions · Azure & AWS",
     headline: "Reliable Azure & AWS Foundations for Growing Software",
     summary:
-      "Alongside our core web, mobile, and automation work, HYROPS supports startups and software teams with Microsoft Azure, AWS setup, cloud migration, cost hygiene, and scalable hosting architecture.",
+      "HYROPS helps startups, online stores, and software teams configure Microsoft Azure and AWS environments, manage planned server transitions, automate backups, and keep infrastructure costs transparent.",
     iconName: "Cloud",
     image: "/images/demo-dashboard.jpg",
     imageAlt: "Cloud infrastructure overview dashboard",
@@ -850,13 +916,13 @@ export const serviceSubpages: ServiceSubpageData[] = [
     title: "Cloud & DevOps",
     seoTitle: "Cloud & DevOps Services India | Azure, AWS & Kubernetes | HYROPS",
     seoDescription:
-      "Microsoft Azure, AWS, Kubernetes, CI/CD automation, Terraform, and cloud migration services offered as secondary engineering capabilities by HYROPS.",
+      "Microsoft Azure, AWS, Kubernetes, CI/CD automation, and Terraform engineering services for growing software teams and web platforms.",
     division: "Secondary",
     categoryLabel: "Cloud & DevOps",
-    eyebrow: "Secondary Service · Cloud & DevOps",
+    eyebrow: "Cloud & DevOps Engineering",
     headline: "Cloud Architecture & DevOps Engineering When You Scale",
     summary:
-      "Dedicated Azure, AWS, CI/CD, Kubernetes, Terraform, and cloud migration support for startups, SaaS companies, and software engineering teams.",
+      "Practical Azure, AWS, CI/CD, Kubernetes, and Terraform engineering support for startups, SaaS companies, and software engineering teams—without unverified partner claims or hidden vendor fees.",
     iconName: "Cloud",
     image: "/images/demo-dashboard.jpg",
     imageAlt: "Cloud and DevOps engineering monitoring interface",
@@ -919,9 +985,11 @@ export const serviceSubpages: ServiceSubpageData[] = [
     faqs: [
       { question: "Why build a custom CRM instead of using spreadsheets?", answer: "A custom CRM prevents lost follow-ups, separates staff permissions, logs interaction history cleanly, and connects directly to your website enquiry forms." },
       { question: "Can the CRM send alerts to WhatsApp or Telegram?", answer: "Yes. New lead alerts and follow-up reminders can connect via webhooks to Telegram bots or WhatsApp Business API workflows." },
+      { question: "Who benefits most from a custom CRM in Kerala?", answer: "Small sales teams, distributors, real estate offices, clinics, interior studios, education institutes, and service agencies that manage daily phone and WhatsApp enquiries." },
+      { question: "Can we integrate Google Ads or website lead forms into the CRM?", answer: "Yes. Website enquiry forms and campaign landing pages can automatically create new leads inside your CRM pipeline with source tracking." },
     ],
     contactServiceValue: "Custom Software",
-    relatedSlugs: ["inventory-management", "business-automation", "erp-development", "custom-software-development"],
+    relatedSlugs: ["custom-software-development", "business-automation", "erp-development", "inventory-management"],
   },
   {
     slug: "erp-development",
@@ -1008,9 +1076,11 @@ export const serviceSubpages: ServiceSubpageData[] = [
     faqs: [
       { question: "Should my business choose WhatsApp automation or a Telegram bot?", answer: "WhatsApp works best for direct customer conversations and order updates; Telegram bots are ideal for free, instant internal team alerts and lightweight command menus." },
       { question: "Does automation replace human customer service completely?", answer: "No. Good automation handles instant replies, capture, and status alerts so your team can focus on complex questions and closing orders." },
+      { question: "Can business automation connect my website, CRM, and order alerts?", answer: "Yes. Website enquiry forms and e-commerce checkouts can trigger automated email, spreadsheet, CRM lead entries, and WhatsApp or Telegram alerts together." },
+      { question: "What third-party charges apply after setup?", answer: "Official WhatsApp Business API conversation fees, SMS costs, and external cloud hosting (if required) are billed directly by those providers." },
     ],
     contactServiceValue: "WhatsApp Automation",
-    relatedSlugs: ["whatsapp-automation", "telegram-bot-development", "crm-development", "ecommerce-development"],
+    relatedSlugs: ["whatsapp-automation", "telegram-bot-development", "crm-development", "custom-software-development"],
   },
   {
     slug: "social-media-marketing",
@@ -1018,9 +1088,9 @@ export const serviceSubpages: ServiceSubpageData[] = [
     seoTitle: "Social Media Marketing Kerala | Instagram & Facebook Management | HYROPS",
     seoDescription:
       "Structured Instagram and Facebook management and paid campaign setup for retail shops, restaurants, D2C brands, and local businesses in Kerala.",
-    division: "Secondary",
-    categoryLabel: "Growth & Marketing",
-    eyebrow: "Secondary Service · Social Media Marketing",
+    division: "Primary",
+    categoryLabel: "Digital Marketing & SEO",
+    eyebrow: "Social Media Marketing · Kerala",
     headline: "Consistent Social Presence That Drives Store and Website Visits",
     summary:
       "Turn casual scrollers into real website visitors and WhatsApp enquiries with planned Instagram and Facebook content, product highlights, and targeted local campaigns across Kerala.",
@@ -1055,9 +1125,9 @@ export const serviceSubpages: ServiceSubpageData[] = [
     seoTitle: "Google Ads Management Kerala | Search & Local Campaigns | HYROPS",
     seoDescription:
       "Targeted Google Ads search and local campaign setup in Kerala and India to connect active buyers with your website, store, or enquiry form.",
-    division: "Secondary",
-    categoryLabel: "Growth & Marketing",
-    eyebrow: "Secondary Service · Google Ads",
+    division: "Primary",
+    categoryLabel: "Digital Marketing & SEO",
+    eyebrow: "Google Ads Management · Kerala",
     headline: "Reach Buyers Actively Searching for Your Products and Services",
     summary:
       "Set up clean, well-structured Google Search campaigns targeting real local and regional intent in Thiruvananthapuram, Kollam, across Kerala, and India—with transparent tracking and separated ad spend.",
@@ -1092,9 +1162,9 @@ export const serviceSubpages: ServiceSubpageData[] = [
     seoTitle: "Local SEO Kerala | Google Business Profile & Maps Optimization | HYROPS",
     seoDescription:
       "Local SEO services in Kerala for supermarkets, clinics, restaurants, and local shops—Google Business Profile optimization, NAP consistency, and local landing hygiene.",
-    division: "Secondary",
-    categoryLabel: "Growth & Marketing",
-    eyebrow: "Secondary Service · Local SEO",
+    division: "Primary",
+    categoryLabel: "Digital Marketing & SEO",
+    eyebrow: "Local SEO · Kerala",
     headline: "Help Nearby Customers Find Your Shop, Clinic, or Office on Google",
     summary:
       "Strengthen your local visibility across Google Search and Maps for customers searching in Thiruvananthapuram, Kollam, and across Kerala through accurate listings, clean on-page location context, and mobile-friendly contact pages.",

@@ -6,10 +6,23 @@ import CTA from "@/components/CTA";
 import { contactConfig } from "@/config/contactConfig";
 
 export const metadata: Metadata = {
-  title: "About HYROPS | Digital Growth & E-commerce Partner in Kerala",
+  title: "About HYROPS | Web, App, Marketing, CRM & Cloud Partner Kerala",
   description:
-    "Learn about HYROPS in Thiruvananthapuram, Kerala. We build business websites, e-commerce online stores, mobile apps, and WhatsApp/Telegram automation with honest pricing.",
+    "Learn about HYROPS in Thiruvananthapuram, Kerala. We deliver websites, e-commerce stores, mobile apps, digital marketing & SEO, CRM & automation, and cloud engineering with honest pricing.",
   alternates: { canonical: `${contactConfig.websiteUrl}/about` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/about`,
+    title: "About HYROPS | Web, App, Marketing, CRM & Cloud Partner Kerala",
+    description:
+      "Based in Thiruvananthapuram, Kerala—websites, e-commerce, mobile apps, digital marketing & SEO, CRM/automation, and cloud engineering with honest pricing.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About HYROPS | Digital Growth Partner in Kerala",
+    description:
+      "Websites, e-commerce, mobile apps, digital marketing & SEO, CRM, automation, and cloud engineering from Kerala.",
+  },
 };
 
 const principles = [
@@ -73,9 +86,11 @@ export default function AboutPage() {
                 payments, and automate repetitive customer updates.
               </p>
               <p className="text-base leading-relaxed text-[#64748B]">
-                Alongside our three core divisions—Websites &amp; E-commerce, Mobile Apps, and
-                Business Automation—our team also supports businesses and software startups with
-                SEO, Digital Marketing, Azure/AWS Cloud Solutions, and DevOps engineering.
+                HYROPS works across five practical divisions: Website &amp; E-commerce Development,
+                Mobile App Development, Digital Marketing &amp; SEO, CRM / Custom Software &amp;
+                Business Automation, and Cloud &amp; DevOps. We never fabricate certifications,
+                partner badges, uptime promises, or client case studies—every quote clearly states
+                what is included and what third-party fees apply.
               </p>
 
               {office && (

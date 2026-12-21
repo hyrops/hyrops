@@ -20,6 +20,19 @@ export const metadata: Metadata = {
   description:
     "Transparent INR pricing for HYROPS Starter Website (₹6,999), Business Website (₹7,999), E-commerce (from ₹14,999), Mobile Apps (from ₹15,000), WhatsApp & Telegram Automation (from ₹4,999).",
   alternates: { canonical: `${contactConfig.websiteUrl}/pricing` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/pricing`,
+    title: "Pricing | Websites ₹6,999, E-commerce ₹14,999+, Apps ₹15,000+ | HYROPS",
+    description:
+      "Clear starting packages in INR with explicit renewal and third-party fee disclosures.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pricing | HYROPS Kerala",
+    description:
+      "Starter Website ₹6,999, Business ₹7,999, E-commerce ₹14,999+, Mobile Apps ₹15,000+, Automation ₹4,999+.",
+  },
 };
 
 const exclusionsList = [

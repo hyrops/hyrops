@@ -25,14 +25,16 @@ const primaryServiceLinks = [
   { label: "Website Development", href: "/services/website-development", desc: "Business sites from ₹6,999", icon: Globe },
   { label: "E-commerce Websites", href: "/services/ecommerce-development", desc: "Online stores from ₹14,999", icon: ShoppingCart },
   { label: "Mobile Applications", href: "/services/mobile-app-development", desc: "Starter apps from ₹15,000", icon: Smartphone },
-  { label: "WhatsApp Automation", href: "/services/whatsapp-automation", desc: "Order & enquiry flows from ₹4,999", icon: MessageSquare },
-  { label: "Telegram Bots", href: "/services/telegram-bot-development", desc: "Instant alerts & bots from ₹4,999", icon: Bot },
-  { label: "Custom Software", href: "/services/custom-software-development", desc: "CRM, billing & inventory", icon: Layers },
+  { label: "Digital Marketing", href: "/services/digital-marketing", desc: "Google Ads, Social & Leads", icon: Megaphone },
+  { label: "CRM Development", href: "/services/crm-development", desc: "Custom lead & sales pipelines", icon: Layers },
+  { label: "Business Automation", href: "/services/business-automation", desc: "WhatsApp & Telegram from ₹4,999", icon: MessageSquare },
 ];
 
 const secondaryServiceLinks = [
-  { label: "Digital Marketing", href: "/services/digital-marketing", icon: Megaphone },
+  { label: "Local SEO", href: "/services/local-seo", icon: Search },
   { label: "SEO Services", href: "/services/seo-services", icon: Search },
+  { label: "Telegram Bots", href: "/services/telegram-bot-development", icon: Bot },
+  { label: "Custom Software", href: "/services/custom-software-development", icon: Layers },
   { label: "Cloud Solutions", href: "/services/cloud-solutions", icon: Cloud },
   { label: "DevOps Services", href: "/services/devops-services", icon: Workflow },
 ];
@@ -86,6 +88,9 @@ export default function Navbar() {
           <img
             src="/logo.png"
             alt="HYROPS"
+            width={132}
+            height={32}
+            decoding="async"
             className="h-8 w-auto object-contain"
           />
         </Link>

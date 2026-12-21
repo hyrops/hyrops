@@ -255,6 +255,8 @@ export default function HeroSection() {
                         <img
                           src={product.image}
                           alt={product.imageAlt}
+                          fetchPriority="high"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
@@ -304,6 +306,7 @@ export default function HeroSection() {
                 <img
                   src="/images/product-natural-cosmetics.jpg"
                   alt="Mobile shopping application interface preview"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-24 w-full object-cover"
                 />

@@ -10,8 +10,9 @@ import {
   Croissant,
   Globe,
   GraduationCap,
+  Layers,
+  MapPin,
   Megaphone,
-  MessageSquare,
   Package,
   Shirt,
   ShoppingBag,
@@ -42,8 +43,6 @@ import {
   coreDivisions,
   mobileAndAutomationPackages,
   packageComparisonRows,
-  secondaryCloudItems,
-  secondaryMarketingItems,
   websitePackages,
 } from "@/lib/servicesData";
 import {
@@ -54,6 +53,7 @@ import {
   whyChooseHyropsItems,
   workflowSteps,
 } from "@/lib/solutionsData";
+import { localLandingPages } from "@/lib/localPagesData";
 
 export const metadata: Metadata = {
   title: "HYROPS | Website, App & Digital Marketing Company Kerala",
@@ -89,7 +89,9 @@ export const metadata: Metadata = {
 const divisionIcons = {
   Globe,
   Smartphone,
-  MessageSquare,
+  Megaphone,
+  Layers,
+  Cloud,
 };
 
 const categoryIcons = {
@@ -183,19 +185,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Three Core Divisions */}
+      {/* 3. Five Core Divisions */}
       <section className="bg-[#F8F9FC] py-20 sm:py-24 border-b border-[#E5E7EB]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="max-w-2xl">
+          <ScrollReveal className="max-w-3xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#635BFF]">
-              Three Core Divisions
+              Five Core Divisions
             </p>
             <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl text-balance">
-              Everything you need to build, sell, and automate online.
+              Everything you need to build, market, manage, and scale online.
             </h2>
             <p className="mt-3 text-base text-[#64748B]">
-              Focused delivery across websites and online stores, mobile applications, and
-              customer messaging automation.
+              Integrated delivery across websites &amp; e-commerce, mobile apps, digital marketing
+              &amp; SEO, CRM / custom software &amp; business automation, and cloud &amp; DevOps.
             </p>
           </ScrollReveal>
 
@@ -704,53 +706,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. Compact Secondary Services Band */}
+      {/* 10. Kerala Service Areas & Local SEO Hub */}
       <section className="bg-[#F8F9FC] py-16 border-b border-[#E5E7EB]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-md">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
-                Secondary Capabilities
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="max-w-xl">
+              <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#009B86]">
+                <MapPin className="size-3.5" aria-hidden="true" />
+                Serving Kerala &amp; India
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold text-[#111827]">
-                Additional growth &amp; engineering services
+                Regional digital solutions across Kerala
               </h2>
               <p className="mt-2 text-sm text-[#64748B]">
-                Once your website or store is live, we also support businesses and software teams
-                with marketing and cloud infrastructure.
+                Based near Technopark, Thiruvananthapuram—working directly with businesses in
+                Trivandrum, Kollam, Kochi, and all 14 districts of Kerala.
               </p>
             </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 flex-1 max-w-2xl">
-              <Link
-                href="/services/digital-marketing"
-                className="rounded-2xl border border-[#E5E7EB] bg-white p-5 transition-colors hover:border-[#635BFF]/40"
-              >
-                <div className="flex items-center gap-2.5 text-[#111827]">
-                  <Megaphone className="size-4 text-[#635BFF]" aria-hidden="true" />
-                  <h3 className="font-display text-sm font-bold">Digital Marketing &amp; SEO</h3>
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
-                  {secondaryMarketingItems.join(" · ")}
-                </p>
-              </Link>
-
-              <Link
-                href="/services/cloud-solutions"
-                className="rounded-2xl border border-[#E5E7EB] bg-white p-5 transition-colors hover:border-[#635BFF]/40"
-              >
-                <div className="flex items-center gap-2.5 text-[#111827]">
-                  <Cloud className="size-4 text-[#009B86]" aria-hidden="true" />
-                  <h3 className="font-display text-sm font-bold">Cloud &amp; DevOps</h3>
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
-                  {secondaryCloudItems.join(" · ")}
-                </p>
-              </Link>
-            </div>
+            <Link
+              href="/locations"
+              className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF] hover:text-[#111827]"
+            >
+              <span>All Kerala Service Areas</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#635BFF]">
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {localLandingPages.map((loc) => (
+              <Link
+                key={loc.slug}
+                href={`/locations/${loc.slug}`}
+                className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-semibold text-[#111827] shadow-xs transition-colors hover:border-[#635BFF]/40 hover:text-[#635BFF]"
+              >
+                {loc.title}
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-[#E5E7EB] flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-[#635BFF]">
+            <Link href="/services/crm-development" className="hover:text-[#111827]">CRM Development →</Link>
+            <Link href="/services/business-automation" className="hover:text-[#111827]">Business Automation →</Link>
+            <Link href="/services/digital-marketing" className="hover:text-[#111827]">Digital Marketing →</Link>
             <Link href="/services/seo-services" className="hover:text-[#111827]">SEO Services →</Link>
             <Link href="/services/devops-services" className="hover:text-[#111827]">DevOps Services →</Link>
             <Link href="/services/telegram-bot-development" className="hover:text-[#111827] inline-flex items-center gap-1"><Bot className="size-3.5" aria-hidden="true" /> Telegram Bots →</Link>

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import {
   AlertCircle,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
 } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -14,6 +15,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { AnimatedTimeline } from "@/components/MotionPrimitives";
 import { contactConfig } from "@/config/contactConfig";
 import { serviceSubpages } from "@/lib/servicesData";
+import { blogPosts } from "@/lib/blogData";
 
 const defaultRelatedMap: Record<string, string[]> = {
   "website-development": ["ecommerce-development", "mobile-app-development", "local-seo", "seo-services"],
@@ -88,6 +90,9 @@ export default async function ServiceDetailPage({
   const relatedServices = relatedSlugs
     .map((s) => serviceSubpages.find((item) => item.slug === s))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const relatedGuides = blogPosts.filter((post) =>
+    post.relatedServiceSlugs.includes(service.slug)
+  );
 
   const serviceUrl = `${contactConfig.websiteUrl}/services/${service.slug}`;
 
@@ -332,6 +337,34 @@ export default async function ServiceDetailPage({
                       <span>Explore {rel.title}</span>
                       <ArrowRight className="size-3.5" aria-hidden="true" />
                     </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Helpful Reading Guides (Blog Internal Linking) */}
+        {relatedGuides.length > 0 && (
+          <section className="bg-white py-12 border-b border-[#E5E7EB]">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <h2 className="font-display text-lg font-extrabold text-[#111827]">
+                Helpful Guides &amp; Checklists
+              </h2>
+              <div className="mt-4 grid gap-4 md:grid-cols-3">
+                {relatedGuides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    href={`/blog/${guide.slug}`}
+                    className="group flex items-start gap-3 rounded-2xl border border-[#E5E7EB] bg-[#F8F9FC]/60 p-4 transition-colors hover:border-[#635BFF]/40 hover:bg-white"
+                  >
+                    <BookOpen className="size-4 text-[#635BFF] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-display text-sm font-bold text-[#111827] group-hover:text-[#635BFF] transition-colors">
+                        {guide.title}
+                      </p>
+                      <p className="mt-1 text-xs text-[#64748B]">{guide.readTime}</p>
+                    </div>
                   </Link>
                 ))}
               </div>

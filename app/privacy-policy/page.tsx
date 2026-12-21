@@ -9,6 +9,19 @@ export const metadata: Metadata = {
   description:
     "How HYROPS handles contact form enquiries, email correspondence, and privacy commitments.",
   alternates: { canonical: `${contactConfig.websiteUrl}/privacy-policy` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/privacy-policy`,
+    title: "Privacy Policy | HYROPS",
+    description:
+      "How HYROPS handles contact form enquiries, email correspondence, and privacy commitments.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Privacy Policy | HYROPS",
+    description:
+      "How HYROPS handles contact form enquiries, email correspondence, and privacy commitments.",
+  },
 };
 
 export default function PrivacyPolicyPage() {

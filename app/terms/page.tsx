@@ -9,6 +9,19 @@ export const metadata: Metadata = {
   description:
     "Terms governing HYROPS website packages, e-commerce builds, mobile apps, automation setups, renewals, and third-party fee disclosures.",
   alternates: { canonical: `${contactConfig.websiteUrl}/terms` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/terms`,
+    title: "Terms of Service | HYROPS",
+    description:
+      "Terms governing HYROPS website packages, e-commerce builds, mobile apps, automation setups, renewals, and third-party fee disclosures.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Terms of Service | HYROPS",
+    description:
+      "Terms governing HYROPS packages, renewals, and third-party fee disclosures.",
+  },
 };
 
 export default function TermsPage() {

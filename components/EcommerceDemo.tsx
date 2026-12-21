@@ -210,6 +210,8 @@ export default function EcommerceDemo() {
                     <img
                       src={activeProduct.image}
                       alt={activeProduct.imageAlt}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-28 w-full sm:w-28 rounded-xl object-cover shrink-0"
                     />
@@ -271,6 +273,8 @@ export default function EcommerceDemo() {
                       <img
                         src={product.image}
                         alt={product.imageAlt}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
@@ -389,6 +393,8 @@ export default function EcommerceDemo() {
                         <img
                           src={product.image}
                           alt={product.imageAlt}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="size-12 rounded-lg object-cover shrink-0"
                         />

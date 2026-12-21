@@ -20,10 +20,23 @@ import { contactConfig } from "@/config/contactConfig";
 import { businessCategories, solutionSubpages } from "@/lib/solutionsData";
 
 export const metadata: Metadata = {
-  title: "Industry Solutions | Supermarkets, Grocery, Retail, Clinics & Restaurants | HYROPS",
+  title: "Industry Solutions | Supermarkets, Grocery, Retail, Clinics & CRM | HYROPS",
   description:
-    "Explore practical website, e-commerce, mobile app, and automation solutions tailored for supermarkets, grocery shops, restaurants, textile stores, bakeries, clinics, and distributors.",
+    "Explore practical website, e-commerce, mobile app, CRM, inventory, and automation solutions tailored for supermarkets, grocery shops, restaurants, textile stores, bakeries, clinics, and distributors.",
   alternates: { canonical: `${contactConfig.websiteUrl}/solutions` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/solutions`,
+    title: "Industry Solutions | Supermarkets, Grocery, Retail, Clinics & CRM | HYROPS",
+    description:
+      "Digital systems designed around how supermarkets, grocery stores, restaurants, clinics, and retail brands sell in Kerala.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Industry Solutions | HYROPS",
+    description:
+      "Practical website, e-commerce, CRM, inventory, and automation blueprints for businesses in Kerala.",
+  },
 };
 
 const iconMap = {

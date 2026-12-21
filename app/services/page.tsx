@@ -21,10 +21,23 @@ import { contactConfig } from "@/config/contactConfig";
 import { serviceSubpages } from "@/lib/servicesData";
 
 export const metadata: Metadata = {
-  title: "Services | Websites, E-commerce, Mobile Apps & Automation | HYROPS",
+  title: "Services | Websites, Apps, Digital Marketing, CRM & Cloud | HYROPS",
   description:
-    "Explore HYROPS primary services—Website Development, E-commerce Stores, Mobile Apps, WhatsApp Automation, Telegram Bots, Custom Software—plus secondary Marketing, SEO, Cloud & DevOps.",
+    "Explore all five HYROPS divisions: Website & E-commerce Development, Mobile Apps, Digital Marketing & SEO, CRM / Custom Software & Business Automation, and Cloud & DevOps.",
   alternates: { canonical: `${contactConfig.websiteUrl}/services` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/services`,
+    title: "Services | Websites, Apps, Digital Marketing, CRM & Cloud | HYROPS",
+    description:
+      "Websites, e-commerce stores, mobile apps, digital marketing & SEO, CRM, automation, and cloud engineering for Kerala & India.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HYROPS Services | Kerala & India",
+    description:
+      "Websites, e-commerce, mobile apps, digital marketing, SEO, CRM, automation, and cloud & DevOps.",
+  },
 };
 
 const iconMap = {
@@ -58,9 +71,9 @@ export default function ServicesPage() {
               Digital products built to help your business sell and operate online.
             </h1>
             <p className="mt-4 text-lg text-[#64748B]">
-              Our primary focus covers websites, e-commerce platforms, mobile applications, and
-              WhatsApp/Telegram automation—supported by marketing, SEO, cloud, and DevOps when you
-              need them.
+              Five focused divisions: Website &amp; E-commerce Development, Mobile Applications,
+              Digital Marketing &amp; SEO, CRM / Custom Software &amp; Automation, and Cloud &amp;
+              DevOps.
             </p>
           </div>
         </div>
@@ -119,10 +132,11 @@ export default function ServicesPage() {
       <section className="border-t border-[#E5E7EB] bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl font-bold text-[#111827]">
-            Secondary Capabilities
+            Cloud, DevOps &amp; Specialized Engineering
           </h2>
           <p className="mt-2 text-sm text-[#64748B]">
-            Complementary digital marketing, SEO, cloud architecture, and DevOps engineering.
+            Microsoft Azure, AWS, CI/CD automation, Kubernetes, Terraform, and workflow integration
+            support for growing platforms.
           </p>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

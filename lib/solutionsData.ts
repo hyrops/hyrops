@@ -384,7 +384,7 @@ export const homeFaqItems: FAQItem[] = [
   { question: "What does the ₹15,000 Basic Business Mobile App include?", answer: "It covers a limited-scope single-platform starter app with business profile, product catalogue, contact details, and WhatsApp enquiry integration. Both Android & iOS together, logins, online payments, live tracking, and backend servers require separate quotations." },
   { question: "Are the portfolio projects real client websites or demos?", answer: "Every project currently displayed in our portfolio is clearly labelled as a DEMO PROJECT—concept showcases illustrating our layout quality, shopping flows, and automation capabilities." },
   { question: "How do WhatsApp Automation and Telegram Bots start at ₹4,999?", answer: "₹4,999 covers standard setup such as automated greetings, basic enquiry menus, and order or form notification webhooks. Custom CRM/ERP integrations and advanced bots are quoted based on scope." },
-  { question: "Do you still offer Digital Marketing, SEO, Cloud, and DevOps?", answer: "Yes. While our primary focus is websites, e-commerce, mobile apps, and business automation, we continue to offer SEO, social media/Google Ads management, and Azure/AWS/DevOps engineering as secondary services." },
+  { question: "Do you offer Digital Marketing, SEO, CRM, Cloud, and DevOps?", answer: "Yes. HYROPS operates across five core divisions: Website & E-commerce Development, Mobile App Development, Digital Marketing & SEO, CRM / Custom Software & Business Automation, and Cloud & DevOps." },
   { question: "Which locations does HYROPS serve?", answer: "We are based in Thiruvananthapuram, Kerala, and serve businesses across Kollam, Kochi, all Kerala, India, and international remote clients." },
 ];
 

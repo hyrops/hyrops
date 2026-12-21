@@ -3,6 +3,7 @@ import { contactConfig } from "@/config/contactConfig";
 import { serviceSubpages } from "@/lib/servicesData";
 import { solutionSubpages } from "@/lib/solutionsData";
 import { blogPosts } from "@/lib/blogData";
+import { localLandingPages } from "@/lib/localPagesData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = contactConfig.websiteUrl;
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/services",
     "/solutions",
+    "/locations",
     "/pricing",
     "/portfolio",
     "/industries",
@@ -49,5 +51,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...solutionRoutes, ...blogRoutes];
+  const localRoutes = localLandingPages.map((loc) => ({
+    url: `${baseUrl}/locations/${loc.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...solutionRoutes, ...blogRoutes, ...localRoutes];
 }

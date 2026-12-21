@@ -10,6 +10,19 @@ export const metadata: Metadata = {
   description:
     "Browse HYROPS concept demonstrations for supermarkets, grocery stores, Kerala food brands, fashion stores, restaurants, mobile shopping apps, and WhatsApp order automation.",
   alternates: { canonical: `${contactConfig.websiteUrl}/portfolio` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/portfolio`,
+    title: "Demo Portfolio | E-commerce, Websites, Mobile Apps & Automation | HYROPS",
+    description:
+      "Interactive concept showcases (labelled DEMO PROJECT) illustrating HYROPS storefront, mobile app, and automation interfaces.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Demo Portfolio | HYROPS",
+    description:
+      "Concept demos for supermarkets, grocery stores, food brands, restaurants, mobile apps, and WhatsApp automation.",
+  },
 };
 
 export default function PortfolioPage() {

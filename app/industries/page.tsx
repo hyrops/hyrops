@@ -10,8 +10,21 @@ import { ecommerceIndustries } from "@/lib/solutionsData";
 export const metadata: Metadata = {
   title: "Industries We Serve | Retail, Grocery, Food, Fashion & Clinics | HYROPS",
   description:
-    "HYROPS builds websites, online stores, mobile apps, and WhatsApp automation for supermarkets, grocery stores, clothing brands, food manufacturers, bakeries, restaurants, cosmetics, and retail shops.",
+    "HYROPS builds websites, online stores, mobile apps, CRM, digital marketing, and WhatsApp automation for supermarkets, grocery stores, clothing brands, food manufacturers, bakeries, restaurants, cosmetics, and retail shops.",
   alternates: { canonical: `${contactConfig.websiteUrl}/industries` },
+  openGraph: {
+    type: "website",
+    url: `${contactConfig.websiteUrl}/industries`,
+    title: "Industries We Serve | Retail, Grocery, Food, Fashion & Clinics | HYROPS",
+    description:
+      "Websites, online stores, mobile apps, CRM, digital marketing, and automation built for real Kerala and Indian businesses.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Industries We Serve | HYROPS",
+    description:
+      "Digital storefronts, apps, CRM, and automation tailored for supermarkets, retail, restaurants, clinics, and D2C brands.",
+  },
 };
 
 export default function IndustriesPage() {

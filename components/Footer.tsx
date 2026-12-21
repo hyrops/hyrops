@@ -22,6 +22,9 @@ export default function Footer() {
               <img
                 src="/logo-white.png"
                 alt="HYROPS"
+                width={132}
+                height={32}
+                decoding="async"
                 className="h-8 w-auto object-contain"
               />
             </Link>
@@ -81,27 +84,29 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Automation */}
+          {/* Automation & CRM */}
           <div className="lg:col-span-2">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
-              Automation
+              CRM &amp; Automation
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              <li><Link href="/services/crm-development" className="hover:text-white transition-colors">CRM Development</Link></li>
+              <li><Link href="/services/business-automation" className="hover:text-white transition-colors">Business Automation</Link></li>
               <li><Link href="/services/whatsapp-automation" className="hover:text-white transition-colors">WhatsApp Automation</Link></li>
               <li><Link href="/services/telegram-bot-development" className="hover:text-white transition-colors">Telegram Bots</Link></li>
-              <li><Link href="/services/ai-automation" className="hover:text-white transition-colors">Workflow Integrations</Link></li>
-              <li><Link href="/solutions" className="hover:text-white transition-colors">Industry Solutions</Link></li>
+              <li><Link href="/services/erp-development" className="hover:text-white transition-colors">ERP Software</Link></li>
             </ul>
           </div>
 
-          {/* More Services */}
+          {/* Marketing & Cloud */}
           <div className="lg:col-span-2">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
-              More Services
+              Growth &amp; Cloud
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               <li><Link href="/services/digital-marketing" className="hover:text-white transition-colors">Digital Marketing</Link></li>
               <li><Link href="/services/seo-services" className="hover:text-white transition-colors">SEO Services</Link></li>
+              <li><Link href="/services/local-seo" className="hover:text-white transition-colors">Local SEO</Link></li>
               <li><Link href="/services/cloud-solutions" className="hover:text-white transition-colors">Cloud Solutions</Link></li>
               <li><Link href="/services/devops-services" className="hover:text-white transition-colors">DevOps Services</Link></li>
             </ul>
@@ -114,6 +119,7 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               <li><Link href="/about" className="hover:text-white transition-colors">About HYROPS</Link></li>
+              <li><Link href="/locations" className="hover:text-white transition-colors">Kerala Service Areas</Link></li>
               <li><Link href="/portfolio" className="hover:text-white transition-colors">Demo Portfolio</Link></li>
               <li><Link href="/industries" className="hover:text-white transition-colors">Industries</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Guides &amp; Blog</Link></li>
