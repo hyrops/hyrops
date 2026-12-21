@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
-import { buildWhatsAppUrl, getWhatsAppPresetMessage } from "@/config/contactConfig";
+import { ArrowRight } from "lucide-react";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 interface CTAProps {
   title: string;
@@ -24,10 +24,6 @@ export default function CTA({
   showWhatsApp = true,
   whatsAppService,
 }: CTAProps) {
-  const whatsappUrl = showWhatsApp
-    ? buildWhatsAppUrl(getWhatsAppPresetMessage(whatsAppService))
-    : null;
-
   return (
     <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#101426] px-6 py-14 sm:px-12 sm:py-16 lg:px-16 text-center shadow-2xl shadow-[#101426]/15">
@@ -59,16 +55,13 @@ export default function CTA({
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
 
-            {whatsappUrl && (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#00C2A8] px-6 py-3.5 text-sm font-bold text-[#101426] transition-all hover:bg-[#00b098] hover:-translate-y-0.5"
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                <span>Chat on WhatsApp</span>
-              </a>
+            {showWhatsApp && (
+              <WhatsAppButton
+                service={whatsAppService}
+                label="Chat on WhatsApp"
+                variant="primary"
+                className="px-6 py-3.5"
+              />
             )}
 
             {secondaryLabel && secondaryHref && (

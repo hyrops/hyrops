@@ -6,17 +6,13 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
-  MessageCircle,
 } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import FaqAccordion from "@/components/FaqAccordion";
 import CTA from "@/components/CTA";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { AnimatedTimeline } from "@/components/MotionPrimitives";
-import {
-  buildWhatsAppUrl,
-  contactConfig,
-  getWhatsAppPresetMessage,
-} from "@/config/contactConfig";
+import { contactConfig } from "@/config/contactConfig";
 import { serviceSubpages } from "@/lib/servicesData";
 
 export function generateStaticParams() {
@@ -47,10 +43,6 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   const service = serviceSubpages.find((s) => s.slug === slug);
   if (!service) notFound();
-
-  const whatsappUrl = buildWhatsAppUrl(
-    getWhatsAppPresetMessage(service.contactServiceValue)
-  );
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -121,17 +113,12 @@ export default async function ServiceDetailPage({
                     <span>Request Quotation</span>
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
-                  {whatsappUrl && (
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#00C2A8] px-5 py-3.5 text-sm font-bold text-[#101426] hover:bg-[#00b098] transition-colors"
-                    >
-                      <MessageCircle className="size-4" aria-hidden="true" />
-                      <span>Chat on WhatsApp</span>
-                    </a>
-                  )}
+                  <WhatsAppButton
+                    service={service.contactServiceValue}
+                    label="Chat on WhatsApp"
+                    variant="primary"
+                    className="px-5 py-3.5"
+                  />
                 </div>
               </div>
 

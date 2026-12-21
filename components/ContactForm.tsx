@@ -7,8 +7,8 @@ import {
   ArrowRight,
   CheckCircle2,
   Loader2,
-  MessageCircle,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppButton";
 import {
   buildWhatsAppUrl,
   contactConfig,
@@ -313,17 +313,15 @@ export default function ContactForm({
             >
               Send Another Enquiry
             </button>
-            {whatsappUrl && (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#00C2A8] px-5 py-2.5 text-sm font-bold text-[#101426] transition-colors hover:bg-[#00b098]"
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                <span>Follow Up on WhatsApp</span>
-              </a>
-            )}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#189446]"
+            >
+              <WhatsAppIcon className="size-4 shrink-0" />
+              <span>Open in WhatsApp</span>
+            </a>
           </div>
         </div>
       ) : (
@@ -561,21 +559,21 @@ export default function ContactForm({
               )}
             </button>
 
-            {whatsappUrl && (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#00C2A8] px-5 py-3.5 text-sm font-bold text-[#101426] transition-colors hover:bg-[#00b098]"
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                <span>Send via WhatsApp</span>
-              </a>
-            )}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#189446]"
+            >
+              <WhatsAppIcon className="size-4 shrink-0" />
+              <span>Open in WhatsApp</span>
+            </a>
           </div>
 
           <p className="mt-3 text-xs text-[#64748B]">
-            By submitting, you agree to be contacted by HYROPS regarding your enquiry.
+            By submitting, you agree to be contacted by HYROPS regarding your enquiry. Clicking
+            &ldquo;Open in WhatsApp&rdquo; opens your prefilled message in WhatsApp for you to
+            review and send.
           </p>
         </form>
       )}

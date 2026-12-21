@@ -28,7 +28,24 @@ export interface SocialLink {
   handle: string;
 }
 
-const configuredWhatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/[^\d]/g, "");
+export const WHATSAPP_NUMBER = "919656329642";
+export const WHATSAPP_DISPLAY_NUMBER = "+91 9656329642";
+
+export const WHATSAPP_MESSAGES = {
+  general: "Hi HYROPS, I am interested in your services.",
+  website:
+    "Hi HYROPS, I am interested in developing a professional business website. Please share your packages and pricing.",
+  ecommerce:
+    "Hi HYROPS, I need an e-commerce website to sell my products online with payment gateway integration.",
+  mobileApp:
+    "Hi HYROPS, I am interested in developing a custom mobile application for my business.",
+  whatsappAutomation: "Hi HYROPS, I need WhatsApp automation for my business.",
+  telegramBot:
+    "Hi HYROPS, I am interested in developing a Telegram bot for my business.",
+  pricing:
+    "Hi HYROPS, I would like to know more about your pricing and packages.",
+} as const;
+
 const configuredPhone = (process.env.NEXT_PUBLIC_PHONE_NUMBER ?? "").trim();
 
 function normalizeSiteUrl(rawUrl?: string): string {
@@ -64,7 +81,8 @@ export const contactConfig = {
 
   phoneNumbers: {
     primary: configuredPhone,
-    whatsapp: configuredWhatsapp,
+    whatsapp: WHATSAPP_NUMBER,
+    whatsappDisplay: WHATSAPP_DISPLAY_NUMBER,
   },
 
   offices: [
@@ -131,26 +149,56 @@ export const contactConfig = {
 
 export function getWhatsAppPresetMessage(service?: string): string {
   switch (service) {
+    case "Business Website":
+    case "Website Development":
+      return WHATSAPP_MESSAGES.website;
     case "E-commerce Website":
     case "Custom Shopping Platform":
-      return "Hi HYROPS, I'm interested in building an e-commerce website for my business.";
+    case "E-commerce Development":
+      return WHATSAPP_MESSAGES.ecommerce;
     case "Mobile Application":
-      return "Hi HYROPS, I want to develop a mobile shopping application.";
+    case "Mobile App Development":
+      return WHATSAPP_MESSAGES.mobileApp;
     case "WhatsApp Automation":
-      return "Hi HYROPS, I need WhatsApp business automation.";
+      return WHATSAPP_MESSAGES.whatsappAutomation;
     case "Telegram Bot":
-      return "Hi HYROPS, I would like to build a Telegram bot for my business.";
-    case "Business Website":
-      return "Hi HYROPS, I'm interested in a business website for my company.";
+    case "Telegram Bot Development":
+      return WHATSAPP_MESSAGES.telegramBot;
+    case "Pricing":
+    case "Pricing Enquiry":
+      return WHATSAPP_MESSAGES.pricing;
     default:
-      return "Hi HYROPS, I would like to discuss a website, app, or automation project for my business.";
+      return WHATSAPP_MESSAGES.general;
   }
 }
 
-export function buildWhatsAppUrl(message?: string): string | null {
-  if (!contactConfig.phoneNumbers.whatsapp) {
-    return null;
+export function getPackageWhatsAppMessage(pkg: {
+  name: string;
+  price: string;
+  pricePrefix?: string;
+  category: "website" | "ecommerce" | "mobile" | "automation";
+  id?: string;
+}): string {
+  const priceText = pkg.pricePrefix
+    ? `${pkg.pricePrefix.toLowerCase()} ${pkg.price}`
+    : pkg.price;
+
+  if (pkg.category === "website") {
+    return `Hi HYROPS, I am interested in developing a professional business website (${pkg.name} – ${priceText}). Please share your packages and pricing.`;
   }
-  const encoded = encodeURIComponent(message || getWhatsAppPresetMessage());
+  if (pkg.category === "ecommerce") {
+    return `Hi HYROPS, I need an e-commerce website (${pkg.name} – ${priceText}) to sell my products online with payment gateway integration.`;
+  }
+  if (pkg.category === "mobile") {
+    return `Hi HYROPS, I am interested in developing a custom mobile application for my business (${pkg.name} – ${priceText}).`;
+  }
+  if (pkg.id === "telegram-bot") {
+    return `Hi HYROPS, I am interested in developing a Telegram bot for my business (${priceText}).`;
+  }
+  return `Hi HYROPS, I need WhatsApp automation for my business (${priceText}).`;
+}
+
+export function buildWhatsAppUrl(message?: string): string {
+  const encoded = encodeURIComponent(message || WHATSAPP_MESSAGES.general);
   return `https://wa.me/${contactConfig.phoneNumbers.whatsapp}?text=${encoded}`;
 }

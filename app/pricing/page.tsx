@@ -4,7 +4,11 @@ import type { Metadata } from "next";
 import { AlertCircle, ArrowRight, Check } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import CTA from "@/components/CTA";
-import { contactConfig } from "@/config/contactConfig";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import {
+  contactConfig,
+  getPackageWhatsAppMessage,
+} from "@/config/contactConfig";
 import {
   mobileAndAutomationPackages,
   packageComparisonRows,
@@ -97,17 +101,25 @@ export default function PricingPage() {
                     <p key={t}>• {t}</p>
                   ))}
                 </div>
-                <Link
-                  href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
-                  className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-                    pkg.recommended
-                      ? "bg-[#635BFF] text-white hover:bg-[#4F46E5]"
-                      : "bg-[#101426] text-white hover:bg-[#635BFF]"
-                  }`}
-                >
-                  <span>{pkg.ctaLabel}</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                <div className="mt-5 space-y-2.5">
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
+                    className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                      pkg.recommended
+                        ? "bg-[#635BFF] text-white hover:bg-[#4F46E5]"
+                        : "bg-[#101426] text-white hover:bg-[#635BFF]"
+                    }`}
+                  >
+                    <span>{pkg.ctaLabel}</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                  <WhatsAppButton
+                    message={getPackageWhatsAppMessage(pkg)}
+                    label="Enquire on WhatsApp"
+                    variant="compact"
+                    className="w-full py-2.5"
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -148,13 +160,21 @@ export default function PricingPage() {
                     <p key={t}>• {t}</p>
                   ))}
                 </div>
-                <Link
-                  href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#101426] px-4 py-3 text-sm font-semibold text-white hover:bg-[#635BFF] transition-colors"
-                >
-                  <span>{pkg.ctaLabel}</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                <div className="mt-5 space-y-2.5">
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#101426] px-4 py-3 text-sm font-semibold text-white hover:bg-[#635BFF] transition-colors"
+                  >
+                    <span>{pkg.ctaLabel}</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                  <WhatsAppButton
+                    message={getPackageWhatsAppMessage(pkg)}
+                    label="Enquire on WhatsApp"
+                    variant="compact"
+                    className="w-full py-2.5"
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -208,6 +228,7 @@ export default function PricingPage() {
         description="Tell us about your product count, custom features, or integration goals and receive an itemized proposal."
         primaryLabel="Request Custom Quote"
         primaryHref="/contact"
+        whatsAppService="Pricing"
       />
     </div>
   );

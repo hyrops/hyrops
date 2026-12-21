@@ -1,7 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { contactConfig } from "@/config/contactConfig";
+import {
+  contactConfig,
+  WHATSAPP_DISPLAY_NUMBER,
+  WHATSAPP_MESSAGES,
+} from "@/config/contactConfig";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function Footer() {
   const office = contactConfig.offices[0];
@@ -35,6 +40,13 @@ export default function Footer() {
                 <Mail className="size-3.5 text-[#00C2A8]" aria-hidden="true" />
                 <span>{contactConfig.emails.info}</span>
               </a>
+              <WhatsAppButton
+                message={WHATSAPP_MESSAGES.general}
+                label={`WhatsApp: ${contactConfig.phoneNumbers.whatsappDisplay}`}
+                variant="link"
+                className="text-xs font-medium text-slate-300 hover:text-[#25D366] tabular-nums"
+                iconClassName="size-3.5 text-[#25D366] shrink-0"
+              />
               {contactConfig.phoneNumbers.primary && (
                 <a
                   href={`tel:${contactConfig.phoneNumbers.primary.replace(/\s+/g, "")}`}
@@ -114,6 +126,12 @@ export default function Footer() {
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-400">
           <p>© {currentYear} {contactConfig.brandName}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
+            <WhatsAppButton
+              message={WHATSAPP_MESSAGES.general}
+              variant="icon"
+              ariaLabel={`Chat with HYROPS on WhatsApp (${WHATSAPP_DISPLAY_NUMBER})`}
+              iconClassName="size-4"
+            />
             {contactConfig.socialLinks.map((social) => (
               <a
                 key={social.platform}

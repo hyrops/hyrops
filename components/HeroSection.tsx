@@ -7,13 +7,13 @@ import {
   ArrowRight,
   CheckCircle2,
   CreditCard,
-  MessageCircle,
   Plus,
   ShoppingBag,
   Sparkles,
   Store,
 } from "lucide-react";
-import { buildWhatsAppUrl, getWhatsAppPresetMessage } from "@/config/contactConfig";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { WHATSAPP_MESSAGES } from "@/config/contactConfig";
 import { demoStoreProducts } from "@/lib/solutionsData";
 
 const heroMiniProducts = demoStoreProducts.slice(0, 3);
@@ -35,8 +35,6 @@ export default function HeroSection() {
   const [cartCount, setCartCount] = useState(2);
   const [recentItem, setRecentItem] = useState<string>("Wayanad Green Cardamom");
   const [orderFlash, setOrderFlash] = useState(false);
-
-  const whatsappUrl = buildWhatsAppUrl(getWhatsAppPresetMessage("E-commerce Website"));
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -157,25 +155,12 @@ export default function HeroSection() {
                 <span>View Our Work</span>
               </Link>
 
-              {whatsappUrl ? (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-[#009B86] transition-colors hover:text-[#111827]"
-                >
-                  <MessageCircle className="size-4" aria-hidden="true" />
-                  <span>Chat With Us</span>
-                </a>
-              ) : (
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold text-[#009B86] transition-colors hover:text-[#111827]"
-                >
-                  <MessageCircle className="size-4" aria-hidden="true" />
-                  <span>Chat With Us</span>
-                </Link>
-              )}
+              <WhatsAppButton
+                message={WHATSAPP_MESSAGES.general}
+                label="Chat on WhatsApp"
+                variant="outline"
+                className="py-3.5 px-5"
+              />
             </motion.div>
 
             {/* Honest Key Capabilities Strip */}

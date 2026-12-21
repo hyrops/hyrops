@@ -27,13 +27,17 @@ import EcommerceDemo from "@/components/EcommerceDemo";
 import PortfolioGrid from "@/components/PortfolioGrid";
 import FaqAccordion from "@/components/FaqAccordion";
 import CTA from "@/components/CTA";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import {
   AnimatedTimeline,
   ScrollReveal,
   StaggerGrid,
   StaggerItem,
 } from "@/components/MotionPrimitives";
-import { contactConfig } from "@/config/contactConfig";
+import {
+  contactConfig,
+  getPackageWhatsAppMessage,
+} from "@/config/contactConfig";
 import {
   coreDivisions,
   mobileAndAutomationPackages,
@@ -479,17 +483,25 @@ export default function HomePage() {
                   ))}
                 </ul>
 
-                <Link
-                  href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
-                  className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-                    pkg.recommended
-                      ? "bg-[#635BFF] text-white hover:bg-[#4F46E5]"
-                      : "bg-[#101426] text-white hover:bg-[#635BFF]"
-                  }`}
-                >
-                  <span>{pkg.ctaLabel}</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                <div className="mt-6 space-y-2.5">
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
+                    className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                      pkg.recommended
+                        ? "bg-[#635BFF] text-white hover:bg-[#4F46E5]"
+                        : "bg-[#101426] text-white hover:bg-[#635BFF]"
+                    }`}
+                  >
+                    <span>{pkg.ctaLabel}</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                  <WhatsAppButton
+                    message={getPackageWhatsAppMessage(pkg)}
+                    label="Enquire on WhatsApp"
+                    variant="compact"
+                    className="w-full py-2.5"
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -528,13 +540,20 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF] hover:text-[#111827]"
-                >
-                  <span>{pkg.ctaLabel}</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E5E7EB]">
+                  <Link
+                    href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#635BFF] hover:text-[#111827]"
+                  >
+                    <span>{pkg.ctaLabel}</span>
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                  <WhatsAppButton
+                    message={getPackageWhatsAppMessage(pkg)}
+                    label="WhatsApp"
+                    variant="compact"
+                  />
+                </div>
               </div>
             ))}
           </div>

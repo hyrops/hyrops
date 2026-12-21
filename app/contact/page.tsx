@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactFormWithQuery from "@/components/ContactFormWithQuery";
-import { contactConfig } from "@/config/contactConfig";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { contactConfig, WHATSAPP_MESSAGES } from "@/config/contactConfig";
 
 export const metadata: Metadata = {
   title: "Contact HYROPS | Start Your Website, App or Automation Project",
@@ -88,6 +89,21 @@ export default function ContactPage() {
                       <span>{contactConfig.phoneNumbers.primary}</span>
                     </a>
                   )}
+                </div>
+
+                <div className="border-t border-[#E5E7EB] pt-4 space-y-2.5">
+                  <p className="text-xs font-mono uppercase tracking-wider text-[#64748B]">
+                    Official Business WhatsApp
+                  </p>
+                  <WhatsAppButton
+                    message={WHATSAPP_MESSAGES.general}
+                    label={`Chat on WhatsApp (${contactConfig.phoneNumbers.whatsappDisplay})`}
+                    variant="primary"
+                    className="w-full"
+                  />
+                  <p className="text-xs leading-relaxed text-[#64748B]">
+                    Opens WhatsApp with a prefilled message so you can review and press Send.
+                  </p>
                 </div>
               </div>
 

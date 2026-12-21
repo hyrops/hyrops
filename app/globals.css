@@ -76,13 +76,34 @@ h1, h2, h3, .font-display {
   will-change: transform;
 }
 
+@keyframes whatsappPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse-ring {
+  animation: whatsappPulseRing 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .hero-mesh-a,
-  .hero-mesh-b {
+  .hero-mesh-b,
+  .whatsapp-pulse-ring {
     animation: none;
   }
 
