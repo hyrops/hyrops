@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: [
+    "ais-dev-g735m267eqpy2v64dgwxwt-53923245042.asia-southeast1.run.app",
+  ],
   images: {
     unoptimized: true,
   },
