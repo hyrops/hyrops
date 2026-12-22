@@ -148,7 +148,7 @@ export default function WebsiteScene({ showPicker = false }: { showPicker?: bool
               key={business.tab}
               exit={{ opacity: 0, y: "-1em" }}
               transition={{ duration: 0.25 }}
-              className="relative h-[25.2em]"
+              className="relative h-[25.2em] overflow-hidden"
             >
               <motion.div
                 initial={{ y: "-3em" }}
