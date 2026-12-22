@@ -165,24 +165,24 @@ export default function BusinessSolutionsPage() {
   };
 
   return (
-    <div className="bg-[#FAF9FF]">
+    <div className="bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-[#E6E3F2] bg-gradient-to-br from-white via-[#F6F3FF] to-[#E8DFFF]/70 pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-white via-ice to-ice/70 pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Business Solutions" }]} />
 
           <div className="mt-4 grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+              <p className="font-display text-sm font-bold text-brand">
                 Business Solutions · Starting at ₹6,999
               </p>
-              <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-[#0F1021] sm:text-5xl lg:text-6xl text-balance leading-[1.06]">
+              <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance leading-[1.06]">
                 Your Business Deserves a Strong Digital Presence.
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5C5F7A] sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 From neighborhood supermarkets and boutiques to growing D2C brands, we build fast
                 websites, online stores, CRM systems, and WhatsApp automation engineered for daily
                 enquiries and real orders.
@@ -191,7 +191,7 @@ export default function BusinessSolutionsPage() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/contact?service=Business+Website"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#09091B] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#09091B]/15 transition-all hover:bg-[#632BDB]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-navy px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-navy/15 transition-all hover:bg-brand"
                 >
                   <span>Start Your Website</span>
                   <ArrowRight className="size-4" aria-hidden="true" />
@@ -204,13 +204,13 @@ export default function BusinessSolutionsPage() {
                 />
               </div>
 
-              <p className="mt-6 text-xs text-[#5C5F7A]">
+              <p className="mt-6 text-xs text-muted">
                 Starter Website ₹6,999 · Business Website ₹7,999 · E-commerce ₹14,999+ · Automation ₹4,999+
               </p>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[2rem] border border-[#E6E3F2] bg-white p-2.5 shadow-2xl shadow-[#09091B]/12">
+              <div className="overflow-hidden rounded-[2rem] border border-border bg-white p-2.5 shadow-2xl shadow-navy/12">
                 <div className="aspect-[4/3] overflow-hidden rounded-[1.5rem]">
                   <img
                     src="/images/demo-supermarket.jpg"
@@ -228,10 +228,10 @@ export default function BusinessSolutionsPage() {
       <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+            <p className="font-display text-sm font-bold text-brand">
               Core Capabilities
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
               Built to convert visitors into direct enquiries and orders.
             </h2>
           </ScrollReveal>
@@ -243,23 +243,23 @@ export default function BusinessSolutionsPage() {
                 <StaggerItem key={card.title}>
                   <Link
                     href={card.href}
-                    className="group flex h-full flex-col rounded-3xl border border-[#E6E3F2] bg-white p-6 transition-all hover:border-[#632BDB]/45 hover:shadow-lg"
+                    className="group flex h-full flex-col rounded-3xl border border-border bg-white p-6 transition-all hover:border-brand/45 hover:shadow-lg"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#E8DFFF]/75 text-[#632BDB] group-hover:bg-[#632BDB] group-hover:text-white transition-colors">
+                      <span className="inline-flex size-10 items-center justify-center rounded-xl bg-ice/75 text-brand group-hover:bg-brand group-hover:text-white transition-colors">
                         <Icon className="size-5" aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-[11px] font-bold text-[#632BDB] tabular-nums">
+                      <span className="font-mono text-xs font-bold text-brand tabular-nums">
                         {card.price}
                       </span>
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-bold text-[#0F1021]">
+                    <h3 className="mt-4 font-display text-lg font-bold text-foreground">
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#5C5F7A] flex-1">
+                    <p className="mt-2 text-xs leading-relaxed text-muted flex-1">
                       {card.description}
                     </p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#632BDB]">
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
                       <span>Explore</span>
                       <ArrowRight className="size-3.5" aria-hidden="true" />
                     </span>
@@ -272,16 +272,16 @@ export default function BusinessSolutionsPage() {
       </section>
 
       {/* Interactive E-commerce Store Simulator */}
-      <section className="bg-white py-20 sm:py-24 border-y border-[#E6E3F2] px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-20 sm:py-24 border-y border-border px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal className="max-w-2xl mb-10">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+            <p className="font-display text-sm font-bold text-brand">
               Interactive Store Demo
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
               Try how your customers will browse, add to cart, and place orders.
             </h2>
-            <p className="mt-2 text-sm text-[#5C5F7A]">
+            <p className="mt-2 text-sm text-muted">
               Simulated storefront experience — switch to the Admin Orders tab after placing a demo order. No real payment is processed.
             </p>
           </ScrollReveal>
@@ -293,13 +293,13 @@ export default function BusinessSolutionsPage() {
       <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal className="max-w-2xl mb-12">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+            <p className="font-display text-sm font-bold text-brand">
               Business Packages
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
               Transparent starting prices in INR.
             </h2>
-            <p className="mt-2 text-sm text-[#5C5F7A]">
+            <p className="mt-2 text-sm text-muted">
               Starter (₹6,999) and Business (₹7,999) packages include first-year domain registration (subject to availability) and hosting; annual renewal applies after year one.
             </p>
           </ScrollReveal>
@@ -310,30 +310,30 @@ export default function BusinessSolutionsPage() {
                 key={pkg.id}
                 className={`flex flex-col rounded-3xl border p-6 ${
                   pkg.recommended
-                    ? "border-[#632BDB] bg-white shadow-xl shadow-[#632BDB]/10 ring-1 ring-[#632BDB]/20"
-                    : "border-[#E6E3F2] bg-white"
+                    ? "border-brand bg-white shadow-xl shadow-brand/10 ring-1 ring-brand/20"
+                    : "border-border bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold text-[#0F1021]">{pkg.name}</h3>
+                  <h3 className="font-display text-lg font-bold text-foreground">{pkg.name}</h3>
                   {pkg.recommended && (
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#632BDB]">
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand">
                       Popular
                     </span>
                   )}
                 </div>
                 <div className="mt-4">
                   {pkg.pricePrefix && (
-                    <span className="block font-mono text-[11px] text-[#5C5F7A]">{pkg.pricePrefix}</span>
+                    <span className="block font-mono text-xs text-muted">{pkg.pricePrefix}</span>
                   )}
-                  <span className="font-mono text-3xl font-bold text-[#0F1021] tabular-nums">{pkg.price}</span>
-                  <p className="mt-1 text-xs text-[#5C5F7A]">{pkg.priceLabel}</p>
+                  <span className="font-mono text-3xl font-bold text-foreground tabular-nums">{pkg.price}</span>
+                  <p className="mt-1 text-xs text-muted">{pkg.priceLabel}</p>
                 </div>
-                <p className="mt-3 text-sm text-[#5C5F7A] leading-relaxed">{pkg.summary}</p>
-                <ul className="mt-5 space-y-2 border-t border-[#E6E3F2] pt-5 text-xs text-[#0F1021]/90 flex-1">
+                <p className="mt-3 text-sm text-muted leading-relaxed">{pkg.summary}</p>
+                <ul className="mt-5 space-y-2 border-t border-border pt-5 text-xs text-foreground/90 flex-1">
                   {pkg.includes.map((inc) => (
                     <li key={inc} className="flex items-start gap-2">
-                      <Check className="size-3.5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
+                      <Check className="size-3.5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{inc}</span>
                     </li>
                   ))}
@@ -343,8 +343,8 @@ export default function BusinessSolutionsPage() {
                     href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`}
                     className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
                       pkg.recommended
-                        ? "bg-[#632BDB] text-white hover:bg-[#5220C2]"
-                        : "bg-[#09091B] text-white hover:bg-[#632BDB]"
+                        ? "bg-brand text-white hover:bg-brand-hover"
+                        : "bg-navy text-white hover:bg-brand"
                     }`}
                   >
                     <span>{pkg.ctaLabel}</span>
@@ -364,22 +364,22 @@ export default function BusinessSolutionsPage() {
           {/* Automation & Mobile strip */}
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {mobileAndAutomationPackages.map((pkg) => (
-              <div key={pkg.id} className="rounded-3xl border border-[#E6E3F2] bg-white p-6 flex flex-col">
+              <div key={pkg.id} className="rounded-3xl border border-border bg-white p-6 flex flex-col">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#632BDB]">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand">
                       {pkg.category === "mobile" ? "Mobile App" : "Automation"}
                     </p>
-                    <h3 className="mt-1 font-display text-lg font-bold text-[#0F1021]">{pkg.name}</h3>
+                    <h3 className="mt-1 font-display text-lg font-bold text-foreground">{pkg.name}</h3>
                   </div>
                   <div className="text-right shrink-0">
-                    <span className="block font-mono text-[10px] text-[#5C5F7A]">{pkg.pricePrefix}</span>
-                    <span className="font-mono text-xl font-bold text-[#0F1021] tabular-nums">{pkg.price}</span>
+                    <span className="block font-mono text-xs text-muted">{pkg.pricePrefix}</span>
+                    <span className="font-mono text-xl font-bold text-foreground tabular-nums">{pkg.price}</span>
                   </div>
                 </div>
-                <p className="mt-2.5 text-sm text-[#5C5F7A] flex-1">{pkg.summary}</p>
-                <div className="mt-4 pt-3 border-t border-[#E6E3F2] flex items-center justify-between">
-                  <Link href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`} className="text-xs font-semibold text-[#632BDB] hover:underline">
+                <p className="mt-2.5 text-sm text-muted flex-1">{pkg.summary}</p>
+                <div className="mt-4 pt-3 border-t border-border flex items-center justify-between">
+                  <Link href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`} className="text-xs font-semibold text-brand hover:underline">
                     Get Started →
                   </Link>
                   <WhatsAppButton message={getPackageWhatsAppMessage(pkg)} label="WhatsApp" variant="compact" />
@@ -389,42 +389,42 @@ export default function BusinessSolutionsPage() {
           </div>
 
           {/* Comparison table */}
-          <div className="mt-12 overflow-x-auto rounded-3xl border border-[#E6E3F2] bg-white">
+          <div className="mt-12 overflow-x-auto rounded-3xl border border-border bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FAF9FF] border-b border-[#E6E3F2]">
-                <tr className="text-xs font-mono uppercase tracking-wider text-[#5C5F7A]">
+              <thead className="bg-background border-b border-border">
+                <tr className="text-xs font-mono uppercase tracking-wider text-muted">
                   <th className="py-3.5 px-5">Feature</th>
                   <th className="py-3.5 px-4">Starter (₹6,999)</th>
-                  <th className="py-3.5 px-4 text-[#632BDB]">Business (₹7,999)</th>
+                  <th className="py-3.5 px-4 text-brand">Business (₹7,999)</th>
                   <th className="py-3.5 px-5">E-commerce (₹14,999+)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E3F2]">
+              <tbody className="divide-y divide-border">
                 {packageComparisonRows.map((row) => (
                   <tr key={row.feature}>
-                    <td className="py-3 px-5 font-medium text-[#0F1021]">{row.feature}</td>
-                    <td className="py-3 px-4 text-[#5C5F7A]">{row.starter}</td>
-                    <td className="py-3 px-4 font-semibold text-[#0F1021]">{row.business}</td>
-                    <td className="py-3 px-5 text-[#0F1021]">{row.ecommerce}</td>
+                    <td className="py-3 px-5 font-medium text-foreground">{row.feature}</td>
+                    <td className="py-3 px-4 text-muted">{row.starter}</td>
+                    <td className="py-3 px-4 font-semibold text-foreground">{row.business}</td>
+                    <td className="py-3 px-5 text-foreground">{row.ecommerce}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-[#E6E3F2] bg-white p-5 flex items-start gap-3">
-            <CheckCircle2 className="size-5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-xs leading-relaxed text-[#5C5F7A]">
-              <strong className="text-[#0F1021]">Third-party &amp; renewal disclosures:</strong> Payment gateway transaction fees, SMS/WhatsApp Business API charges, Google Play ($25) &amp; Apple Developer ($99/yr) fees, ad spend, and post-Year-1 domain &amp; hosting renewals are billed separately by their respective providers.
+          <div className="mt-6 rounded-2xl border border-border bg-white p-5 flex items-start gap-3">
+            <CheckCircle2 className="size-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-xs leading-relaxed text-muted">
+              <strong className="text-foreground">Third-party &amp; renewal disclosures:</strong> Payment gateway transaction fees, SMS/WhatsApp Business API charges, Google Play ($25) &amp; Apple Developer ($99/yr) fees, ad spend, and post-Year-1 domain &amp; hosting renewals are billed separately by their respective providers.
             </p>
           </div>
         </div>
       </section>
 
       {/* FAQs */}
-      <section className="bg-white py-20 border-t border-[#E6E3F2] px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-20 border-t border-border px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-center font-display text-3xl font-extrabold text-[#0F1021] mb-10">
+          <h2 className="text-center font-display text-3xl font-extrabold text-foreground mb-10">
             Business Solutions FAQs
           </h2>
           <FaqAccordion items={businessFaqs} />

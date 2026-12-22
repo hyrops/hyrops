@@ -30,17 +30,17 @@ const values = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#FAF9FF]">
-      <section className="border-b border-[#E6E3F2] bg-white pt-10 pb-16 sm:pt-14 sm:pb-20">
+    <div className="bg-background">
+      <section className="border-b border-border bg-white pt-10 pb-16 sm:pt-14 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "About" }]} />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+          <p className="font-display text-sm font-bold text-brand">
             About HYROPS
           </p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-[#0F1021] sm:text-5xl text-balance">
+          <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl text-balance">
             Your Vision. Our Creativity. Digital Excellence.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#5C5F7A] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Based near Technopark in Thiruvananthapuram, Kerala, HYROPS partners with local shops,
             D2C brands, schools, growing teams, and families to build reliable websites, mobile apps,
             CRM software, digital marketing campaigns, and celebration invitations.
@@ -55,39 +55,39 @@ export default function AboutPage() {
               <Link
                 key={div.href}
                 href={div.href}
-                className="group rounded-3xl border border-[#E6E3F2] bg-white p-6 hover:border-[#632BDB]/45 transition-all hover:shadow-md"
+                className="group rounded-3xl border border-border bg-white p-6 hover:border-brand/45 transition-all hover:shadow-md"
               >
-                <p className="font-mono text-xs font-semibold text-[#632BDB]">Division {div.num}</p>
-                <h2 className="mt-2 font-display text-xl font-bold text-[#0F1021] group-hover:text-[#632BDB] transition-colors">
+                <p className="font-mono text-xs font-semibold text-brand">Division {div.num}</p>
+                <h2 className="mt-2 font-display text-xl font-bold text-foreground group-hover:text-brand transition-colors">
                   {div.title}
                 </h2>
-                <p className="mt-2 text-sm text-[#5C5F7A]">{div.desc}</p>
+                <p className="mt-2 text-sm text-muted">{div.desc}</p>
               </Link>
             ))}
           </div>
 
-          <h2 className="font-display text-3xl font-extrabold text-[#0F1021] mb-8">How We Work With Clients</h2>
+          <h2 className="font-display text-3xl font-extrabold text-foreground mb-8">How We Work With Clients</h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
-              <div key={v.title} className="rounded-3xl border border-[#E6E3F2] bg-white p-6">
-                <CheckCircle2 className="size-5 text-[#632BDB]" aria-hidden="true" />
-                <h3 className="mt-3 font-display text-lg font-bold text-[#0F1021]">{v.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#5C5F7A]">{v.description}</p>
+              <div key={v.title} className="rounded-3xl border border-border bg-white p-6">
+                <CheckCircle2 className="size-5 text-brand" aria-hidden="true" />
+                <h3 className="mt-3 font-display text-lg font-bold text-foreground">{v.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted">{v.description}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 rounded-3xl border border-[#E6E3F2] bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-12 rounded-3xl border border-border bg-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <MapPin className="size-5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
+              <MapPin className="size-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <h3 className="font-display text-base font-bold text-[#0F1021]">Thiruvananthapuram Office</h3>
-                <p className="text-sm text-[#5C5F7A]">
+                <h3 className="font-display text-base font-bold text-foreground">Thiruvananthapuram Office</h3>
+                <p className="text-sm text-muted">
                   Janvi Building, Technopark Road, Kazhakkoottam, Thiruvananthapuram, Kerala 695582, India
                 </p>
               </div>
             </div>
-            <Link href="/contact" className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[#632BDB]">
+            <Link href="/contact" className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
               <span>Contact Us</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>

@@ -19,9 +19,8 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
   {
-    label: "Website Development",
+    label: "Websites",
     href: "/website-development",
     children: [
       { label: "Business Websites", description: "Starter ₹6,999 · Business ₹7,999", href: "/website-development#pricing" },
@@ -30,7 +29,7 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    label: "App Development",
+    label: "Apps",
     href: "/app-development",
     children: [
       { label: "Android & iOS Apps", description: "Starter mobile apps from ₹15,000", href: "/app-development" },
@@ -49,7 +48,7 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    label: "Digital Marketing",
+    label: "Marketing",
     href: "/digital-marketing",
     children: [
       { label: "Marketing Plans", description: "Starting from ₹3,999/month", href: "/digital-marketing#pricing" },
@@ -59,7 +58,7 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    label: "Event Websites",
+    label: "Events",
     href: "/event-websites",
     children: [
       { label: "Wedding Invitations", description: "Basic ₹999 · Luxury ₹2,999", href: "/event-websites#templates" },
@@ -109,34 +108,33 @@ export default function Navbar() {
       className={`sticky top-0 z-50 transition-all duration-300 ${
         isDarkPage
           ? scrolled
-            ? "border-b border-white/10 bg-[#09091B]/90 backdrop-blur-xl shadow-lg shadow-black/20"
-            : "border-b border-white/8 bg-[#09091B]/78 backdrop-blur-md"
+            ? "border-b border-white/10 bg-navy/90 backdrop-blur-xl shadow-lg shadow-black/20"
+            : "border-b border-white/8 bg-navy/78 backdrop-blur-md"
           : scrolled
-          ? "border-b border-[#E6E3F2] bg-[#FAF9FF]/92 backdrop-blur-xl shadow-sm shadow-[#09091B]/[0.04]"
-          : "border-b border-transparent bg-[#FAF9FF]/84 backdrop-blur-md"
+          ? "border-b border-border bg-white/95 backdrop-blur-xl shadow-sm shadow-navy/[0.04]"
+          : "border-b border-transparent bg-white backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-[74px] max-w-[1480px] items-center justify-between gap-3 px-4 sm:px-6 xl:px-8">
         {/* Brand mark */}
         <Link
           href="/"
-          className="flex items-center shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#632BDB]"
+          className="flex items-center shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           onClick={() => {
             setMobileOpen(false);
             setOpenDropdown(null);
           }}
         >
           <img
-            src={isDarkPage ? "/logo-white.svg" : "/logo.svg"}
-            alt="HYROPS"
-            width={132}
-            height={30}
-            decoding="async"
-            className="h-7 w-auto object-contain"
+            src={isDarkPage ? "/logo-white.png" : "/logo.png"}
+            alt="HYROPS IT Services"
+            width={163}
+            height={40}
+            className="h-10 w-auto"
           />
         </Link>
 
-        {/* Desktop 9-item navigation (xl+) */}
+        {/* Desktop navigation (xl+) */}
         <nav
           className="hidden xl:flex items-center gap-0.5"
           aria-label="Main navigation"
@@ -152,19 +150,20 @@ export default function Navbar() {
                 key={item.href}
                 className="relative"
                 onMouseEnter={() => hasChildren && setOpenDropdown(item.label)}
+                onFocus={() => setOpenDropdown(hasChildren ? item.label : null)}
               >
                 <div className="flex items-center">
                   <Link
                     href={item.href}
                     onClick={() => setOpenDropdown(null)}
-                    className={`inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    className={`inline-flex items-center gap-1 rounded-xl px-3 py-2 text-[15px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                       isDarkPage
                         ? active
                           ? "text-white bg-white/12"
                           : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
                         : active
-                        ? "text-[#632BDB] bg-[#632BDB]/[0.08] font-semibold"
-                        : "text-[#0F1021]/80 hover:text-[#0F1021] hover:bg-[#E8DFFF]/45"
+                        ? "text-brand bg-brand/[0.08] font-semibold"
+                        : "text-foreground/80 hover:text-foreground hover:bg-ice/45"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -189,8 +188,8 @@ export default function Navbar() {
                       <div
                         className={`rounded-2xl border p-2 shadow-xl ${
                           isDarkPage
-                            ? "border-white/10 bg-[#12122A] shadow-black/40"
-                            : "border-[#E6E3F2] bg-white shadow-[#09091B]/10"
+                            ? "border-white/10 bg-navy-surface shadow-black/40"
+                            : "border-border bg-white shadow-navy/10"
                         }`}
                       >
                         {item.children!.map((child) => (
@@ -201,19 +200,19 @@ export default function Navbar() {
                             className={`block rounded-xl px-3.5 py-2.5 transition-colors ${
                               isDarkPage
                                 ? "hover:bg-white/[0.07]"
-                                : "hover:bg-[#FAF9FF]"
+                                : "hover:bg-background"
                             }`}
                           >
                             <span
                               className={`block text-xs font-semibold ${
-                                isDarkPage ? "text-white" : "text-[#0F1021]"
+                                isDarkPage ? "text-white" : "text-foreground"
                               }`}
                             >
                               {child.label}
                             </span>
                             <span
-                              className={`block text-[11px] mt-0.5 ${
-                                isDarkPage ? "text-slate-400" : "text-[#5C5F7A]"
+                              className={`block text-xs mt-0.5 ${
+                                isDarkPage ? "text-slate-400" : "text-muted"
                               }`}
                             >
                               {child.description}
@@ -233,13 +232,13 @@ export default function Navbar() {
         <div className="hidden xl:flex items-center shrink-0">
           <Link
             href="/contact"
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-semibold transition-all whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[15px] font-bold transition-all whitespace-nowrap shrink-0 ${
               isDarkPage
-                ? "bg-[#632BDB] text-white shadow-lg shadow-[#632BDB]/30 hover:bg-[#7A45E8]"
-                : "bg-[#09091B] text-white shadow-sm shadow-[#09091B]/15 hover:bg-[#632BDB]"
+                ? "bg-sky text-navy hover:bg-white"
+                : "bg-marigold text-navy hover:bg-navy hover:text-white"
             }`}
           >
-            <span>Start Project</span>
+            <span>Start a project</span>
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         </div>
@@ -253,7 +252,7 @@ export default function Navbar() {
           className={`xl:hidden inline-flex size-11 items-center justify-center rounded-xl border transition-colors ${
             isDarkPage
               ? "border-white/15 text-white hover:bg-white/10"
-              : "border-[#E6E3F2] text-[#0F1021] hover:bg-[#E8DFFF]/40"
+              : "border-border text-foreground hover:bg-ice/40"
           }`}
         >
           {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -270,8 +269,8 @@ export default function Navbar() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className={`xl:hidden overflow-y-auto max-h-[calc(100vh-74px)] border-t ${
               isDarkPage
-                ? "border-white/10 bg-[#09091B]"
-                : "border-[#E6E3F2] bg-[#FAF9FF]"
+                ? "border-white/10 bg-navy"
+                : "border-border bg-background"
             }`}
           >
             <div className="px-4 py-4 space-y-1">
@@ -292,8 +291,8 @@ export default function Navbar() {
                               ? "bg-white/12 text-white"
                               : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
                             : active
-                            ? "bg-[#632BDB]/10 text-[#632BDB]"
-                            : "text-[#0F1021] hover:bg-[#E8DFFF]/45"
+                            ? "bg-brand/10 text-brand"
+                            : "text-foreground hover:bg-ice/45"
                         }`}
                       >
                         {item.label}
@@ -309,7 +308,7 @@ export default function Navbar() {
                           className={`inline-flex size-11 items-center justify-center rounded-xl transition-colors ${
                             isDarkPage
                               ? "text-slate-300 hover:bg-white/[0.06]"
-                              : "text-[#5C5F7A] hover:bg-[#E8DFFF]/45"
+                              : "text-muted hover:bg-ice/45"
                           }`}
                         >
                           <ChevronDown
@@ -320,7 +319,7 @@ export default function Navbar() {
                       )}
                     </div>
                     {hasChildren && expanded && (
-                      <div className="ml-4 mt-1 mb-2 space-y-1 border-l border-[#E6E3F2]/70 pl-3">
+                      <div className="ml-4 mt-1 mb-2 space-y-1 border-l border-border/70 pl-3">
                         {item.children!.map((child) => (
                           <Link
                             key={child.label}
@@ -329,11 +328,11 @@ export default function Navbar() {
                             className={`block rounded-xl px-3 py-2 text-xs transition-colors ${
                               isDarkPage
                                 ? "text-slate-300 hover:bg-white/[0.06] hover:text-white"
-                                : "text-[#5C5F7A] hover:bg-white hover:text-[#0F1021]"
+                                : "text-muted hover:bg-white hover:text-foreground"
                             }`}
                           >
                             <span className="font-semibold block">{child.label}</span>
-                            <span className="text-[11px] opacity-80">{child.description}</span>
+                            <span className="text-xs opacity-80">{child.description}</span>
                           </Link>
                         ))}
                       </div>
@@ -342,11 +341,11 @@ export default function Navbar() {
                 );
               })}
 
-              <div className={`pt-3 mt-2 border-t ${isDarkPage ? "border-white/10" : "border-[#E6E3F2]"}`}>
+              <div className={`pt-3 mt-2 border-t ${isDarkPage ? "border-white/10" : "border-border"}`}>
                 <Link
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#632BDB] px-5 text-sm font-semibold text-white hover:bg-[#5220C2] transition-colors"
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover transition-colors"
                 >
                   <span>Start a Project</span>
                   <ArrowRight className="size-4" aria-hidden="true" />

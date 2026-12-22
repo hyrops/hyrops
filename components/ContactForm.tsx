@@ -255,31 +255,31 @@ export default function ContactForm({
   };
 
   const inputBase = (hasError: boolean) =>
-    `w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0F1021] outline-none transition placeholder:text-slate-400 focus-visible:ring-2 ${
+    `w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-foreground outline-none transition placeholder:text-slate-400 focus-visible:ring-2 ${
       hasError
         ? "border-rose-400 focus-visible:border-rose-500 focus-visible:ring-rose-100"
-        : "border-[#E6E3F2] focus-visible:border-[#632BDB] focus-visible:ring-[#632BDB]/15"
+        : "border-border focus-visible:border-brand focus-visible:ring-brand/15"
     }`;
 
   return (
-    <div className="rounded-3xl border border-[#E6E3F2] bg-white p-6 sm:p-8 shadow-sm">
+    <div className="rounded-3xl border border-border bg-white p-6 sm:p-8 shadow-sm">
       {isSubmitted ? (
         <div className="py-8 text-center">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#E8DFFF] text-[#632BDB]">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-ice text-brand">
             <CheckCircle2 className="size-8" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 font-display text-2xl font-bold text-[#0F1021]">
+          <h3 className="mt-4 font-display text-2xl font-bold text-foreground">
             Thank you, {formData.name}.
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5C5F7A]">
-            Your enquiry regarding <strong className="text-[#0F1021]">{formData.service}</strong> has been sent to our team. We will reply at{" "}
-            <strong className="text-[#0F1021]">{formData.email}</strong>.
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
+            Your enquiry regarding <strong className="text-foreground">{formData.service}</strong> has been sent to our team. We will reply at{" "}
+            <strong className="text-foreground">{formData.email}</strong>.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-xl bg-[#09091B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#632BDB] transition-colors"
+              className="rounded-xl bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand transition-colors"
             >
               Send Another Enquiry
             </button>
@@ -288,7 +288,7 @@ export default function ContactForm({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("whatsapp_click", { service: formData.service || "contact_success" })}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#189446]"
+              className="inline-flex items-center gap-2 rounded-xl bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white hover:bg-whatsapp-hover"
             >
               <WhatsAppIcon className="size-4 shrink-0" />
               <span>Open in WhatsApp</span>
@@ -297,9 +297,9 @@ export default function ContactForm({
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate>
-          <div className="mb-6 border-b border-[#E6E3F2] pb-4">
-            <h3 className="font-display text-xl font-bold text-[#0F1021]">{heading}</h3>
-            <p className="mt-1 text-sm text-[#5C5F7A]">{subheading}</p>
+          <div className="mb-6 border-b border-border pb-4">
+            <h3 className="font-display text-xl font-bold text-foreground">{heading}</h3>
+            <p className="mt-1 text-sm text-muted">{subheading}</p>
           </div>
 
           <div className="hidden" aria-hidden="true">
@@ -330,7 +330,7 @@ export default function ContactForm({
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="contact-name" className="block text-sm font-medium text-[#0F1021]">
+              <label htmlFor="contact-name" className="block text-sm font-medium text-foreground">
                 Name <span className="text-rose-600">*</span>
               </label>
               <input
@@ -348,8 +348,8 @@ export default function ContactForm({
             </div>
 
             <div>
-              <label htmlFor="contact-company" className="block text-sm font-medium text-[#0F1021]">
-                Business / Event Name <span className="text-[#5C5F7A] font-normal">(Optional)</span>
+              <label htmlFor="contact-company" className="block text-sm font-medium text-foreground">
+                Business / Event Name <span className="text-muted font-normal">(Optional)</span>
               </label>
               <input
                 id="contact-company"
@@ -363,7 +363,7 @@ export default function ContactForm({
             </div>
 
             <div>
-              <label htmlFor="contact-phone" className="block text-sm font-medium text-[#0F1021]">
+              <label htmlFor="contact-phone" className="block text-sm font-medium text-foreground">
                 Phone / WhatsApp <span className="text-rose-600">*</span>
               </label>
               <input
@@ -381,7 +381,7 @@ export default function ContactForm({
             </div>
 
             <div>
-              <label htmlFor="contact-email" className="block text-sm font-medium text-[#0F1021]">
+              <label htmlFor="contact-email" className="block text-sm font-medium text-foreground">
                 Email <span className="text-rose-600">*</span>
               </label>
               <input
@@ -400,7 +400,7 @@ export default function ContactForm({
 
             {!compact && (
               <div>
-                <label htmlFor="contact-location" className="block text-sm font-medium text-[#0F1021]">
+                <label htmlFor="contact-location" className="block text-sm font-medium text-foreground">
                   City / Location <span className="text-rose-600">*</span>
                 </label>
                 <input
@@ -418,7 +418,7 @@ export default function ContactForm({
             )}
 
             <div className={compact ? "sm:col-span-2" : ""}>
-              <label htmlFor="contact-service" className="block text-sm font-medium text-[#0F1021]">
+              <label htmlFor="contact-service" className="block text-sm font-medium text-foreground">
                 Service Category <span className="text-rose-600">*</span>
               </label>
               <select
@@ -441,8 +441,8 @@ export default function ContactForm({
 
             {!compact && (
               <div className="sm:col-span-2">
-                <label htmlFor="contact-budget" className="block text-sm font-medium text-[#0F1021]">
-                  Estimated Budget <span className="text-[#5C5F7A] font-normal">(Optional)</span>
+                <label htmlFor="contact-budget" className="block text-sm font-medium text-foreground">
+                  Estimated Budget <span className="text-muted font-normal">(Optional)</span>
                 </label>
                 <select
                   id="contact-budget"
@@ -463,7 +463,7 @@ export default function ContactForm({
           </div>
 
           <div className="mt-5">
-            <label htmlFor="contact-message" className="block text-sm font-medium text-[#0F1021]">
+            <label htmlFor="contact-message" className="block text-sm font-medium text-foreground">
               Project / Event Details <span className="text-rose-600">*</span>
             </label>
             <textarea
@@ -483,7 +483,7 @@ export default function ContactForm({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#632BDB] px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-[#632BDB]/20 transition-colors hover:bg-[#5220C2] disabled:opacity-60"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-brand/20 transition-colors hover:bg-brand-hover disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
@@ -503,7 +503,7 @@ export default function ContactForm({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("whatsapp_click", { service: formData.service || "contact_form" })}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#189446]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-hover"
             >
               <WhatsAppIcon className="size-4 shrink-0" />
               <span>Open in WhatsApp</span>

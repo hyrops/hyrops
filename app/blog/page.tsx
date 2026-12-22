@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <div className="bg-[#FAF9FF]">
-      <section className="border-b border-[#E6E3F2] bg-white pt-10 pb-14">
+    <div className="bg-background">
+      <section className="border-b border-border bg-white pt-10 pb-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Blog" }]} />
-          <h1 className="mt-3 font-display text-4xl font-extrabold text-[#0F1021]">Guides &amp; Insights</h1>
-          <p className="mt-3 max-w-2xl text-base text-[#5C5F7A]">
+          <h1 className="mt-3 font-display text-4xl font-extrabold text-foreground">Guides &amp; Insights</h1>
+          <p className="mt-3 max-w-2xl text-base text-muted">
             Practical checklists for business owners, couples planning digital invitations, and teams scaling online marketing and automation.
           </p>
         </div>

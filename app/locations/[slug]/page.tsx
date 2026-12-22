@@ -29,15 +29,15 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
   if (!loc) notFound();
 
   return (
-    <div className="bg-[#FAF9FF]">
-      <section className="border-b border-[#E6E3F2] bg-white pt-10 pb-16">
+    <div className="bg-background">
+      <section className="border-b border-border bg-white pt-10 pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Locations", href: "/locations" }, { label: loc.city }]} />
-          <h1 className="mt-3 font-display text-4xl font-extrabold text-[#0F1021] sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl font-extrabold text-foreground sm:text-5xl">
             Digital Solutions in {loc.city}
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-[#5C5F7A]">{loc.summary}</p>
-          <Link href="/contact" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#632BDB] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#5220C2]">
+          <p className="mt-4 max-w-2xl text-base text-muted">{loc.summary}</p>
+          <Link href="/contact" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-hover">
             <span>Start a Project</span>
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
@@ -46,9 +46,9 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {loc.highlights.map((h) => (
-            <div key={h} className="rounded-3xl border border-[#E6E3F2] bg-white p-6">
-              <CheckCircle2 className="size-5 text-[#632BDB]" aria-hidden="true" />
-              <p className="mt-3 font-display text-base font-bold text-[#0F1021]">{h}</p>
+            <div key={h} className="rounded-3xl border border-border bg-white p-6">
+              <CheckCircle2 className="size-5 text-brand" aria-hidden="true" />
+              <p className="mt-3 font-display text-base font-bold text-foreground">{h}</p>
             </div>
           ))}
         </div>

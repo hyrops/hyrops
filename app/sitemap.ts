@@ -7,7 +7,6 @@ import { localLandingPages } from "@/lib/localPagesData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = contactConfig.websiteUrl;
-  const now = new Date();
 
   const staticRoutes = [
     "",
@@ -31,7 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: now,
     changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
     priority:
       route === ""
@@ -50,14 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const serviceRoutes = serviceSubpages.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: service.division === "Primary" ? 0.85 : 0.75,
   }));
 
   const solutionRoutes = solutionSubpages.map((solution) => ({
     url: `${baseUrl}/solutions/${solution.slug}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -71,7 +67,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const localRoutes = localLandingPages.map((loc) => ({
     url: `${baseUrl}/locations/${loc.slug}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

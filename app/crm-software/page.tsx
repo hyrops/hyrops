@@ -10,34 +10,36 @@ import {
   Settings,
   Users,
 } from "lucide-react";
-import Breadcrumb from "@/components/Breadcrumb";
+import DivisionHero from "@/components/DivisionHero";
+import JsonLd from "@/components/JsonLd";
 import PortfolioGrid from "@/components/PortfolioGrid";
 import FaqAccordion from "@/components/FaqAccordion";
 import ContactForm from "@/components/ContactForm";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import { contactConfig, WHATSAPP_MESSAGES } from "@/config/contactConfig";
+import { faqSchema, serviceSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
-  title: "CRM & Business Software Development Kerala | School, Inventory & Billing | HYROPS",
+  title: "CRM & Business Software Development Kerala | HYROPS",
   description:
-    "Custom CRM systems, school management software, inventory & billing tools, customer management portals, and workflow automation built for growing businesses in Kerala.",
+    "Custom CRM, school management, inventory, billing software and WhatsApp automation for growing businesses in Kerala. Automation setups from ₹4,999.",
   alternates: { canonical: `${contactConfig.websiteUrl}/crm-software` },
   openGraph: {
     type: "website",
     url: `${contactConfig.websiteUrl}/crm-software`,
-    title: "CRM & Business Software | HYROPS Kerala",
-    description: "Custom CRM, school management, inventory, billing, and automation software.",
-    images: [{ url: "/images/demo-dashboard.jpg", width: 1200, height: 900, alt: "HYROPS CRM & Business Software" }],
+    title: "CRM & Business Software Development Kerala | HYROPS",
+    description:
+    "Custom CRM, school management, inventory, billing software and WhatsApp automation for growing businesses in Kerala. Automation setups from ₹4,999.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "HYROPS CRM & Business Software" }],
   },
 };
 
 const softwareModules = [
-  { icon: Users, title: "CRM Systems", price: "Custom Quote", desc: "Capture leads from web, WhatsApp & phone, track follow-ups, quotes, and sales pipelines.", href: "/services/crm-development" },
-  { icon: GraduationCap, title: "School Management System", price: "Custom Quote", desc: "Manage student records, admissions, attendance, fee summaries, and parent notices.", href: "/services/school-management-system" },
-  { icon: Receipt, title: "Inventory & Billing Software", price: "Custom Quote", desc: "Track stock levels, purchase entries, invoices, and daily sales reports in one place.", href: "/services/erp-development" },
-  { icon: MessageSquare, title: "WhatsApp & Telegram Automation", price: "From ₹4,999", desc: "Automate welcome flows, instant lead routing, FAQ replies, and order notifications.", href: "/services/whatsapp-automation" },
-  { icon: Settings, title: "Workflow Automation", price: "From ₹4,999", desc: "Connect forms, CRMs, spreadsheets, and notifications to cut manual data entry.", href: "/services/business-automation" },
-  { icon: Layers, title: "Custom Business Software", price: "Custom Quote", desc: "Tailored internal web portals, role-based dashboards, and customer management apps.", href: "/services/custom-software-development" },
+  { icon: Users, title: "CRM Systems", price: "Custom Quote", desc: "Every enquiry from web, WhatsApp and phone in one list, with follow-ups and quotes attached.", href: "/services/crm-development" },
+  { icon: GraduationCap, title: "School Management System", price: "Custom Quote", desc: "Admissions, attendance, fees and notices to parents, without the stack of registers.", href: "/services/school-management-system" },
+  { icon: Receipt, title: "Inventory & Billing Software", price: "Custom Quote", desc: "Stock, purchases, invoices and daily sales reports that agree with each other.", href: "/services/erp-development" },
+  { icon: MessageSquare, title: "WhatsApp & Telegram Automation", price: "From ₹4,999", desc: "Instant welcomes, FAQ replies, lead routing and order alerts while you get on with the day.", href: "/services/whatsapp-automation" },
+  { icon: Settings, title: "Workflow Automation", price: "From ₹4,999", desc: "Forms, CRM, spreadsheets and alerts that talk to each other, so nobody types it twice.", href: "/services/business-automation" },
+  { icon: Layers, title: "Custom Business Software", price: "Custom Quote", desc: "Internal portals, role-based dashboards and customer apps shaped around your operations.", href: "/services/custom-software-development" },
 ];
 
 const faqs = [
@@ -60,60 +62,31 @@ const faqs = [
 
 export default function CrmSoftwarePage() {
   return (
-    <div className="bg-[#FAF9FF]">
-      {/* Hero */}
-      <section className="border-b border-[#E6E3F2] bg-gradient-to-br from-white via-[#F6F3FF] to-[#E8DFFF]/70 pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <Breadcrumb items={[{ label: "CRM & Business Software" }]} />
-          <div className="mt-4 grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
-                CRM &amp; Business Software · Custom Pricing
-              </p>
-              <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-[#0F1021] sm:text-5xl lg:text-6xl leading-[1.06] text-balance">
-                Streamline Leads, Operations &amp; Teams With Custom Software.
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5C5F7A] sm:text-lg">
-                Replace scattered spreadsheets with clean CRM pipelines, school management portals,
-                inventory &amp; billing software, and reliable workflow automation built around your team.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="#enquiry"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#09091B] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#632BDB] transition-colors"
-                >
-                  <span>Request Custom Quote</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-                <WhatsAppButton
-                  message={WHATSAPP_MESSAGES.crmSoftware}
-                  label="WhatsApp Enquiry"
-                  variant="primary"
-                  className="px-6 py-3.5"
-                />
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[2rem] border border-[#E6E3F2] bg-white p-2.5 shadow-2xl shadow-[#09091B]/12">
-                <div className="aspect-[4/3] overflow-hidden rounded-[1.5rem]">
-                  <img
-                    src="/images/demo-dashboard.jpg"
-                    alt="CRM and business operations dashboard preview"
-                    referrerPolicy="no-referrer"
-                    className="size-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="bg-background">
+      <JsonLd
+        data={serviceSchema({
+          name: "CRM & Business Software",
+          description: "Custom CRM, school management, inventory, billing software and WhatsApp automation for growing businesses in Kerala. Automation setups from ₹4,999.",
+          path: "/crm-software",
+        })}
+      />
+      <JsonLd data={faqSchema(faqs)} />
+      <DivisionHero
+        division="crm"
+        breadcrumb={[{ label: "CRM & Business Software" }]}
+        title="Business software that ends the spreadsheet hunt."
+        description="Custom CRM, school management, inventory, billing and workflow automation. Every lead, fee and follow-up sits in one place your whole team can find."
+        price="Custom quote. Automation from ₹4,999."
+        actionLabel="Ask for a quote"
+        actionHref="#enquiry"
+        whatsAppMessage={WHATSAPP_MESSAGES.crmSoftware}
+      />
 
       {/* Modules */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">Software Solutions</p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0F1021] sm:text-4xl">
+          <p className="font-display text-sm font-bold text-brand">Software Solutions</p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
             Focused tools built around how your business actually works.
           </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -123,17 +96,17 @@ export default function CrmSoftwarePage() {
                 <Link
                   key={mod.title}
                   href={mod.href}
-                  className="group flex flex-col rounded-3xl border border-[#E6E3F2] bg-white p-6 transition-all hover:border-[#632BDB]/45 hover:shadow-lg"
+                  className="group flex flex-col rounded-3xl border border-border bg-white p-6 transition-all hover:border-brand/45 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#E8DFFF] text-[#632BDB] group-hover:bg-[#632BDB] group-hover:text-white transition-colors">
+                    <span className="inline-flex size-10 items-center justify-center rounded-xl bg-ice text-brand group-hover:bg-brand group-hover:text-white transition-colors">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-[11px] font-bold text-[#632BDB] tabular-nums">{mod.price}</span>
+                    <span className="font-mono text-xs font-bold text-brand tabular-nums">{mod.price}</span>
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#0F1021]">{mod.title}</h3>
-                  <p className="mt-2 text-sm text-[#5C5F7A] leading-relaxed flex-1">{mod.desc}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#632BDB]">
+                  <h3 className="mt-4 font-display text-lg font-bold text-foreground">{mod.title}</h3>
+                  <p className="mt-2 text-sm text-muted leading-relaxed flex-1">{mod.desc}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
                     <span>Explore Module</span>
                     <ArrowRight className="size-3.5" aria-hidden="true" />
                   </span>
@@ -145,9 +118,9 @@ export default function CrmSoftwarePage() {
       </section>
 
       {/* Portfolio */}
-      <section className="border-y border-[#E6E3F2] bg-white py-20 px-4 sm:px-6 lg:px-8">
+      <section className="border-y border-border bg-white py-20 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <h2 className="font-display text-3xl font-extrabold text-[#0F1021] mb-8">CRM &amp; Software Concepts</h2>
+          <h2 className="font-display text-3xl font-extrabold text-foreground mb-8">CRM &amp; Software Concepts</h2>
           <PortfolioGrid showFilters={false} initialCategory="CRM" limit={3} />
         </div>
       </section>
@@ -156,7 +129,7 @@ export default function CrmSoftwarePage() {
       <section id="enquiry" className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-3xl font-extrabold text-[#0F1021] mb-6">Software FAQs</h2>
+            <h2 className="font-display text-3xl font-extrabold text-foreground mb-6">Software FAQs</h2>
             <FaqAccordion items={faqs} />
           </div>
           <div className="lg:col-span-6">

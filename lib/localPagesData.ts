@@ -13,11 +13,11 @@ export const localLandingPages: LocalLandingPage[] = [
     slug: "thiruvananthapuram",
     title: "Thiruvananthapuram",
     city: "Thiruvananthapuram",
-    seoTitle: "Website, App, CRM & Digital Marketing in Thiruvananthapuram | HYROPS",
+    seoTitle: "Website & App Development in Thiruvananthapuram | HYROPS",
     seoDescription:
       "HYROPS builds business websites (₹6,999+), e-commerce stores (₹14,999+), mobile apps (₹15,000+), CRM software, digital marketing, and event websites (₹999+) in Thiruvananthapuram.",
     summary:
-      "Based near Technopark, Kazhakkoottam—supporting local retailers, clinics, restaurants, schools, startups, and families across Thiruvananthapuram.",
+      "This is home. From our studio near Technopark, Kazhakkoottam, we work with shops, clinics, restaurants, schools, startups and families across Thiruvananthapuram.",
     highlights: [
       "Business Websites from ₹6,999",
       "E-commerce & Mobile Apps",
@@ -33,7 +33,7 @@ export const localLandingPages: LocalLandingPage[] = [
     seoDescription:
       "Affordable website development, online stores, digital marketing, WhatsApp automation, and wedding invitation websites for Kollam businesses and families.",
     summary:
-      "Direct remote and in-region digital delivery for shops, food brands, textile stores, and celebrations throughout Kollam district.",
+      "Websites, marketing and invitations for shops, food brands, textile stores and celebrations throughout Kollam district.",
     highlights: [
       "Starter Websites from ₹6,999",
       "Wedding & Engagement Sites from ₹999",
@@ -45,11 +45,11 @@ export const localLandingPages: LocalLandingPage[] = [
     slug: "kochi",
     title: "Kochi",
     city: "Kochi",
-    seoTitle: "Website, App, CRM & Digital Marketing in Kochi | HYROPS",
+    seoTitle: "Website & App Development Company in Kochi | HYROPS",
     seoDescription:
       "Modern websites, e-commerce platforms, mobile apps, CRM software, digital marketing, and event invitation websites serving Kochi and Ernakulam.",
     summary:
-      "Partnering with D2C brands, boutiques, hospitality teams, growing SMEs, and families across Kochi and Ernakulam.",
+      "Online stores, apps and software for Kochi’s brands, boutiques, hospitality teams and growing businesses, plus invitations for its families.",
     highlights: [
       "E-commerce Stores from ₹14,999+",
       "Mobile Apps from ₹15,000+",
@@ -65,7 +65,7 @@ export const localLandingPages: LocalLandingPage[] = [
     seoDescription:
       "Custom business websites, wedding & baptism invitation sites, digital marketing, and WhatsApp automation serving Kottayam.",
     summary:
-      "Serving family celebrations, clinics, bakeries, schools, and retail stores across Kottayam with fast mobile-first websites.",
+      "Fast, phone-friendly websites for Kottayam’s clinics, bakeries, schools and shops, and for its weddings and baptisms.",
     highlights: [
       "Baptism & Wedding Sites ₹999+",
       "Business Websites ₹6,999+",
@@ -81,7 +81,7 @@ export const localLandingPages: LocalLandingPage[] = [
     seoDescription:
       "Launch online stores, business websites, digital marketing campaigns, and digital event invitations in Thrissur with transparent INR pricing.",
     summary:
-      "Supporting jewellery, textile, food manufacturing, and local family celebrations throughout Thrissur.",
+      "From jewellery and textiles to food makers and family celebrations, we help Thrissur look good online.",
     highlights: [
       "Online Stores ₹14,999+",
       "Business Websites ₹6,999+",

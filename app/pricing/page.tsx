@@ -26,17 +26,17 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <div className="bg-[#FAF9FF]">
-      <section className="border-b border-[#E6E3F2] bg-white pt-10 pb-14 sm:pt-14 sm:pb-16">
+    <div className="bg-background">
+      <section className="border-b border-border bg-white pt-10 pb-14 sm:pt-14 sm:pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Pricing" }]} />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+          <p className="font-display text-sm font-bold text-brand">
             Transparent Pricing
           </p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-[#0F1021] sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
             Clear packages in INR for every goal.
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-[#5C5F7A] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">
             Compare Website Development, E-commerce, Digital Marketing, Event Invitation Websites,
             Mobile Apps, and Automation packages—with hosting terms and third-party costs clearly disclosed.
           </p>
@@ -46,7 +46,7 @@ export default function PricingPage() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Websites & E-commerce */}
         <div className="mx-auto max-w-7xl">
-          <h2 className="font-display text-2xl font-extrabold text-[#0F1021] sm:text-3xl mb-6">
+          <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl mb-6">
             Business Websites &amp; E-commerce
           </h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -54,25 +54,25 @@ export default function PricingPage() {
               <div
                 key={pkg.id}
                 className={`flex flex-col rounded-3xl border p-6 bg-white ${
-                  pkg.recommended ? "border-[#632BDB] ring-1 ring-[#632BDB]/20 shadow-lg" : "border-[#E6E3F2]"
+                  pkg.recommended ? "border-brand ring-1 ring-brand/20 shadow-lg" : "border-border"
                 }`}
               >
-                <h3 className="font-display text-lg font-bold text-[#0F1021]">{pkg.name}</h3>
+                <h3 className="font-display text-lg font-bold text-foreground">{pkg.name}</h3>
                 <div className="mt-3">
-                  {pkg.pricePrefix && <span className="block font-mono text-[10px] text-[#5C5F7A]">{pkg.pricePrefix}</span>}
-                  <span className="font-mono text-3xl font-bold text-[#0F1021] tabular-nums">{pkg.price}</span>
-                  <p className="mt-1 text-xs text-[#5C5F7A]">{pkg.priceLabel}</p>
+                  {pkg.pricePrefix && <span className="block font-mono text-xs text-muted">{pkg.pricePrefix}</span>}
+                  <span className="font-mono text-3xl font-bold text-foreground tabular-nums">{pkg.price}</span>
+                  <p className="mt-1 text-xs text-muted">{pkg.priceLabel}</p>
                 </div>
-                <ul className="mt-4 space-y-2 border-t border-[#E6E3F2] pt-4 text-xs text-[#0F1021]/90 flex-1">
+                <ul className="mt-4 space-y-2 border-t border-border pt-4 text-xs text-foreground/90 flex-1">
                   {pkg.includes.map((inc) => (
                     <li key={inc} className="flex items-start gap-2">
-                      <Check className="size-3.5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
+                      <Check className="size-3.5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{inc}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-5 space-y-2">
-                  <Link href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`} className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#09091B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#632BDB]">
+                  <Link href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`} className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-navy px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand">
                     <span>{pkg.ctaLabel}</span>
                     <ArrowRight className="size-3.5" aria-hidden="true" />
                   </Link>
@@ -82,23 +82,23 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="mt-10 overflow-x-auto rounded-3xl border border-[#E6E3F2] bg-white">
+          <div className="mt-10 overflow-x-auto rounded-3xl border border-border bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FAF9FF] border-b border-[#E6E3F2]">
-                <tr className="text-xs font-mono uppercase tracking-wider text-[#5C5F7A]">
+              <thead className="bg-background border-b border-border">
+                <tr className="text-xs font-mono uppercase tracking-wider text-muted">
                   <th className="py-3.5 px-5">Feature</th>
                   <th className="py-3.5 px-4">Starter (₹6,999)</th>
-                  <th className="py-3.5 px-4 text-[#632BDB]">Business (₹7,999)</th>
+                  <th className="py-3.5 px-4 text-brand">Business (₹7,999)</th>
                   <th className="py-3.5 px-5">E-commerce (₹14,999+)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E3F2]">
+              <tbody className="divide-y divide-border">
                 {packageComparisonRows.map((row) => (
                   <tr key={row.feature}>
-                    <td className="py-3 px-5 font-medium text-[#0F1021]">{row.feature}</td>
-                    <td className="py-3 px-4 text-[#5C5F7A]">{row.starter}</td>
-                    <td className="py-3 px-4 font-semibold text-[#0F1021]">{row.business}</td>
-                    <td className="py-3 px-5 text-[#0F1021]">{row.ecommerce}</td>
+                    <td className="py-3 px-5 font-medium text-foreground">{row.feature}</td>
+                    <td className="py-3 px-4 text-muted">{row.starter}</td>
+                    <td className="py-3 px-4 font-semibold text-foreground">{row.business}</td>
+                    <td className="py-3 px-5 text-foreground">{row.ecommerce}</td>
                   </tr>
                 ))}
               </tbody>
@@ -108,7 +108,7 @@ export default function PricingPage() {
 
         {/* Digital Marketing Plans */}
         <div className="mx-auto max-w-7xl">
-          <h2 className="font-display text-2xl font-extrabold text-[#0F1021] sm:text-3xl mb-6">
+          <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl mb-6">
             Digital Marketing Monthly Plans
           </h2>
           <div className="grid gap-6 md:grid-cols-3">
@@ -116,25 +116,25 @@ export default function PricingPage() {
               <div
                 key={pkg.id}
                 className={`flex flex-col rounded-3xl border p-6 bg-white ${
-                  pkg.recommended ? "border-[#632BDB] ring-1 ring-[#632BDB]/20 shadow-lg" : "border-[#E6E3F2]"
+                  pkg.recommended ? "border-brand ring-1 ring-brand/20 shadow-lg" : "border-border"
                 }`}
               >
-                <h3 className="font-display text-lg font-bold text-[#0F1021]">{pkg.name}</h3>
+                <h3 className="font-display text-lg font-bold text-foreground">{pkg.name}</h3>
                 <div className="mt-3">
-                  {pkg.pricePrefix && <span className="block font-mono text-[10px] text-[#5C5F7A]">{pkg.pricePrefix}</span>}
-                  <span className="font-mono text-3xl font-bold text-[#0F1021] tabular-nums">{pkg.price}</span>
-                  <p className="mt-1 text-xs text-[#5C5F7A]">{pkg.priceLabel}</p>
+                  {pkg.pricePrefix && <span className="block font-mono text-xs text-muted">{pkg.pricePrefix}</span>}
+                  <span className="font-mono text-3xl font-bold text-foreground tabular-nums">{pkg.price}</span>
+                  <p className="mt-1 text-xs text-muted">{pkg.priceLabel}</p>
                 </div>
-                <ul className="mt-4 space-y-2 border-t border-[#E6E3F2] pt-4 text-xs text-[#0F1021]/90 flex-1">
+                <ul className="mt-4 space-y-2 border-t border-border pt-4 text-xs text-foreground/90 flex-1">
                   {pkg.includes.map((inc) => (
                     <li key={inc} className="flex items-start gap-2">
-                      <Check className="size-3.5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
+                      <Check className="size-3.5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{inc}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-5 space-y-2">
-                  <Link href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`} className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#09091B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#632BDB]">
+                  <Link href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`} className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-navy px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand">
                     <span>{pkg.ctaLabel}</span>
                     <ArrowRight className="size-3.5" aria-hidden="true" />
                   </Link>
@@ -147,7 +147,7 @@ export default function PricingPage() {
 
         {/* Event Websites */}
         <div className="mx-auto max-w-7xl">
-          <h2 className="font-display text-2xl font-extrabold text-[#0F1021] sm:text-3xl mb-6">
+          <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl mb-6">
             Event Websites &amp; Digital Invitations
           </h2>
           <div className="grid gap-6 lg:grid-cols-3">
@@ -155,21 +155,21 @@ export default function PricingPage() {
               <div
                 key={pkg.id}
                 className={`flex flex-col rounded-3xl border p-6 bg-white ${
-                  pkg.recommended ? "border-[#632BDB] shadow-lg ring-1 ring-[#632BDB]/20" : "border-[#E6E3F2]"
+                  pkg.recommended ? "border-brand shadow-lg ring-1 ring-brand/20" : "border-border"
                 }`}
               >
-                <h3 className="font-display text-xl font-bold text-[#0F1021]">{pkg.name} Event Website</h3>
-                <p className="mt-2 font-mono text-3xl font-bold text-[#632BDB] tabular-nums">{pkg.price}</p>
-                <p className="text-xs font-semibold text-[#5C5F7A] mt-0.5">{pkg.hostingDuration}</p>
-                <ul className="mt-4 space-y-2 border-t border-[#E6E3F2] pt-4 text-xs text-[#0F1021]/90 flex-1">
+                <h3 className="font-display text-xl font-bold text-foreground">{pkg.name} Event Website</h3>
+                <p className="mt-2 font-mono text-3xl font-bold text-brand tabular-nums">{pkg.price}</p>
+                <p className="text-xs font-semibold text-muted mt-0.5">{pkg.hostingDuration}</p>
+                <ul className="mt-4 space-y-2 border-t border-border pt-4 text-xs text-foreground/90 flex-1">
                   {pkg.includes.map((inc) => (
                     <li key={inc} className="flex items-start gap-2">
-                      <Check className="size-3.5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
+                      <Check className="size-3.5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{inc}</span>
                     </li>
                   ))}
                 </ul>
-                <Link href="/event-websites#templates" className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#632BDB] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#5220C2]">
+                <Link href="/event-websites#templates" className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-hover">
                   <span>Preview Templates</span>
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
@@ -180,19 +180,19 @@ export default function PricingPage() {
 
         {/* Apps & Automation */}
         <div className="mx-auto max-w-7xl">
-          <h2 className="font-display text-2xl font-extrabold text-[#0F1021] sm:text-3xl mb-6">
+          <h2 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl mb-6">
             Mobile Apps &amp; Automation
           </h2>
           <div className="grid gap-6 md:grid-cols-3">
             {mobileAndAutomationPackages.map((pkg) => (
-              <div key={pkg.id} className="rounded-3xl border border-[#E6E3F2] bg-white p-6 flex flex-col">
-                <h3 className="font-display text-lg font-bold text-[#0F1021]">{pkg.name}</h3>
-                <p className="mt-2 font-mono text-2xl font-bold text-[#0F1021] tabular-nums">
+              <div key={pkg.id} className="rounded-3xl border border-border bg-white p-6 flex flex-col">
+                <h3 className="font-display text-lg font-bold text-foreground">{pkg.name}</h3>
+                <p className="mt-2 font-mono text-2xl font-bold text-foreground tabular-nums">
                   {pkg.pricePrefix ? `${pkg.pricePrefix} ` : ""}{pkg.price}
                 </p>
-                <p className="mt-2 text-xs text-[#5C5F7A] flex-1">{pkg.summary}</p>
-                <div className="mt-4 pt-3 border-t border-[#E6E3F2] flex items-center justify-between">
-                  <Link href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`} className="text-xs font-semibold text-[#632BDB]">
+                <p className="mt-2 text-xs text-muted flex-1">{pkg.summary}</p>
+                <div className="mt-4 pt-3 border-t border-border flex items-center justify-between">
+                  <Link href={`/contact?service=${encodeURIComponent(pkg.serviceQuery)}`} className="text-xs font-semibold text-brand">
                     Get Quote →
                   </Link>
                   <WhatsAppButton message={getPackageWhatsAppMessage(pkg)} label="WhatsApp" variant="compact" />
@@ -201,7 +201,7 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <p className="mt-8 rounded-2xl border border-[#E6E3F2] bg-white p-5 text-xs leading-relaxed text-[#5C5F7A]">
+          <p className="mt-8 rounded-2xl border border-border bg-white p-5 text-xs leading-relaxed text-muted">
             *Starter (₹6,999) and Business (₹7,999) websites include first-year domain registration (subject to availability) and hosting; annual renewal charges apply after year 1. Payment gateway transaction fees, Meta/WhatsApp Business API fees, SMS costs, Google Play ($25) &amp; Apple Developer ($99/yr) fees, and digital marketing ad spend are excluded and billed directly by their respective providers.
           </p>
         </div>

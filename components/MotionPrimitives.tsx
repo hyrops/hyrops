@@ -100,7 +100,7 @@ export function AnimatedTimeline({
     <div className="relative">
       <div
         className={`hidden md:block absolute top-6 left-8 right-8 h-px ${
-          dark ? "bg-white/15" : "bg-[#E6E3F2]"
+          dark ? "bg-white/15" : "bg-border"
         }`}
         aria-hidden="true"
       />
@@ -110,7 +110,7 @@ export function AnimatedTimeline({
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         style={{ transformOrigin: "left" }}
-        className="hidden md:block absolute top-6 left-8 right-8 h-px bg-gradient-to-r from-[#632BDB] via-[#438BFF] to-[#F4D9F3]"
+        className="hidden md:block absolute top-6 left-8 right-8 h-px bg-brand"
         aria-hidden="true"
       />
       <div
@@ -132,24 +132,24 @@ export function AnimatedTimeline({
             className="relative"
           >
             <div
-              className={`relative z-10 inline-flex size-12 items-center justify-center rounded-xl border font-mono text-sm font-semibold tabular-nums transition-colors ${
+              className={`relative z-10 inline-flex size-12 items-center justify-center rounded-xl border font-display text-lg font-extrabold tabular-nums transition-colors ${
                 dark
-                  ? "border-white/20 bg-[#09091B] text-[#E8DFFF]"
-                  : "border-[#E6E3F2] bg-white text-[#632BDB] shadow-xs"
+                  ? "border-white/20 bg-navy text-ice"
+                  : "border-border bg-white text-brand shadow-xs"
               }`}
             >
               {item.step}
             </div>
             <h3
               className={`mt-4 font-display text-lg font-bold tracking-tight ${
-                dark ? "text-white" : "text-[#0F1021]"
+                dark ? "text-white" : "text-foreground"
               }`}
             >
               {item.title}
             </h3>
             <p
               className={`mt-1.5 text-sm leading-relaxed ${
-                dark ? "text-slate-300" : "text-[#5C5F7A]"
+                dark ? "text-slate-300" : "text-muted"
               }`}
             >
               {item.description}
