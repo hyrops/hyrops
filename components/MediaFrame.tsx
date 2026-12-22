@@ -25,7 +25,7 @@ export default function MediaFrame({
   if (!src || hasError) {
     return (
       <div
-        className={`relative flex ${aspectClass} w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#10233F] to-[#1D3B66] p-6 text-center text-white ${className}`}
+        className={`relative flex ${aspectClass} w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-navy to-navy-surface p-6 text-center text-white ${className}`}
       >
         <Monitor className="size-8 text-[#10B981] mb-2" aria-hidden="true" />
         <p className="text-sm font-semibold">{title || alt}</p>

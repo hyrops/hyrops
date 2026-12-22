@@ -149,8 +149,8 @@ export default function EventTemplatesStudio({
             onClick={() => setSelectedCategory(cat)}
             className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap ${
               selectedCategory === cat
-                ? "bg-[#632BDB] text-white shadow-sm shadow-[#632BDB]/25"
-                : "border border-[#E6E3F2] bg-white text-[#5C5F7A] hover:border-[#632BDB]/40 hover:text-[#0F1021]"
+                ? "bg-brand text-white shadow-sm shadow-brand/25"
+                : "border border-border bg-white text-muted hover:border-brand/40 hover:text-foreground"
             }`}
           >
             {cat}
@@ -169,16 +169,16 @@ export default function EventTemplatesStudio({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-[#E6E3F2] bg-white shadow-xs transition-all hover:border-[#632BDB]/40 hover:shadow-xl hover:shadow-[#632BDB]/[0.08]"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-xs transition-all hover:border-brand/40 hover:shadow-xl hover:shadow-brand/[0.08]"
             >
               {/* Mobile mockup preview header */}
               <button
                 type="button"
                 onClick={() => openTemplatePreview(tpl)}
-                className="relative flex items-center justify-center bg-gradient-to-br from-[#F4EEFF] via-[#FAF9FF] to-[#FBEAF9] px-5 pt-6 pb-5 border-b border-[#E6E3F2] text-left w-full"
+                className="relative flex items-center justify-center bg-gradient-to-br from-ice via-background to-ice px-5 pt-6 pb-5 border-b border-border text-left w-full"
               >
                 <div
-                  className="relative w-[178px] aspect-[9/15] overflow-hidden rounded-[1.5rem] border-[4px] border-[#09091B] shadow-xl shadow-[#09091B]/20 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
+                  className="relative w-[178px] aspect-[9/15] overflow-hidden rounded-[1.5rem] border-[4px] border-navy shadow-xl shadow-navy/20 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
                   style={{ backgroundColor: tpl.palette.bg }}
                 >
                   <div className="h-[58%] w-full overflow-hidden">
@@ -200,7 +200,7 @@ export default function EventTemplatesStudio({
                     >
                       {tpl.category}
                     </p>
-                    <p className="mt-1 font-display text-[11px] font-bold leading-tight">
+                    <p className="mt-1 font-display text-xs font-bold leading-tight">
                       {tpl.sampleHosts}
                     </p>
                     <p
@@ -218,24 +218,24 @@ export default function EventTemplatesStudio({
               </button>
 
               <div className="flex flex-1 flex-col p-5">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#632BDB]">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand">
                   {tpl.category} · {tpl.styleTag}
                 </p>
-                <h3 className="mt-1.5 font-display text-lg font-bold text-[#0F1021]">
+                <h3 className="mt-1.5 font-display text-lg font-bold text-foreground">
                   {tpl.name}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#5C5F7A] flex-1">
+                <p className="mt-1.5 text-xs leading-relaxed text-muted flex-1">
                   {tpl.description}
                 </p>
 
-                <div className="mt-4 pt-3.5 border-t border-[#E6E3F2] flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#0F1021] tabular-nums">
+                <div className="mt-4 pt-3.5 border-t border-border flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
                     From ₹999
                   </span>
                   <button
                     type="button"
                     onClick={() => openTemplatePreview(tpl)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#09091B] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#632BDB]"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-navy px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand"
                   >
                     <Eye className="size-3.5" aria-hidden="true" />
                     <span>Preview &amp; Try</span>
@@ -254,7 +254,7 @@ export default function EventTemplatesStudio({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#09091B]/72 p-3 sm:p-6 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-navy/72 p-3 sm:p-6 backdrop-blur-md"
             onClick={() => setActiveTemplate(null)}
             role="dialog"
             aria-modal="true"
@@ -269,14 +269,14 @@ export default function EventTemplatesStudio({
               className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[2rem] border border-white/15 bg-white shadow-2xl"
             >
               {/* Modal Top Bar */}
-              <div className="flex items-center justify-between border-b border-[#E6E3F2] bg-[#FAF9FF] px-5 py-4 sm:px-7">
+              <div className="flex items-center justify-between border-b border-border bg-background px-5 py-4 sm:px-7">
                 <div>
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#632BDB]">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand">
                     Interactive Preview · Demo Only (No Auto-Publish)
                   </p>
                   <h3
                     id="event-preview-title"
-                    className="font-display text-lg font-bold text-[#0F1021]"
+                    className="font-display text-lg font-bold text-foreground"
                   >
                     {activeTemplate.name} — {activeTemplate.category}
                   </h3>
@@ -285,7 +285,7 @@ export default function EventTemplatesStudio({
                   type="button"
                   onClick={() => setActiveTemplate(null)}
                   aria-label="Close template preview"
-                  className="inline-flex size-10 items-center justify-center rounded-xl border border-[#E6E3F2] bg-white text-[#0F1021] hover:bg-[#E8DFFF]/50 transition-colors"
+                  className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-white text-foreground hover:bg-ice/50 transition-colors"
                 >
                   <X className="size-5" />
                 </button>
@@ -294,13 +294,13 @@ export default function EventTemplatesStudio({
               {/* Body */}
               <div className="grid flex-1 overflow-y-auto lg:grid-cols-12">
                 {/* Live Mobile Mockup */}
-                <div className="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-br from-[#F1EBFF] via-[#FAF9FF] to-[#FCEAF8] p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#E6E3F2]">
+                <div className="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-br from-ice via-background to-ice p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-border">
                   <div
-                    className="w-full max-w-[290px] overflow-hidden rounded-[2.2rem] border-[7px] border-[#09091B] shadow-2xl shadow-[#09091B]/25"
+                    className="w-full max-w-[290px] overflow-hidden rounded-[2.2rem] border-[7px] border-navy shadow-2xl shadow-navy/25"
                     style={{ backgroundColor: activeTemplate.palette.bg }}
                   >
                     {/* Phone notch bar */}
-                    <div className="flex items-center justify-center bg-[#09091B] py-1.5">
+                    <div className="flex items-center justify-center bg-navy py-1.5">
                       <span className="h-1.5 w-14 rounded-full bg-white/20" />
                     </div>
                     <div className="max-h-[470px] overflow-y-auto">
@@ -328,7 +328,7 @@ export default function EventTemplatesStudio({
                         }}
                       >
                         <p
-                          className="text-[10px] font-semibold uppercase tracking-[0.2em]"
+                          className="text-xs font-semibold uppercase tracking-[0.2em]"
                           style={{ color: activeTemplate.palette.accent }}
                         >
                           {activeTemplate.category}
@@ -400,7 +400,7 @@ export default function EventTemplatesStudio({
                       </div>
                     </div>
                   </div>
-                  <p className="mt-3 text-[11px] text-[#5C5F7A] text-center">
+                  <p className="mt-3 text-xs text-muted text-center">
                     Live preview updates instantaneously in your browser. Nothing is uploaded to a server.
                   </p>
                 </div>
@@ -408,17 +408,17 @@ export default function EventTemplatesStudio({
                 {/* Customizer & Package Selector */}
                 <div className="lg:col-span-7 p-5 sm:p-7 space-y-5">
                   <div>
-                    <h4 className="font-display text-base font-bold text-[#0F1021]">
+                    <h4 className="font-display text-base font-bold text-foreground">
                       Customize Preview Details
                     </h4>
-                    <p className="text-xs text-[#5C5F7A] mt-0.5">
+                    <p className="text-xs text-muted mt-0.5">
                       Type your event details or test a photo locally before sending your enquiry to our design team.
                     </p>
                   </div>
 
                   <div className="grid gap-3.5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="ev-hosts" className="block text-xs font-semibold text-[#0F1021]">
+                      <label htmlFor="ev-hosts" className="block text-xs font-semibold text-foreground">
                         Names / Event Heading
                       </label>
                       <input
@@ -426,11 +426,11 @@ export default function EventTemplatesStudio({
                         type="text"
                         value={customHosts}
                         onChange={(e) => setCustomHosts(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#E6E3F2] bg-white px-3 py-2 text-sm text-[#0F1021] outline-none focus:border-[#632BDB]"
+                        className="mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm text-foreground outline-none focus:border-brand"
                       />
                     </div>
                     <div>
-                      <label htmlFor="ev-title" className="block text-xs font-semibold text-[#0F1021]">
+                      <label htmlFor="ev-title" className="block text-xs font-semibold text-foreground">
                         Subtitle / Greeting
                       </label>
                       <input
@@ -438,11 +438,11 @@ export default function EventTemplatesStudio({
                         type="text"
                         value={customTitle}
                         onChange={(e) => setCustomTitle(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#E6E3F2] bg-white px-3 py-2 text-sm text-[#0F1021] outline-none focus:border-[#632BDB]"
+                        className="mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm text-foreground outline-none focus:border-brand"
                       />
                     </div>
                     <div>
-                      <label htmlFor="ev-date" className="block text-xs font-semibold text-[#0F1021]">
+                      <label htmlFor="ev-date" className="block text-xs font-semibold text-foreground">
                         Date &amp; Time
                       </label>
                       <input
@@ -450,11 +450,11 @@ export default function EventTemplatesStudio({
                         type="text"
                         value={customDate}
                         onChange={(e) => setCustomDate(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#E6E3F2] bg-white px-3 py-2 text-sm text-[#0F1021] outline-none focus:border-[#632BDB]"
+                        className="mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm text-foreground outline-none focus:border-brand"
                       />
                     </div>
                     <div>
-                      <label htmlFor="ev-venue" className="block text-xs font-semibold text-[#0F1021]">
+                      <label htmlFor="ev-venue" className="block text-xs font-semibold text-foreground">
                         Venue &amp; City
                       </label>
                       <input
@@ -462,13 +462,13 @@ export default function EventTemplatesStudio({
                         type="text"
                         value={customVenue}
                         onChange={(e) => setCustomVenue(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#E6E3F2] bg-white px-3 py-2 text-sm text-[#0F1021] outline-none focus:border-[#632BDB]"
+                        className="mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm text-foreground outline-none focus:border-brand"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="ev-message" className="block text-xs font-semibold text-[#0F1021]">
+                    <label htmlFor="ev-message" className="block text-xs font-semibold text-foreground">
                       Invitation Message
                     </label>
                     <textarea
@@ -476,23 +476,23 @@ export default function EventTemplatesStudio({
                       rows={2}
                       value={customMessage}
                       onChange={(e) => setCustomMessage(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#E6E3F2] bg-white px-3 py-2 text-sm text-[#0F1021] outline-none focus:border-[#632BDB] resize-none"
+                      className="mt-1 w-full rounded-xl border border-border bg-white px-3 py-2 text-sm text-foreground outline-none focus:border-brand resize-none"
                     />
                   </div>
 
                   {/* Local photo preview */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-[#CFC4EA] bg-[#FAF9FF] p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-[#CFC4EA] bg-background p-3.5">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#0F1021]">
+                      <p className="text-xs font-semibold text-foreground">
                         Try Your Own Photo (Local Preview)
                       </p>
-                      <p className="text-[11px] text-[#5C5F7A] truncate">
+                      <p className="text-xs text-muted truncate">
                         {uploadedPhotoName
                           ? `Showing: ${uploadedPhotoName}`
                           : "Previewed only on your device; send final photos via WhatsApp/email."}
                       </p>
                     </div>
-                    <label className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#E6E3F2] bg-white px-3.5 py-2 text-xs font-semibold text-[#632BDB] hover:border-[#632BDB] transition-colors shrink-0">
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2 text-xs font-semibold text-brand hover:border-brand transition-colors shrink-0">
                       <Upload className="size-3.5" aria-hidden="true" />
                       <span>Choose Photo</span>
                       <input
@@ -506,7 +506,7 @@ export default function EventTemplatesStudio({
 
                   {/* Package selection */}
                   <div>
-                    <p className="text-xs font-semibold text-[#0F1021] mb-2">
+                    <p className="text-xs font-semibold text-foreground mb-2">
                       Choose Package
                     </p>
                     <div className="grid gap-2.5 sm:grid-cols-3">
@@ -519,22 +519,22 @@ export default function EventTemplatesStudio({
                             onClick={() => setSelectedPkgId(pkg.id)}
                             className={`rounded-2xl border p-3 text-left transition-all ${
                               isSelected
-                                ? "border-[#632BDB] bg-[#632BDB]/[0.05] ring-1 ring-[#632BDB]/25"
-                                : "border-[#E6E3F2] bg-white hover:border-[#632BDB]/40"
+                                ? "border-brand bg-brand/[0.05] ring-1 ring-brand/25"
+                                : "border-border bg-white hover:border-brand/40"
                             }`}
                           >
                             <div className="flex items-center justify-between gap-1">
-                              <span className="font-display text-sm font-bold text-[#0F1021]">
+                              <span className="font-display text-sm font-bold text-foreground">
                                 {pkg.name}
                               </span>
                               {isSelected && (
-                                <Check className="size-4 text-[#632BDB]" aria-hidden="true" />
+                                <Check className="size-4 text-brand" aria-hidden="true" />
                               )}
                             </div>
-                            <p className="mt-0.5 font-mono text-base font-bold text-[#632BDB] tabular-nums">
+                            <p className="mt-0.5 font-mono text-base font-bold text-brand tabular-nums">
                               {pkg.price}
                             </p>
-                            <p className="mt-0.5 text-[10px] text-[#5C5F7A]">
+                            <p className="mt-0.5 text-xs text-muted">
                               {pkg.hostingDuration}
                             </p>
                           </button>
@@ -544,12 +544,12 @@ export default function EventTemplatesStudio({
                   </div>
 
                   {/* Enquiry Actions */}
-                  <div className="pt-2 border-t border-[#E6E3F2] flex flex-col sm:flex-row gap-3">
+                  <div className="pt-2 border-t border-border flex flex-col sm:flex-row gap-3">
                     <a
                       href={buildWhatsAppUrl(whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#189446]"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-hover"
                     >
                       <WhatsAppIcon className="size-4 shrink-0" />
                       <span>Enquire on WhatsApp</span>
@@ -557,7 +557,7 @@ export default function EventTemplatesStudio({
                     <Link
                       href={contactHref}
                       onClick={() => setActiveTemplate(null)}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#632BDB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5220C2]"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
                     >
                       <Sparkles className="size-4" aria-hidden="true" />
                       <span>Request This Design</span>
@@ -565,7 +565,7 @@ export default function EventTemplatesStudio({
                     </Link>
                   </div>
 
-                  <p className="text-[11px] text-[#5C5F7A]">
+                  <p className="text-xs text-muted">
                     Final invitation sites are crafted, reviewed with you, and published by HYROPS after confirmation. No online payment is collected inside this preview.
                   </p>
                 </div>

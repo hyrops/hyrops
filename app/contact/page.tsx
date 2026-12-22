@@ -17,17 +17,17 @@ export default function ContactPage() {
   const office = contactConfig.offices[0];
 
   return (
-    <div className="bg-[#FAF9FF]">
-      <section className="border-b border-[#E6E3F2] bg-white pt-10 pb-14 sm:pt-14 sm:pb-16">
+    <div className="bg-background">
+      <section className="border-b border-border bg-white pt-10 pb-14 sm:pt-14 sm:pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Contact" }]} />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+          <p className="font-display text-sm font-bold text-brand">
             Get In Touch
           </p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-[#0F1021] sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
             Tell us about your project or celebration.
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-[#5C5F7A] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">
             Whether you need a business website, an event invitation link, or custom engineering,
             reach out via form, email, or our official WhatsApp number.
           </p>
@@ -39,7 +39,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7">
             <Suspense
               fallback={
-                <div className="rounded-3xl border border-[#E6E3F2] bg-white p-8 text-sm text-[#5C5F7A]">
+                <div className="rounded-3xl border border-border bg-white p-8 text-sm text-muted">
                   Loading enquiry form...
                 </div>
               }
@@ -49,26 +49,26 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-5 space-y-5">
-            <div className="rounded-3xl border border-[#E6E3F2] bg-white p-6 space-y-4">
-              <h2 className="font-display text-lg font-bold text-[#0F1021]">Direct Contact Details</h2>
+            <div className="rounded-3xl border border-border bg-white p-6 space-y-4">
+              <h2 className="font-display text-lg font-bold text-foreground">Direct Contact Details</h2>
               <div className="space-y-3 text-sm">
-                <a href={`mailto:${contactConfig.emails.info}`} className="flex items-center gap-3 text-[#0F1021] hover:text-[#632BDB]">
-                  <Mail className="size-4 text-[#632BDB] shrink-0" aria-hidden="true" />
+                <a href={`mailto:${contactConfig.emails.info}`} className="flex items-center gap-3 text-foreground hover:text-brand">
+                  <Mail className="size-4 text-brand shrink-0" aria-hidden="true" />
                   <span>{contactConfig.emails.info}</span>
                 </a>
-                <a href={`mailto:${contactConfig.emails.sales}`} className="flex items-center gap-3 text-[#5C5F7A] hover:text-[#632BDB]">
-                  <Mail className="size-4 text-[#632BDB] shrink-0" aria-hidden="true" />
+                <a href={`mailto:${contactConfig.emails.sales}`} className="flex items-center gap-3 text-muted hover:text-brand">
+                  <Mail className="size-4 text-brand shrink-0" aria-hidden="true" />
                   <span>Sales: {contactConfig.emails.sales}</span>
                 </a>
                 {contactConfig.phoneNumbers.primary && (
-                  <a href={`tel:${contactConfig.phoneNumbers.primary.replace(/\s+/g, "")}`} className="flex items-center gap-3 text-[#0F1021] hover:text-[#632BDB] tabular-nums">
-                    <Phone className="size-4 text-[#632BDB] shrink-0" aria-hidden="true" />
+                  <a href={`tel:${contactConfig.phoneNumbers.primary.replace(/\s+/g, "")}`} className="flex items-center gap-3 text-foreground hover:text-brand tabular-nums">
+                    <Phone className="size-4 text-brand shrink-0" aria-hidden="true" />
                     <span>{contactConfig.phoneNumbers.primary}</span>
                   </a>
                 )}
               </div>
-              <div className="border-t border-[#E6E3F2] pt-4 space-y-2.5">
-                <p className="text-xs font-mono uppercase tracking-wider text-[#5C5F7A]">Official Business WhatsApp</p>
+              <div className="border-t border-border pt-4 space-y-2.5">
+                <p className="text-xs font-mono uppercase tracking-wider text-muted">Official Business WhatsApp</p>
                 <WhatsAppButton
                   message={WHATSAPP_MESSAGES.general}
                   label={`Chat on WhatsApp (${contactConfig.phoneNumbers.whatsappDisplay})`}
@@ -79,11 +79,11 @@ export default function ContactPage() {
             </div>
 
             {office && (
-              <div className="rounded-3xl border border-[#E6E3F2] bg-white p-6 flex items-start gap-3">
-                <MapPin className="size-5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="rounded-3xl border border-border bg-white p-6 flex items-start gap-3">
+                <MapPin className="size-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="font-display text-base font-bold text-[#0F1021]">Office Location</h3>
-                  <p className="mt-1 text-sm text-[#5C5F7A]">
+                  <h3 className="font-display text-base font-bold text-foreground">Office Location</h3>
+                  <p className="mt-1 text-sm text-muted">
                     {office.officeName}<br />
                     {office.address}<br />
                     {office.city}, {office.region} {office.postalCode}, {office.country}
@@ -92,12 +92,12 @@ export default function ContactPage() {
               </div>
             )}
 
-            <div className="rounded-3xl border border-[#E6E3F2] bg-white p-6 flex items-start gap-3">
-              <Clock className="size-5 text-[#632BDB] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="rounded-3xl border border-border bg-white p-6 flex items-start gap-3">
+              <Clock className="size-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <h3 className="font-display text-base font-bold text-[#0F1021]">Consultation Hours</h3>
-                <p className="mt-1 text-sm text-[#5C5F7A]">{contactConfig.businessHours.consultations}</p>
-                <p className="mt-1 text-xs text-[#5C5F7A]">{contactConfig.businessHours.timezones}</p>
+                <h3 className="font-display text-base font-bold text-foreground">Consultation Hours</h3>
+                <p className="mt-1 text-sm text-muted">{contactConfig.businessHours.consultations}</p>
+                <p className="mt-1 text-xs text-muted">{contactConfig.businessHours.timezones}</p>
               </div>
             </div>
           </div>

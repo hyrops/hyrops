@@ -13,7 +13,7 @@ export default function FaqAccordion({ items }: { items: FaqAccordionItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-[#E6E3F2] rounded-3xl border border-[#E6E3F2] bg-white overflow-hidden">
+    <div className="divide-y divide-border rounded-3xl border border-border bg-white overflow-hidden">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -22,13 +22,13 @@ export default function FaqAccordion({ items }: { items: FaqAccordionItem[] }) {
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4.5 sm:px-6 text-left transition-colors hover:bg-[#FAF9FF]"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4.5 sm:px-6 text-left transition-colors hover:bg-background"
             >
-              <span className="font-display text-sm sm:text-base font-bold text-[#0F1021]">
+              <span className="font-display text-sm sm:text-base font-bold text-foreground">
                 {item.question}
               </span>
               <ChevronDown
-                className={`size-4.5 shrink-0 text-[#632BDB] transition-transform duration-200 ${
+                className={`size-4.5 shrink-0 text-brand transition-transform duration-200 ${
                   isOpen ? "rotate-180" : ""
                 }`}
                 aria-hidden="true"
@@ -43,7 +43,7 @@ export default function FaqAccordion({ items }: { items: FaqAccordionItem[] }) {
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="px-5 pb-5 sm:px-6 text-sm leading-relaxed text-[#5C5F7A]">
+                  <p className="px-5 pb-5 sm:px-6 text-sm leading-relaxed text-muted">
                     {item.answer}
                   </p>
                 </motion.div>

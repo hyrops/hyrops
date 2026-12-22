@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
-import { contactConfig, WHATSAPP_NUMBER } from "@/config/contactConfig";
+import JsonLd from "@/components/JsonLd";
+import MotionProvider from "@/components/MotionProvider";
+import { contactConfig } from "@/config/contactConfig";
+import { siteSchema } from "@/lib/structuredData";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
@@ -20,16 +23,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const defaultTitle =
-  "HYROPS | Websites, Mobile Apps, CRM Software, Digital Marketing & Event Websites";
+  "Website, App & Digital Marketing Company in Kerala | HYROPS";
 const defaultDescription =
-  "Your Vision. Our Creativity. Digital Excellence. Business websites from ₹6,999, e-commerce from ₹14,999, mobile apps from ₹15,000, CRM & business software, digital marketing from ₹3,999/mo, and event websites from ₹999 in Kerala, India.";
+  "HYROPS builds business websites, online stores, mobile apps, CRM software and event websites, and runs digital marketing for businesses in Kerala and across India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(contactConfig.websiteUrl),
@@ -80,9 +77,11 @@ export const metadata: Metadata = {
     canonical: contactConfig.websiteUrl,
   },
   icons: {
-    icon: [{ url: "/logo-icon.svg", type: "image/svg+xml" }],
-    shortcut: "/logo-icon.svg",
-    apple: "/logo-icon.svg",
+    icon: [
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/logo-icon.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
     title: defaultTitle,
@@ -91,9 +90,9 @@ export const metadata: Metadata = {
     siteName: "HYROPS",
     images: [
       {
-        url: "/images/demo-supermarket.jpg",
+        url: "/og-image.png",
         width: 1200,
-        height: 900,
+        height: 630,
         alt: "HYROPS Websites, Mobile Apps, CRM Software, Digital Marketing, and Event Websites",
       },
     ],
@@ -104,47 +103,13 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
-    images: ["/images/demo-supermarket.jpg"],
+    images: ["/og-image.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09091B",
+  themeColor: "#1857F0",
   colorScheme: "light",
-};
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${contactConfig.websiteUrl}/#organization`,
-  name: "HYROPS",
-  url: contactConfig.websiteUrl,
-  logo: `${contactConfig.websiteUrl}/logo.svg`,
-  description: defaultDescription,
-  email: contactConfig.emails.info,
-  telephone: `+${WHATSAPP_NUMBER}`,
-  areaServed: [
-    { "@type": "State", name: "Kerala" },
-    { "@type": "City", name: "Thiruvananthapuram" },
-    { "@type": "City", name: "Kollam" },
-    { "@type": "Country", name: "India" },
-  ],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Janvi Building, Technopark Road, Kazhakkoottam",
-    addressLocality: "Thiruvananthapuram",
-    addressRegion: "Kerala",
-    postalCode: "695582",
-    addressCountry: "IN",
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    email: contactConfig.emails.info,
-    telephone: `+${WHATSAPP_NUMBER}`,
-    contactType: "sales",
-    availableLanguage: ["English"],
-  },
-  sameAs: contactConfig.socialLinks.map((link) => link.url),
 };
 
 export default function RootLayout({
@@ -154,20 +119,19 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${manrope.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full`}
+      lang="en-IN"
+      className={`${bricolage.variable} ${plusJakartaSans.variable} h-full bg-background`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[#FAF9FF] text-[#0F1021] antialiased overflow-x-hidden">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
+      <body className="min-h-screen flex flex-col bg-background text-foreground antialiased overflow-x-hidden">
+        <JsonLd data={siteSchema(defaultDescription)} />
         <AnalyticsScripts />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <FloatingWhatsApp />
+        <MotionProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <FloatingWhatsApp />
+        </MotionProvider>
       </body>
     </html>
   );

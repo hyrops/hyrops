@@ -24,7 +24,7 @@ interface WhatsAppButtonProps {
   message?: string;
   service?: string;
   label?: string;
-  variant?: "primary" | "compact" | "link" | "icon";
+  variant?: "primary" | "light" | "compact" | "link" | "icon";
   className?: string;
   iconClassName?: string;
   ariaLabel?: string;
@@ -79,9 +79,24 @@ export default function WhatsAppButton({
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
-        className={`inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#1FAF54]/30 bg-[#1FAF54]/[0.08] px-3 py-1.5 text-xs font-semibold text-[#15803D] transition-colors hover:bg-[#1FAF54] hover:text-white whitespace-nowrap ${className}`}
+        className={`inline-flex items-center justify-center gap-1.5 rounded-xl border border-whatsapp/30 bg-whatsapp/[0.08] px-3 py-1.5 text-xs font-semibold text-whatsapp transition-colors hover:bg-whatsapp hover:text-white whitespace-nowrap ${className}`}
       >
         <WhatsAppIcon className="size-3.5 shrink-0" />
+        <span>{label}</span>
+      </a>
+    );
+  }
+
+  if (variant === "light") {
+    return (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={handleClick}
+        className={`inline-flex min-h-13 items-center gap-2 rounded-full bg-white px-7 text-base font-bold text-navy transition-transform hover:-translate-y-0.5 whitespace-nowrap ${className}`}
+      >
+        <WhatsAppIcon className="size-5 shrink-0 text-whatsapp" />
         <span>{label}</span>
       </a>
     );
@@ -93,7 +108,7 @@ export default function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#1FAF54] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#189446] whitespace-nowrap ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp-hover whitespace-nowrap ${className}`}
     >
       <WhatsAppIcon className={iconClassName} />
       <span>{label}</span>

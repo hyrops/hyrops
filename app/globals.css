@@ -1,49 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --hyrops-navy: #09091B;
-  --hyrops-navy-surface: #12122E;
-  --hyrops-purple: #632BDB;
-  --hyrops-purple-hover: #5220C2;
-  --hyrops-royal: #402080;
-  --hyrops-lavender: #E8DFFF;
-  --hyrops-soft-white: #FAF9FF;
-  --hyrops-white: #FFFFFF;
-  --hyrops-blue: #438BFF;
-  --hyrops-pink: #F4D9F3;
-  --hyrops-teal: #00C2A8;
-  --hyrops-text: #0F1021;
-  --hyrops-muted: #5C5F7A;
-  --hyrops-border: #E6E3F2;
-
-  --hyrops-bg: var(--hyrops-soft-white);
-  --hyrops-primary: var(--hyrops-purple);
-  --hyrops-primary-hover: var(--hyrops-purple-hover);
-  --hyrops-secondary: var(--hyrops-teal);
-  --hyrops-secondary-dark: #009B86;
-  --hyrops-dark: var(--hyrops-navy);
-  --hyrops-dark-surface: var(--hyrops-navy-surface);
+  --hyrops-blue: #1857F0;
+  --hyrops-blue-hover: #0F43C4;
+  --hyrops-sky: #12BFEA;
+  --hyrops-marigold: #FFB91F;
+  --hyrops-coral: #FF7A70;
+  --hyrops-navy: #061029;
+  --hyrops-navy-surface: #0E1C40;
+  --hyrops-ice: #DCEBFF;
+  --hyrops-background: #F5F9FF;
+  --hyrops-text: #0A1530;
+  --hyrops-muted: #4C5B78;
+  --hyrops-border: #D5E2F7;
+  --hyrops-whatsapp: #15803D;
+  --hyrops-whatsapp-hover: #11662F;
 }
 
 @theme inline {
-  --color-background: var(--hyrops-soft-white);
+  --color-background: var(--hyrops-background);
   --color-foreground: var(--hyrops-text);
   --color-muted: var(--hyrops-muted);
-  --color-brand: var(--hyrops-purple);
-  --color-brand-hover: var(--hyrops-purple-hover);
+  --color-border: var(--hyrops-border);
+  --color-brand: var(--hyrops-blue);
+  --color-brand-hover: var(--hyrops-blue-hover);
+  --color-sky: var(--hyrops-sky);
+  --color-marigold: var(--hyrops-marigold);
+  --color-coral: var(--hyrops-coral);
   --color-navy: var(--hyrops-navy);
   --color-navy-surface: var(--hyrops-navy-surface);
-  --color-royal: var(--hyrops-royal);
-  --color-lavender: var(--hyrops-lavender);
-  --color-electric-blue: var(--hyrops-blue);
-  --color-soft-pink: var(--hyrops-pink);
-  --color-teal: var(--hyrops-teal);
-  --color-dark: var(--hyrops-navy);
-  --color-dark-surface: var(--hyrops-navy-surface);
-  --color-border: var(--hyrops-border);
-  --font-display: var(--font-manrope), "Manrope", var(--font-plus-jakarta-sans), system-ui, sans-serif;
-  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --color-ice: var(--hyrops-ice);
+  --color-whatsapp: var(--hyrops-whatsapp);
+  --color-whatsapp-hover: var(--hyrops-whatsapp-hover);
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-mono: var(--font-bricolage), system-ui, sans-serif;
 }
 
 html {
@@ -51,103 +42,121 @@ html {
 }
 
 body {
-  background: var(--hyrops-soft-white);
+  background: var(--hyrops-background);
   color: var(--hyrops-text);
-  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
   text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, .font-display {
-  font-family: var(--font-manrope), "Manrope", var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.glass-light {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+/* Scenes are drawn on a canvas 40em wide, so every em-based size scales with the container. */
+.scene {
+  container-type: inline-size;
 }
 
-.glass-dark {
-  background: rgba(18, 18, 46, 0.64);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(232, 223, 255, 0.16);
+.scene-canvas {
+  position: relative;
+  font-size: 2.5cqw;
+  line-height: 1.25;
 }
 
-.hero-split-canvas {
-  background:
-    radial-gradient(62% 72% at 14% 18%, rgba(255, 255, 255, 0.96) 0%, rgba(232, 223, 255, 0.85) 50%, rgba(244, 217, 243, 0.4) 100%),
-    radial-gradient(68% 82% at 88% 28%, rgba(99, 43, 219, 0.95) 0%, rgba(64, 32, 128, 0.98) 42%, rgba(9, 9, 27, 1) 100%),
-    linear-gradient(120deg, #FAF9FF 0%, #E8DFFF 38%, #402080 68%, #09091B 100%);
+[data-running="false"] .scene-loop {
+  animation-play-state: paused;
 }
 
-@media (min-width: 1024px) {
-  .hero-split-canvas {
-    background:
-      radial-gradient(50% 70% at 86% 24%, rgba(67, 139, 255, 0.34) 0%, transparent 62%),
-      radial-gradient(46% 62% at 72% 84%, rgba(244, 217, 243, 0.22) 0%, transparent 68%),
-      radial-gradient(42% 65% at 18% 22%, rgba(255, 255, 255, 0.98) 0%, rgba(232, 223, 255, 0.65) 58%, transparent 100%),
-      linear-gradient(112deg, #FAF9FF 0%, #EFEAFF 36%, #CFC0FA 49%, #5B2FD6 63%, #251559 80%, #09091B 100%);
-  }
+@keyframes sceneFall {
+  0% { transform: translate3d(0, -4em, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 3em), 42em, 0) rotate(var(--spin, 540deg)); opacity: 0; }
 }
 
-.tech-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(232, 223, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(232, 223, 255, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+@keyframes sceneRise {
+  0% { transform: translate3d(0, 6em, 0) rotate(-4deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate3d(var(--drift, 2em), -18em, 0) rotate(5deg); }
+  90% { opacity: 1; }
+  100% { transform: translate3d(0, -44em, 0) rotate(-4deg); opacity: 0; }
 }
 
-@keyframes meshDrift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(3%, -2%, 0) scale(1.06); }
+@keyframes sceneSway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
 }
 
-@keyframes meshDriftAlt {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-3%, 2%, 0) scale(1.05); }
+@keyframes sceneFlicker {
+  0%, 100% { transform: scale(1, 1) rotate(-2deg); }
+  30% { transform: scale(0.9, 1.14) rotate(3deg); }
+  60% { transform: scale(1.06, 0.94) rotate(-3deg); }
 }
 
-@keyframes floatGentle {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -10px, 0); }
+@keyframes sceneZoom {
+  0%, 100% { transform: scale(1.02); }
+  50% { transform: scale(1.14) translateY(-2%); }
 }
 
-@keyframes particleDrift {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
-  50% { transform: translate3d(6px, -16px, 0); opacity: 0.72; }
+@keyframes sceneFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
 }
 
-.hero-mesh-a { animation: meshDrift 16s ease-in-out infinite; will-change: transform; }
-.hero-mesh-b { animation: meshDriftAlt 20s ease-in-out infinite; will-change: transform; }
-.hero-float { animation: floatGentle 6.5s ease-in-out infinite; will-change: transform; }
-.hero-float-delayed { animation: floatGentle 7.8s ease-in-out 1.4s infinite; will-change: transform; }
-.hero-particle { animation: particleDrift 9s ease-in-out infinite; will-change: transform, opacity; }
+@keyframes sceneType {
+  from { max-width: 0; }
+  to { max-width: 100%; }
+}
+
+@keyframes sceneCrossfade {
+  0%, 28% { opacity: 1; }
+  34%, 94% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes heroArrive {
+  from { transform: translate3d(var(--from-x, 0), var(--from-y, 60px), 0) rotate(var(--from-r, 0deg)); }
+  to { transform: none; }
+}
+
+@keyframes iconWiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-12deg) scale(1.12); }
+  75% { transform: rotate(10deg) scale(1.12); }
+}
+
+.animate-fall { animation: sceneFall 7s linear infinite; }
+.animate-rise { animation: sceneRise 9s ease-in-out infinite; }
+.animate-sway { animation: sceneSway 4s ease-in-out infinite; transform-origin: top center; }
+.animate-flicker { animation: sceneFlicker 0.9s ease-in-out infinite; transform-origin: bottom center; }
+.animate-zoom { animation: sceneZoom 12s ease-in-out infinite; }
+.animate-float { animation: sceneFloat 5.5s ease-in-out infinite; }
+.animate-type { animation: sceneType 0.9s steps(18) both; }
+.animate-crossfade { animation: sceneCrossfade 12s ease-in-out infinite both; }
+.animate-arrive { animation: heroArrive 0.9s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+
+.group:hover .wiggle-on-hover,
+.group:focus-visible .wiggle-on-hover {
+  animation: iconWiggle 0.6s ease-in-out;
+}
 
 @keyframes whatsappPulseRing {
   0% { transform: scale(1); opacity: 0.55; }
-  70% { transform: scale(1.28); opacity: 0; }
-  100% { transform: scale(1.28); opacity: 0; }
+  70%, 100% { transform: scale(1.28); opacity: 0; }
 }
 
 .whatsapp-pulse-ring {
-  animation: whatsappPulseRing 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  will-change: transform, opacity;
+  animation: whatsappPulseRing 2.6s cubic-bezier(0.4, 0, 0.2, 1) 4;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-mesh-a,
-  .hero-mesh-b,
-  .hero-float,
-  .hero-float-delayed,
-  .hero-particle,
-  .whatsapp-pulse-ring { animation: none; }
+  .scene-loop { animation: none !important; }
+  .animate-fall, .animate-rise { display: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

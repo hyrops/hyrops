@@ -16,17 +16,17 @@ export const metadata: Metadata = {
 
 export default function ServicesIndexPage() {
   return (
-    <div className="bg-[#FAF9FF]">
-      <section className="border-b border-[#E6E3F2] bg-white pt-10 pb-14 sm:pt-14 sm:pb-16">
+    <div className="bg-background">
+      <section className="border-b border-border bg-white pt-10 pb-14 sm:pt-14 sm:pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Services" }]} />
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
+          <p className="font-display text-sm font-bold text-brand">
             Complete Service Directory
           </p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-[#0F1021] sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
             Every HYROPS Service
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-[#5C5F7A]">
+          <p className="mt-4 max-w-2xl text-base text-muted">
             Browse individual capabilities across websites, e-commerce, mobile apps, CRM &amp; business software, digital marketing, and automation.
           </p>
         </div>
@@ -38,23 +38,23 @@ export default function ServicesIndexPage() {
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group flex flex-col rounded-3xl border border-[#E6E3F2] bg-white p-6 transition-all hover:border-[#632BDB]/45 hover:shadow-lg"
+              className="group flex flex-col rounded-3xl border border-border bg-white p-6 transition-all hover:border-brand/45 hover:shadow-lg"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#632BDB]">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-brand">
                   {service.eyebrow}
                 </span>
-                <span className="font-mono text-xs font-bold text-[#0F1021] tabular-nums">
+                <span className="font-mono text-xs font-bold text-foreground tabular-nums">
                   {service.startingPrice}
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-xl font-bold text-[#0F1021] group-hover:text-[#632BDB] transition-colors">
+              <h2 className="mt-3 font-display text-xl font-bold text-foreground group-hover:text-brand transition-colors">
                 {service.title}
               </h2>
-              <p className="mt-2 text-sm text-[#5C5F7A] leading-relaxed flex-1">
+              <p className="mt-2 text-sm text-muted leading-relaxed flex-1">
                 {service.summary}
               </p>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#632BDB]">
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
                 <span>View Details</span>
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </span>

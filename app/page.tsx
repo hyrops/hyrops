@@ -1,369 +1,278 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import {
-  ArrowRight,
-  BarChart3,
-  CheckCircle2,
-  Globe,
-  Heart,
-  Layers,
-  MapPin,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, BarChart3, Globe, Heart, Layers, Smartphone } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
 import PortfolioGrid from "@/components/PortfolioGrid";
 import FaqAccordion from "@/components/FaqAccordion";
 import CTA from "@/components/CTA";
-import {
-  ScrollReveal,
-  StaggerGrid,
-  StaggerItem,
-} from "@/components/MotionPrimitives";
+import JsonLd from "@/components/JsonLd";
+import { AnimatedTimeline, ScrollReveal, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
+import AppScene from "@/components/scenes/AppScene";
+import CrmScene from "@/components/scenes/CrmScene";
+import EventScene from "@/components/scenes/EventScene";
+import MarketingScene from "@/components/scenes/MarketingScene";
+import WebsiteScene from "@/components/scenes/WebsiteScene";
 import { contactConfig } from "@/config/contactConfig";
 import { homeFaqItems, workflowSteps } from "@/lib/solutionsData";
 import { localLandingPages } from "@/lib/localPagesData";
+import { faqSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
-  title:
-    "HYROPS | Websites, Mobile Apps, CRM Software, Digital Marketing & Event Websites",
+  title: "Website, App & Digital Marketing Company in Kerala | HYROPS",
   description:
-    "Your Vision. Our Creativity. Digital Excellence. Business websites from ₹6,999, e-commerce from ₹14,999, mobile apps from ₹15,000, CRM software, digital marketing from ₹3,999/mo, and event websites from ₹999.",
+    "Business websites from ₹6,999, online stores from ₹14,999, mobile apps, CRM software, digital marketing and wedding websites from ₹999. Based in Thiruvananthapuram, Kerala.",
   alternates: { canonical: contactConfig.websiteUrl },
 };
 
-const divisions = [
+const services = [
+  { icon: Globe, title: "Websites", price: "From ₹6,999", href: "/website-development", tone: "bg-white text-navy" },
+  { icon: Smartphone, title: "Mobile apps", price: "From ₹15,000", href: "/app-development", tone: "bg-navy text-white" },
+  { icon: Layers, title: "CRM & software", price: "Custom quote", href: "/crm-software", tone: "bg-sky text-navy" },
+  { icon: BarChart3, title: "Digital marketing", price: "From ₹3,999/mo", href: "/digital-marketing", tone: "bg-marigold text-navy" },
+  { icon: Heart, title: "Event websites", price: "From ₹999", href: "/event-websites", tone: "bg-coral text-navy" },
+];
+
+const moreServices = [
   {
-    icon: Globe,
-    title: "Website Development",
-    price: "From ₹6,999",
-    desc: "Fast, mobile-first business websites (₹6,999–₹7,999) and full e-commerce online stores (₹14,999+) with UPI/card checkout.",
-    href: "/website-development",
-    accent: "bg-white border-[#E6E3F2]",
-  },
-  {
-    icon: Smartphone,
-    title: "App Development",
-    price: "From ₹15,000",
-    desc: "Clean Android, iOS, and cross-platform mobile applications for shopping, service bookings, and daily customer engagement.",
+    title: "Mobile app development",
+    description:
+      "Put your shop, bookings or service one tap away. We design Android, iOS and cross-platform apps that are easy to use from the first open.",
     href: "/app-development",
-    accent: "bg-[#09091B] text-white border-white/10",
-    dark: true,
+    link: "See app development",
+    tone: "bg-navy text-white",
+    Scene: AppScene,
   },
   {
-    icon: Layers,
-    title: "CRM & Business Software",
-    price: "Custom Pricing",
-    desc: "Tailored CRM pipelines, school management systems, inventory & billing tools, and WhatsApp workflow automation.",
+    title: "CRM and business software",
+    description:
+      "Leads, school fees, stock, billing and WhatsApp alerts, all in one place. Software shaped around how your team already works.",
     href: "/crm-software",
-    accent: "bg-white border-[#E6E3F2]",
+    link: "See CRM and software",
+    tone: "bg-sky text-navy",
+    Scene: CrmScene,
   },
   {
-    icon: BarChart3,
-    title: "Digital Marketing",
-    price: "From ₹3,999/mo",
-    desc: "SEO, local search visibility, social media marketing, Google Ads, and Meta Ads focused on measurable enquiries.",
+    title: "Digital marketing and SEO",
+    description:
+      "SEO, Google Ads, Meta Ads and social media that bring calls and WhatsApp messages, with a monthly report you can actually read.",
     href: "/digital-marketing",
-    accent: "bg-white border-[#E6E3F2]",
-  },
-  {
-    icon: Heart,
-    title: "Event Websites",
-    price: "From ₹999",
-    desc: "Shareable digital invitations for weddings, engagements, baby showers, birthdays, anniversaries, baptisms & ceremonies.",
-    href: "/event-websites",
-    accent: "bg-gradient-to-br from-[#F7F2FF] to-white border-[#E1D4F9]",
+    link: "See digital marketing",
+    tone: "bg-marigold text-navy",
+    Scene: MarketingScene,
   },
 ];
 
-const pricingStrip = [
-  { label: "Starter Website", price: "₹6,999", note: "Year-1 domain & hosting included", href: "/website-development#pricing" },
-  { label: "Business Website", price: "₹7,999", note: "Enhanced 5–7 page showcase", href: "/website-development#pricing" },
-  { label: "E-commerce Store", price: "₹14,999+", note: "Cart, checkout & UPI/cards", href: "/website-development#pricing" },
-  { label: "Starter Mobile App", price: "₹15,000+", note: "Single-platform business app", href: "/app-development" },
-  { label: "Digital Marketing", price: "₹3,999/mo+", note: "SEO & social media support", href: "/digital-marketing#pricing" },
-  { label: "Event Website", price: "₹999+", note: "Basic ₹999 · Luxury ₹2,999", href: "/event-websites" },
+const prices = [
+  { label: "Starter website", price: "₹6,999", note: "First-year domain and hosting included", href: "/website-development#pricing" },
+  { label: "Business website", price: "₹7,999", note: "A bigger showcase with 5–7 pages", href: "/website-development#pricing" },
+  { label: "Online store", price: "₹14,999+", note: "Cart, checkout, UPI and cards", href: "/website-development#pricing" },
+  { label: "Starter mobile app", price: "₹15,000+", note: "One platform, ready for business", href: "/app-development" },
+  { label: "Digital marketing", price: "₹3,999/mo+", note: "SEO and social media support", href: "/digital-marketing#pricing" },
+  { label: "Event website", price: "₹999+", note: "Basic ₹999, Luxury ₹2,999", href: "/event-websites#packages" },
 ];
 
-const whyHyrops = [
-  { title: "Transparent INR Pricing", desc: "Clear starting prices, hosting durations, and third-party fee disclosures upfront." },
-  { title: "Mobile-First Design", desc: "Crafted for smooth thumb-friendly browsing across everyday smartphones and desktops." },
-  { title: "Honest Concept Showcases", desc: "Every portfolio item is clearly labeled as a DEMO PROJECT—zero fabricated claims." },
-  { title: "Direct Kerala Team", desc: "Reach our Thiruvananthapuram studio directly on WhatsApp or scheduled calls." },
+const reasons = [
+  { title: "You see the price first", description: "Starting prices, hosting periods and third-party fees are on the page, before you call us." },
+  { title: "Made for the phone in your hand", description: "We design for small screens first, because that is where your customers and guests will open it." },
+  { title: "Demos are called demos", description: "Every concept in our portfolio is labelled as a demo project. No borrowed logos, no invented clients." },
+  { title: "Talk to the people building it", description: "Message our Thiruvananthapuram team on WhatsApp and get answers from the people doing the work." },
 ];
+
+const textLink = "inline-flex min-h-11 items-center gap-2 text-base font-bold underline decoration-2 underline-offset-4 hover:decoration-4";
 
 export default function HomePage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: homeFaqItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
-
   return (
-    <div className="bg-[#FAF9FF]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
-      {/* 5-Scene Animated Hero */}
+    <>
+      <JsonLd data={faqSchema(homeFaqItems)} />
       <HeroSection />
 
-      {/* 5-Division Bento Grid */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <ScrollReveal className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
-              Five Focused Divisions
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F1021] sm:text-4xl">
-              Everything you need to build, grow, and celebrate online.
-            </h2>
-          </ScrollReveal>
+      <nav aria-label="Our services">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-5">
+          {services.map(({ icon: Icon, title, price, href, tone }) => (
+            <li key={href} className="sm:last:col-span-2 lg:last:col-span-1">
+              <Link href={href} className={`group flex h-full items-center gap-4 px-6 py-6 lg:flex-col lg:items-start lg:py-8 ${tone}`}>
+                <Icon className="wiggle-on-hover size-8 shrink-0" aria-hidden="true" />
+                <span>
+                  <span className="block font-display text-xl font-extrabold">{title}</span>
+                  <span className="block text-base font-medium tabular-nums">{price}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-          <StaggerGrid className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {divisions.map((div) => {
-              const Icon = div.icon;
-              return (
-                <StaggerItem key={div.href}>
-                  <Link
-                    href={div.href}
-                    className={`group flex h-full flex-col rounded-3xl border p-7 transition-all hover:shadow-xl ${div.accent} ${
-                      div.dark ? "hover:border-[#438BFF]/50" : "hover:border-[#632BDB]/45"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex size-11 items-center justify-center rounded-2xl ${
-                          div.dark
-                            ? "bg-[#632BDB]/30 text-[#E8DFFF]"
-                            : "bg-[#E8DFFF] text-[#632BDB]"
-                        }`}
-                      >
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <span
-                        className={`font-mono text-xs font-bold tabular-nums ${
-                          div.dark ? "text-[#438BFF]" : "text-[#632BDB]"
-                        }`}
-                      >
-                        {div.price}
-                      </span>
-                    </div>
-                    <h3
-                      className={`mt-5 font-display text-xl font-bold ${
-                        div.dark ? "text-white" : "text-[#0F1021]"
-                      }`}
-                    >
-                      {div.title}
-                    </h3>
-                    <p
-                      className={`mt-2.5 text-sm leading-relaxed flex-1 ${
-                        div.dark ? "text-slate-300" : "text-[#5C5F7A]"
-                      }`}
-                    >
-                      {div.desc}
-                    </p>
-                    <span
-                      className={`mt-5 inline-flex items-center gap-1.5 text-xs font-bold ${
-                        div.dark ? "text-[#E8DFFF]" : "text-[#632BDB]"
-                      }`}
-                    >
-                      <span>Explore Division</span>
-                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
-                  </Link>
-                </StaggerItem>
-              );
-            })}
+      <section className="overflow-hidden bg-background px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
+          <ScrollReveal className="lg:col-span-5">
+            <h2 className="text-balance text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl">
+              Watch your business website build itself.
+            </h2>
+            <p className="mt-5 text-pretty text-lg leading-relaxed text-muted">
+              Pick a business and see it come together: your name, your photos, your products, and
+              then the best part, an order landing on WhatsApp. We build business websites from
+              ₹6,999 and full online stores with UPI and card checkout from ₹14,999.
+            </p>
+            <Link href="/website-development" className={`mt-6 text-brand ${textLink}`}>
+              See website development
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </Link>
+          </ScrollReveal>
+          <div className="lg:col-span-7">
+            <WebsiteScene showPicker />
+          </div>
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-navy px-4 py-20 text-white sm:px-6 sm:py-28 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
+          <div className="lg:order-2 lg:col-span-6 lg:col-start-7">
+            <EventScene showPicker />
+          </div>
+          <ScrollReveal className="lg:col-span-5">
+            <h2 className="text-balance text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl">
+              A wedding invitation that arrives with petals.
+            </h2>
+            <p className="mt-5 text-pretty text-lg leading-relaxed">
+              Send one link instead of a PDF nobody zooms into. Guests get the photos, the muhurtham
+              time, a map to the hall and a way to reply. We make event websites for weddings,
+              engagements, birthdays, baby showers, anniversaries, baptisms, naming ceremonies and
+              housewarmings, from ₹999.
+            </p>
+            <Link href="/event-websites#templates" className={`mt-6 text-marigold ${textLink}`}>
+              Try it with your own names
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </Link>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <section aria-label="Apps, software and marketing" className="grid lg:grid-cols-3">
+        {moreServices.map(({ title, description, href, link, tone, Scene }, index) => (
+          <article
+            key={href}
+            className={`flex flex-col gap-10 overflow-hidden px-4 py-16 sm:px-10 lg:px-8 xl:px-12 ${tone} ${
+              index === 0 ? "border-t border-white/15" : ""
+            }`}
+          >
+            <div className="mx-auto w-full max-w-lg">
+              <Scene />
+            </div>
+            <div className="mx-auto w-full max-w-lg">
+              <h2 className="text-balance text-3xl font-extrabold leading-tight tracking-tight">{title}</h2>
+              <p className="mt-4 text-pretty text-base leading-relaxed">{description}</p>
+              <Link href={href} className={`mt-4 ${textLink}`}>
+                {link}
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="bg-white px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
+          <ScrollReveal className="lg:col-span-4">
+            <h2 className="text-balance text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl">
+              Prices you can read without calling us.
+            </h2>
+            <Link href="/pricing" className={`mt-6 text-brand ${textLink}`}>
+              Compare every package
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </Link>
+          </ScrollReveal>
+          <StaggerGrid className="lg:col-span-8">
+            {prices.map((item) => (
+              <StaggerItem key={item.label}>
+                <Link
+                  href={item.href}
+                  className="flex items-center justify-between gap-4 rounded-2xl px-4 py-5 transition-colors hover:bg-marigold sm:px-6"
+                >
+                  <span>
+                    <span className="block font-display text-xl font-extrabold">{item.label}</span>
+                    <span className="block text-sm">{item.note}</span>
+                  </span>
+                  <span className="shrink-0 font-display text-2xl font-extrabold tabular-nums sm:text-3xl">
+                    {item.price}
+                  </span>
+                </Link>
+              </StaggerItem>
+            ))}
           </StaggerGrid>
         </div>
       </section>
 
-      {/* Transparent Pricing Strip */}
-      <section className="border-y border-[#E6E3F2] bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <section className="bg-ice px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
-                Transparent Starting Prices
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0F1021]">
-                Clear INR packages built for every stage.
-              </h2>
-            </div>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#632BDB] hover:text-[#09091B]"
-            >
-              <span>Compare All Packages</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
+          <ScrollReveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <h2 className="max-w-2xl text-balance text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl">
+              Poke around our demo projects.
+            </h2>
+            <Link href="/portfolio" className={`text-brand ${textLink}`}>
+              Open the full portfolio
+              <ArrowRight className="size-5" aria-hidden="true" />
             </Link>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {pricingStrip.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="flex items-center justify-between gap-4 rounded-2xl border border-[#E6E3F2] bg-[#FAF9FF] p-5 transition-colors hover:border-[#632BDB]/45"
-              >
-                <div>
-                  <p className="font-display text-base font-bold text-[#0F1021]">{item.label}</p>
-                  <p className="text-xs text-[#5C5F7A] mt-0.5">{item.note}</p>
-                </div>
-                <span className="font-mono text-lg font-bold text-[#632BDB] tabular-nums shrink-0">
-                  {item.price}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Event Studio Spotlight */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="overflow-hidden rounded-[2rem] border border-[#E1D4F9] bg-gradient-to-br from-[#F7F2FF] via-white to-[#F4D9F3]/40 p-8 sm:p-12 grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
-                <Sparkles className="size-3.5" aria-hidden="true" />
-                <span>Event Websites · From ₹999</span>
-              </div>
-              <h2 className="font-display text-3xl font-extrabold text-[#0F1021] sm:text-4xl">
-                Replace static PDF invites with a shareable celebration link.
-              </h2>
-              <p className="text-base text-[#5C5F7A] max-w-xl">
-                Weddings, engagements, baby showers, birthdays, anniversaries, baptisms, housewarmings,
-                and naming ceremonies—preview templates interactively with your own photos locally before ordering.
-              </p>
-              <Link
-                href="/event-websites#templates"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#632BDB] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#5220C2] transition-colors"
-              >
-                <span>Open Preview Studio</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-3xl border border-white bg-white p-2 shadow-xl">
-                <img
-                  src="/images/event-wedding-hero.jpg"
-                  alt="Editorial wedding invitation website concept"
-                  referrerPolicy="no-referrer"
-                  className="aspect-[4/3] w-full rounded-2xl object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Portfolio Preview */}
-      <section className="border-t border-[#E6E3F2] bg-white py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#632BDB]">
-                Concept Showcase
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0F1021]">
-                Explore our Demo Portfolio.
-              </h2>
-            </div>
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#632BDB]"
-            >
-              <span>View Full Portfolio</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
+          </ScrollReveal>
           <PortfolioGrid showFilters limit={6} />
         </div>
       </section>
 
-      {/* Workflow */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
+      <section className="bg-white px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <h2 className="font-display text-3xl font-extrabold text-[#0F1021] text-center mb-12">
-            How We Work
+          <h2 className="mb-12 max-w-2xl text-balance text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl">
+            From first message to going live.
           </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {workflowSteps.map((ws) => (
-              <div key={ws.step} className="rounded-3xl border border-[#E6E3F2] bg-white p-6">
-                <p className="font-mono text-xs font-bold text-[#632BDB] tabular-nums">{ws.step}</p>
-                <h3 className="mt-3 font-display text-xl font-bold text-[#0F1021]">{ws.title}</h3>
-                <p className="mt-2 text-sm text-[#5C5F7A] leading-relaxed">{ws.description}</p>
-              </div>
-            ))}
-          </div>
+          <AnimatedTimeline steps={workflowSteps} />
         </div>
       </section>
 
-      {/* Why HYROPS */}
-      <section className="border-y border-[#E6E3F2] bg-white py-20 px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand px-4 py-20 text-white sm:px-6 sm:py-28 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <h2 className="font-display text-3xl font-extrabold text-[#0F1021] mb-10">
-            Why Businesses &amp; Families Choose HYROPS
+          <h2 className="max-w-3xl text-balance text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl">
+            Why shops, schools and families pick HYROPS.
           </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {whyHyrops.map((item) => (
-              <div key={item.title} className="rounded-3xl border border-[#E6E3F2] bg-[#FAF9FF] p-6">
-                <CheckCircle2 className="size-5 text-[#632BDB]" aria-hidden="true" />
-                <h3 className="mt-3 font-display text-base font-bold text-[#0F1021]">{item.title}</h3>
-                <p className="mt-2 text-xs text-[#5C5F7A] leading-relaxed">{item.desc}</p>
-              </div>
+          <dl className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+            {reasons.map((reason) => (
+              <ScrollReveal key={reason.title}>
+                <dt className="font-display text-2xl font-extrabold text-marigold">{reason.title}</dt>
+                <dd className="mt-2 max-w-lg text-pretty text-base leading-relaxed">{reason.description}</dd>
+              </ScrollReveal>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Kerala Service Locations */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div className="flex items-center gap-2">
-              <MapPin className="size-5 text-[#632BDB]" aria-hidden="true" />
-              <h2 className="font-display text-xl font-bold text-[#0F1021]">Serving Across Kerala &amp; India</h2>
-            </div>
-            <Link href="/locations" className="text-xs font-semibold text-[#632BDB]">
-              All Locations →
-            </Link>
+      <section className="bg-white px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-balance text-4xl font-extrabold leading-[1.04] tracking-tight">
+              Good questions, straight answers.
+            </h2>
+            <h3 className="mt-10 text-xl font-extrabold">Working across Kerala</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {localLandingPages.map((location) => (
+                <li key={location.slug}>
+                  <Link
+                    href={`/locations/${location.slug}`}
+                    className="inline-flex min-h-11 items-center rounded-full bg-ice px-4 text-sm font-bold transition-colors hover:bg-sky"
+                  >
+                    {location.city}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            {localLandingPages.map((loc) => (
-              <Link
-                key={loc.slug}
-                href={`/locations/${loc.slug}`}
-                className="rounded-xl border border-[#E6E3F2] bg-white px-4 py-2 text-xs font-semibold text-[#0F1021] hover:border-[#632BDB]/45 hover:text-[#632BDB] transition-colors"
-              >
-                {loc.city}
-              </Link>
-            ))}
+          <div className="lg:col-span-8">
+            <FaqAccordion items={homeFaqItems} />
           </div>
-        </div>
-      </section>
-
-      {/* FAQs */}
-      <section className="border-t border-[#E6E3F2] bg-white py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-center font-display text-3xl font-extrabold text-[#0F1021] mb-10">
-            Frequently Asked Questions
-          </h2>
-          <FaqAccordion items={homeFaqItems} />
         </div>
       </section>
 
       <CTA
-        title="Ready to bring your vision online?"
-        description="Start a business website, mobile app, CRM software, digital marketing plan, or celebration invitation with clear INR pricing."
+        title="Got an idea? Let's make it move."
+        description="Tell us about the shop, the app or the wedding. We will reply with a clear scope and a price in rupees."
       />
-    </div>
+    </>
   );
 }

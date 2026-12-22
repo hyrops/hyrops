@@ -10,10 +10,10 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbProps {
   items: BreadcrumbItem[];
-  dark?: boolean;
+  inheritColor?: boolean;
 }
 
-export default function Breadcrumb({ items, dark = false }: BreadcrumbProps) {
+export default function Breadcrumb({ items, inheritColor = false }: BreadcrumbProps) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -40,14 +40,14 @@ export default function Breadcrumb({ items, dark = false }: BreadcrumbProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <ol
-        className={`flex flex-wrap items-center gap-1.5 text-xs font-medium ${
-          dark ? "text-slate-400" : "text-[#5C5F7A]"
+        className={`flex flex-wrap items-center gap-1.5 text-sm font-medium ${
+          inheritColor ? "text-current" : "text-muted"
         }`}
       >
         <li>
           <Link
             href="/"
-            className={dark ? "hover:text-white transition-colors" : "hover:text-[#632BDB] transition-colors"}
+            className={inheritColor ? "hover:underline" : "hover:text-brand transition-colors"}
           >
             Home
           </Link>
@@ -60,12 +60,12 @@ export default function Breadcrumb({ items, dark = false }: BreadcrumbProps) {
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className={dark ? "hover:text-white transition-colors" : "hover:text-[#632BDB] transition-colors"}
+                  className={inheritColor ? "hover:underline" : "hover:text-brand transition-colors"}
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span className={dark ? "text-slate-200 font-semibold" : "text-[#0F1021] font-semibold"}>
+                <span className={inheritColor ? "font-bold" : "text-foreground font-semibold"}>
                   {item.label}
                 </span>
               )}

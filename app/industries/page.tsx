@@ -15,21 +15,21 @@ export const metadata: Metadata = {
 
 export default function IndustriesPage() {
   return (
-    <div className="bg-[#FAF9FF]">
-      <section className="border-b border-[#E6E3F2] bg-white pt-10 pb-14">
+    <div className="bg-background">
+      <section className="border-b border-border bg-white pt-10 pb-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Industries" }]} />
-          <h1 className="mt-3 font-display text-4xl font-extrabold text-[#0F1021]">Industries We Serve</h1>
-          <p className="mt-3 max-w-2xl text-base text-[#5C5F7A]">Focused solutions shaped around real customers, local businesses, personal events, and product teams.</p>
+          <h1 className="mt-3 font-display text-4xl font-extrabold text-foreground">Industries We Serve</h1>
+          <p className="mt-3 max-w-2xl text-base text-muted">Focused solutions shaped around real customers, local businesses, personal events, and product teams.</p>
         </div>
       </section>
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {businessCategories.map((cat) => (
-            <Link key={cat.id} href={cat.href} className="rounded-3xl border border-[#E6E3F2] bg-white p-6 hover:border-[#632BDB]/45 transition-all">
-              <h2 className="font-display text-xl font-bold text-[#0F1021]">{cat.title}</h2>
-              <p className="mt-2 text-sm text-[#5C5F7A]">{cat.description}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#632BDB]">
+            <Link key={cat.id} href={cat.href} className="rounded-3xl border border-border bg-white p-6 hover:border-brand/45 transition-all">
+              <h2 className="font-display text-xl font-bold text-foreground">{cat.title}</h2>
+              <p className="mt-2 text-sm text-muted">{cat.description}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand">
                 <span>Explore</span>
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </span>
